@@ -7,45 +7,36 @@ Open to good conversation and research partnerships that advance what our genera
 Live: [https://www.drakestapleton.com/](https://www.drakestapleton.com/)
 Conversation: [https://www.drakestapleton.com/interest](https://www.drakestapleton.com/interest)
 
+## Stack
+
+- **Static Site Generator (`crates/site-builder`, Rust 2021):** Emits 36 pre-rendered static HTML pages plus root static assets, `sitemap.xml`, and `robots.txt` using `maud`, `pulldown-cmark`, and `serde_json`.
+- **Runtime Server (`crates/site-server`, Rust 2021):** Optional Axum server caching all 36 pre-rendered HTML routes in RAM, serving root static files (`favicon.svg`, `og.png`, `og-card.svg`, `llms.txt`, `robots.txt`, `sitemap.xml`, `CNAME`), and exposing `/api/health`, `/api/live/stream` (SSE), `/api/live/telemetry`, and `/api/chat`.
+- **Zero Trackers and Zero Frontend Libraries:** Pure system typography, hand-written CSS (`style.css`, `reader.css`, `engine.css`, `interest.css`), and zero-dependency vanilla JS (`public/js/showcase.js`) with progressive enhancement.
+
 ## Local development and release
 
 ```bash
-npm run dev                 # complete portrait development mode
-npm run dev:portfolio       # explicit portrait development mode
-npm run build               # public portrait release
-npm run build:portfolio     # explicit public portrait release
-npm run preview             # preview the most recent build
+cargo test --manifest-path crates/site-builder/Cargo.toml
+cargo test --manifest-path crates/site-server/Cargo.toml
+cargo run --release --manifest-path crates/site-builder/Cargo.toml -- build dist
+cargo run --manifest-path crates/site-builder/Cargo.toml -- verify dist
 ```
 
-Both release commands render the complete story, software and AI practice, evidence record, Atlas history, AEGIS product record, and Symphony pages. The build emits route-specific static metadata, a sitemap, and an indexable robots file.
-
-## Checks
+To run the optional live Axum server against the generated `dist/` output:
 
 ```bash
-npm run typecheck
-npm run check:copy
-npm run test:waitlist
-npm run build
-npm run build:portfolio
+DIST_DIR=dist PORT=18090 cargo run --release --manifest-path crates/site-server/Cargo.toml
 ```
 
-The copy check enforces Drake's affirmative voice across page, component, data, and diagram copy. Build verification confirms the complete portrait and its route metadata are present.
+## Verification invariants
 
-## Telemetry and Acquisition Tracking
-
-Google Ads and Google Tag telemetry track inbound campaigns and outbound repository engagement:
-
-- Outbound repository clicks (`repo_outbound_click`) capture developer interest on GitHub destinations.
-- Form submissions on `/interest` fire conversation lead conversion events (`conversion`, `generate_lead`).
-- Content Security Policy headers whitelist Google Tag Manager, Google Analytics, and Google Ads telemetry endpoints.
-- Build injection via `GOOGLE_ADS_ID` or `VITE_GOOGLE_ADS_ID` activates production script loading. When omitted, an in-memory queue prevents runtime client errors.
-- Comprehensive campaign structures, search ad groups, negative keywords, and UTM conventions reside in [ops/GOOGLE_ADS_ACQUISITION.md](ops/GOOGLE_ADS_ACQUISITION.md).
+`site-builder` verifies all 36 emitted HTML routes, all 8 root static files (`CNAME`, `.nojekyll`, `favicon.svg`, `og.png`, `og-card.svg`, `llms.txt`, `sitemap.xml`, `robots.txt`), matching metadata from `site-metadata.json`, zero Google Fonts or third-party tracking scripts, zero HTMX or external JS frameworks, and zero em/en dashes.
 
 ## Hosting
 
-GitHub Pages deploys the complete portrait from `main`.
+GitHub Pages deploys `dist/` automatically from `main` via `.github/workflows/pages.yml` (`www.drakestapleton.com`).
 
-The signup API stores normalized email, consent version, and signup time. Public requests use affirmative consent, origin checks, rate limiting, a honeypot, and TLS.
+Public conversation submissions on `/interest` require explicit consent, include a honeypot field, and involve zero site analytics or ad trackers.
 
 ## Credit
 

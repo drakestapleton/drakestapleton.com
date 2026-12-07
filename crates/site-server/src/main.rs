@@ -9,7 +9,7 @@ use std::path::Path;
 use std::time::Duration;
 use tower_http::compression::CompressionLayer;
 use tower_http::cors::{Any, CorsLayer};
-use tower_http::services::ServeDir;
+use tower_http::services::{ServeDir, ServeFile};
 
 use crate::state::AppState;
 
@@ -75,6 +75,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/api/chat", post(routes::chat::handle_chat))
         .route("/api/live/stream", get(routes::stream::stream_telemetry))
         .route("/api/live/telemetry", get(routes::stream::get_telemetry))
+        .route_service("/favicon.svg", ServeFile::new(dist_dir.join("favicon.svg")))
+        .route_service("/og.png", ServeFile::new(dist_dir.join("og.png")))
+        .route_service("/og-card.svg", ServeFile::new(dist_dir.join("og-card.svg")))
+        .route_service("/llms.txt", ServeFile::new(dist_dir.join("llms.txt")))
+        .route_service("/robots.txt", ServeFile::new(dist_dir.join("robots.txt")))
+        .route_service("/sitemap.xml", ServeFile::new(dist_dir.join("sitemap.xml")))
+        .route_service("/CNAME", ServeFile::new(dist_dir.join("CNAME")))
         .nest_service("/assets", ServeDir::new(assets_dir))
         .nest_service("/images", ServeDir::new(images_dir))
         .nest_service("/js", ServeDir::new(public_js_dir))
@@ -85,7 +92,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    println!("[ONLINE] Sovereign Rust server listening on http://{}", addr);
+    let local_addr = listener.local_addr()?;
+    println!("[ONLINE] Sovereign Rust server listening on http://{}", local_addr);
 
     axum::serve(listener, app.into_make_service())
         .with_graceful_shutdown(shutdown_signal())

@@ -155,13 +155,14 @@ blockquote {
   margin-inline: auto;
   padding: 11px var(--gutter);
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) auto;
-  gap: 32px;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: 16px 24px;
   align-items: center;
 }
 .brand {
   display: inline-flex;
   width: fit-content;
+  max-width: 100%;
   flex-direction: column;
   gap: 1px;
 }
@@ -182,17 +183,22 @@ blockquote {
 }
 .links {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: clamp(16px, 2.3vw, 32px);
+  gap: 4px clamp(10px, 1.15vw, 18px);
+  min-width: 0;
+  max-width: 100%;
 }
 .links a {
   position: relative;
   padding: 9px 0;
   color: var(--copy);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 730;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .links a::after {
   content: "";
@@ -2028,6 +2034,8 @@ h4 {
   gap: 16px;
 }
 .claim-card {
+  min-width: 0;
+  max-width: 100%;
   padding: 24px;
   border: 1px solid var(--line);
   background: var(--white);
@@ -2051,6 +2059,13 @@ h4 {
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.claim-badges span {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
 }
 .claim-badge-class {
   background: rgba(184, 51, 42, 0.08);
@@ -2069,6 +2084,44 @@ h4 {
   font-weight: 700;
   padding: 4px 8px;
   border-radius: 3px;
+}
+.claim-status-verified {
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: rgba(21, 128, 61, 0.1);
+}
+.claim-status-regenerating {
+  color: #b45309;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: rgba(180, 83, 9, 0.1);
+}
+.claim-empty-state {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+}
+.claim-empty-title {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 16px;
+}
+.claim-empty-copy {
+  margin: 0;
+  color: var(--copy);
+  font-size: 14px;
 }
 .claim-id-anchor {
   color: var(--muted);
@@ -2095,11 +2148,18 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 12px 16px;
+  min-width: 0;
+  max-width: 100%;
   padding-top: 12px;
   border-top: 1px solid var(--line);
   font-size: 12px;
   color: var(--muted);
+}
+.claim-footer-meta > span {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .claim-footer-meta strong {
   color: var(--navy);
@@ -2119,12 +2179,16 @@ h4 {
   border-radius: 4px;
   font-family: ui-monospace, monospace;
   font-size: 12px;
+  max-width: 100%;
   overflow-x: auto;
 }
 .claim-hash-tag {
   font-family: ui-monospace, monospace;
   font-size: 11px;
   color: var(--muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 .silicon-receipt-banner {
@@ -3105,6 +3169,12 @@ th {
 .birdseye-axis {
   fill: #6d626a;
 }
+.svg-diagram-note {
+  fill: #5a4668;
+}
+.svg-diagram-accent {
+  fill: #a9462b;
+}
 .chart {
   width: 100%;
   height: 220px;
@@ -3129,9 +3199,12 @@ th {
     align-items: start;
   }
   .links {
-    width: calc(100vw - 2 * var(--gutter));
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     overflow-x: auto;
-    gap: 22px;
+    gap: 18px;
     padding-bottom: 3px;
     scrollbar-width: none;
   }
@@ -3141,7 +3214,10 @@ th {
   .links a {
     flex: 0 0 auto;
     /* Larger tap targets on touch layouts. */
-    padding: 12px 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 2px;
   }
   .site-footer-inner {
     flex-direction: column;
@@ -3365,6 +3441,7 @@ th {
     justify-self: stretch;
   }
   .claim-filter-btn {
+    min-height: 44px;
     padding: 10px 16px;
   }
   /* Never let no-wrap spans force a column wider than the phone; on small
@@ -3581,19 +3658,27 @@ th {
 
 @media (max-width: 360px) {
   :root {
-    /* 3-column link grid measures ~194px tall on very small phones. */
     --site-nav-height: 196px;
   }
   .site-nav-inner {
-    gap: 5px;
+    width: 100%;
+    max-width: 100%;
+    gap: 6px;
   }
   .links {
-    width: auto;
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    gap: 0 18px;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
     overflow: visible;
     padding-bottom: 0;
+  }
+  .links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 4px;
   }
 }
 
@@ -3924,6 +4009,7 @@ th {
   .aegis-eval-grid article,
   .aegis-eval-boundary > div,
   .metric,
+  .card,
   .grid2 > .card,
   .grid3 > .card,
   .map-page .card,
@@ -3934,8 +4020,53 @@ th {
   .roster-row,
   blockquote.invoke,
   .diagram-frame,
-  .claim-card {
+  .claim-card,
+  .claim-empty-state,
+  .nanomaterials-card,
+  .nanomaterials-bridge,
+  .photo-card,
+  .benchmark-card {
     background: var(--dark-surface);
+    border-color: #273142;
+  }
+
+  .card.active {
+    background: var(--dark-section);
+    border-color: var(--red);
+  }
+
+  .photo-card figcaption {
+    background: var(--dark-surface);
+    color: #b8c4d4;
+    border-color: #273142;
+  }
+
+  .claim-empty-title {
+    color: #f4f7fb;
+  }
+
+  .claim-empty-copy {
+    color: #c7d0dc;
+  }
+
+  .claim-badge-class {
+    background: rgba(255, 115, 94, 0.16);
+    color: #ff937f;
+  }
+
+  .claim-badge-category {
+    background: rgba(217, 226, 239, 0.12);
+    color: #e2e8f0;
+  }
+
+  .claim-status-verified {
+    background: rgba(74, 222, 128, 0.14);
+    color: #4ade80;
+  }
+
+  .claim-status-regenerating {
+    background: rgba(251, 191, 36, 0.14);
+    color: #fbbf24;
   }
 
   .portrait-link,
@@ -3943,6 +4074,7 @@ th {
   .grade-card,
   .recovery-note,
   .life-record,
+  .dad-story,
   .practice-workspaces,
   .practice-chart-controls button.active,
   .practice-closing,
@@ -3952,6 +4084,7 @@ th {
   .soul-closing,
   .portrait-closing {
     background: var(--dark-section);
+    border-color: #273142;
   }
 
   .practice-closing .portrait-link {
@@ -3960,12 +4093,40 @@ th {
     background: var(--white);
   }
 
+  .claim-filter-btn {
+    background: var(--dark-surface);
+    color: var(--white);
+    border-color: var(--line-strong);
+  }
+
+  .claim-filter-btn:hover,
+  .claim-filter-btn.active {
+    background: #8a2f22;
+    color: #fff8ee;
+    border-color: var(--red);
+  }
+
+  .practice-chart-controls button:hover,
+  .practice-chart-controls button.active {
+    background: #8a2f22;
+    color: #fff8ee;
+    border-color: var(--red);
+  }
+
   .diagram-card > .note {
-    color: #6d626a !important;
+    color: #b8c4d4 !important;
   }
 
   .birdseye-axis {
     fill: #b8aab9;
+  }
+
+  .svg-diagram-note {
+    fill: #c7d0dc;
+  }
+
+  .svg-diagram-accent {
+    fill: #ff937f;
   }
 }
 
@@ -4439,6 +4600,13 @@ th {
   }
   .drawer-item-content strong {
     color: #f0f6fc;
+  }
+  .benchmark-card {
+    background: var(--dark-surface, #151a23);
+    border-color: #273142;
+  }
+  .evidence-notice strong {
+    color: #fbbf24;
   }
 }
 

@@ -27,10 +27,15 @@ pub fn render_nav(current_route: &str) -> Markup {
                         @let is_active = if *exact {
                             current_route == *path
                         } else {
-                            current_route.starts_with(path)
+                            current_route == *path
+                                || current_route.starts_with(&format!("{}/", path))
                         };
 
-                        a href=(path) class=(if is_active { "active" } else { "" }) {
+                        a
+                            href=(path)
+                            class=(if is_active { "active" } else { "" })
+                            aria-current=[if is_active { Some("page") } else { None }]
+                        {
                             (label)
                         }
                     }

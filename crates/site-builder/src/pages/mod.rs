@@ -1,10 +1,13 @@
 pub mod atlas;
+pub mod dad;
+pub mod data;
 pub mod evidence;
 pub mod home;
 pub mod interest;
 pub mod not_found;
 pub mod path;
 pub mod reader;
+pub mod scholar;
 pub mod software;
 pub mod symphony;
 pub mod what_i_learned;

@@ -137,6 +137,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   padding: 12px 24px;
   border-radius: 4px;
   font-family: var(--sans);
@@ -349,9 +350,218 @@
   margin: 0 auto;
 }
 
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
 .prose p {
   font-size: 1.125rem;
   line-height: 1.75;
   color: var(--ink);
   margin: 0 0 24px;
+}
+
+/* Interactive Showcase Controls & Filter Pills */
+.showcase-controls,
+.claim-filters,
+.omega-filters,
+.workflow-tabs,
+.map-track-controls,
+.turn-step-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.showcase-pill,
+.claim-filter-btn,
+.omega-filter-btn,
+.practice-chart-controls button,
+[data-omega-part],
+[data-phase-select],
+[data-track-select],
+[data-turn-step] {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration-micro) var(--ease-craft),
+              color var(--duration-micro) var(--ease-craft),
+              border-color var(--duration-micro) var(--ease-craft);
+}
+
+.showcase-pill:hover,
+.claim-filter-btn:hover,
+.omega-filter-btn:hover,
+[data-omega-part]:hover,
+[data-phase-select]:hover,
+[data-track-select]:hover,
+[data-turn-step]:hover {
+  background: var(--paper);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.showcase-pill.active,
+.showcase-pill[aria-pressed="true"],
+.claim-filter-btn.active,
+.claim-filter-btn[aria-pressed="true"],
+.omega-filter-btn.active,
+.omega-filter-btn[aria-pressed="true"],
+[data-omega-part].active,
+[data-omega-part][aria-pressed="true"],
+[data-phase-select].active,
+[data-phase-select][aria-pressed="true"],
+[data-track-select].active,
+[data-track-select][aria-pressed="true"],
+[data-turn-step].active,
+[data-turn-step][aria-pressed="true"] {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+[data-claim-search],
+[data-omega-search],
+.showcase-search {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 0.95rem;
+  max-width: 100%;
+}
+
+[data-timeline-panel][hidden],
+[data-phase-panel][hidden],
+[data-track-panel][hidden],
+[data-turn-panel][hidden],
+[data-claim-empty][hidden],
+[data-omega-empty][hidden],
+.claim-card[hidden],
+[data-omega-card][hidden] {
+  display: none !important;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pillar-card,
+  .stat-card {
+    background: var(--dark-surface, #151a23);
+    border-color: var(--line);
+  }
+
+  .proof-section {
+    background: var(--dark-section, #182233);
+    border-color: var(--line);
+  }
+
+  .badge {
+    background: var(--blue-pale, #151c28);
+    color: var(--blue, #9bb8ed);
+  }
+
+  .btn-primary {
+    background: #8a2f22;
+    color: #fff8ee;
+    border-color: #a9462b;
+  }
+
+  .btn-primary:hover {
+    background: #a9462b;
+    color: #fff8ee;
+  }
+
+  .btn-secondary {
+    background: var(--dark-surface, #151a23);
+    color: var(--on-dark, #f7f9fc);
+    border-color: var(--line-strong);
+  }
+
+  .btn-secondary:hover {
+    background: #1f2937;
+    color: #f7f9fc;
+    border-color: var(--red, #ff735e);
+  }
+
+  .showcase-pill,
+  .claim-filter-btn,
+  .omega-filter-btn,
+  .practice-chart-controls button,
+  [data-omega-part],
+  [data-phase-select],
+  [data-track-select],
+  [data-turn-step] {
+    background: var(--dark-surface, #151a23);
+    color: var(--on-dark, #f7f9fc);
+    border-color: var(--line-strong);
+  }
+
+  .showcase-pill:hover,
+  .claim-filter-btn:hover,
+  .omega-filter-btn:hover,
+  .practice-chart-controls button:hover,
+  [data-omega-part]:hover,
+  [data-phase-select]:hover,
+  [data-track-select]:hover,
+  [data-turn-step]:hover {
+    background: #1f2937;
+    color: #f7f9fc;
+    border-color: var(--red, #ff735e);
+  }
+
+  .showcase-pill.active,
+  .showcase-pill[aria-pressed="true"],
+  .claim-filter-btn.active,
+  .claim-filter-btn[aria-pressed="true"],
+  .omega-filter-btn.active,
+  .omega-filter-btn[aria-pressed="true"],
+  .practice-chart-controls button.active,
+  .practice-chart-controls button[aria-pressed="true"],
+  [data-omega-part].active,
+  [data-omega-part][aria-pressed="true"],
+  [data-phase-select].active,
+  [data-phase-select][aria-pressed="true"],
+  [data-track-select].active,
+  [data-track-select][aria-pressed="true"],
+  [data-turn-step].active,
+  [data-turn-step][aria-pressed="true"] {
+    background: #8a2f22;
+    color: #fff8ee;
+    border-color: #ff735e;
+  }
+
+  [data-claim-search],
+  [data-omega-search],
+  .showcase-search {
+    background: #0d1117 !important;
+    color: #f4f7fb !important;
+    border-color: var(--line-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telemetry-pulse,
+  .btn,
+  .pillar-card,
+  .card-link {
+    animation: none !important;
+    transition: none !important;
+  }
 }

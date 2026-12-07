@@ -16,6 +16,10 @@ pub fn render_footer() -> Markup {
                 }
                 nav class="site-footer-links" aria-label="Explore the site" {
                     a href="/" { "Life" }
+                    a href="/works" { "Works" }
+                    a href="/scholar" { "Scholar" }
+                    a href="/dad" { "Dad" }
+                    a href="/evidence" { "Evidence" }
                     a href="/atlas" { "Atlas" }
                     a href="/aegis" { "AEGIS" }
                     a href="/interest" { "Conversation" }
