@@ -1,20 +1,43 @@
-# drakestapleton.com: merged into aienos.com
+# Drake Stapleton: Freedom Fighter, AI Architect & Operator
 
-Merged into https://www.aienos.com/engineer/ (About the engineer) on 26 October 2026.
+The personal project record of Drake Stapleton: production orchestration, GPU systems, model training, research, and Atlas.
 
-Everything that was on drakestapleton.com, my story, my philosophy, my works and the glossary, now lives in About the engineer on aienos.com. Its single source is [`public/data/engineer.json`](https://github.com/aien-dev/aienos.com/blob/main/public/data/engineer.json) in aien-dev/aienos.com. Edit it there, not here.
+Open to good conversation and research partnerships that advance what our generation can build with AI.
 
-This repository keeps `www.drakestapleton.com` resolving, so old links keep working. GitHub Pages cannot send an HTTP 301, so `site/` holds one stub per old address. Each stub carries a canonical link, a meta refresh at 0, a `location.replace` that keeps the `#fragment`, and a visible link. Markdown mirrors (`/path.md` and the rest) say where the page moved, because Pages cannot redirect a file. Any other address gets `404.html`, which sends a browser to the matching page or to About the engineer.
+Live: [https://www.drakestapleton.com/](https://www.drakestapleton.com/)
+Conversation: [https://www.drakestapleton.com/interest](https://www.drakestapleton.com/interest)
 
-| File | What it is |
-|---|---|
-| `redirects.tsv` | Every old address and its new URL, tab-separated. |
-| `site/` | The published stubs, `CNAME`, `robots.txt` and a `sitemap.xml` of the new URLs. |
-| `.github/workflows/pages.yml` | Checks that every row of `redirects.tsv` has a complete stub, then deploys `site/`. |
-| `evidence/` | Historical receipts from the old site, kept unchanged. |
+## Stack
 
-The old Rust site builder, content and assets are in this repository's history up to commit `4b2313b`.
+- **Static Site Generator (`crates/site-builder`, Rust 2021):** Emits 36 pre-rendered static HTML pages plus root static assets, `sitemap.xml`, and `robots.txt` using `maud`, `pulldown-cmark`, and `serde_json`.
+- **Runtime Server (`crates/site-server`, Rust 2021):** Optional Axum server caching all 36 pre-rendered HTML routes in RAM, serving root static files (`favicon.svg`, `og.png`, `og-card.svg`, `llms.txt`, `robots.txt`, `sitemap.xml`, `CNAME`), and exposing `/api/health`, `/api/live/stream` (SSE), `/api/live/telemetry`, and `/api/chat`.
+- **Zero Trackers and Zero Frontend Libraries:** Pure system typography, hand-written CSS (`style.css`, `reader.css`, `engine.css`, `interest.css`), and zero-dependency vanilla JS (`public/js/showcase.js`) with progressive enhancement.
 
-## License
+## Local development and release
 
-The redirect stubs are released under the GNU Affero General Public License v3.0 or later (see [LICENSE](LICENSE)). The content now on aienos.com is published under that site's licensing statement: https://www.aienos.com/licensing/.
+```bash
+cargo test --manifest-path crates/site-builder/Cargo.toml
+cargo test --manifest-path crates/site-server/Cargo.toml
+cargo run --release --manifest-path crates/site-builder/Cargo.toml -- build dist
+cargo run --manifest-path crates/site-builder/Cargo.toml -- verify dist
+```
+
+To run the optional live Axum server against the generated `dist/` output:
+
+```bash
+DIST_DIR=dist PORT=18090 cargo run --release --manifest-path crates/site-server/Cargo.toml
+```
+
+## Verification invariants
+
+`site-builder` verifies all 36 emitted HTML routes, all 8 root static files (`CNAME`, `.nojekyll`, `favicon.svg`, `og.png`, `og-card.svg`, `llms.txt`, `sitemap.xml`, `robots.txt`), matching metadata from `site-metadata.json`, zero Google Fonts or third-party tracking scripts, zero HTMX or external JS frameworks, and zero em/en dashes.
+
+## Hosting
+
+GitHub Pages deploys `dist/` automatically from `main` via `.github/workflows/pages.yml` (`www.drakestapleton.com`).
+
+Public conversation submissions on `/interest` require explicit consent, include a honeypot field, and involve zero site analytics or ad trackers.
+
+## Credit
+
+Atlas Symphony was designed, named, and first operated by Drake Stapleton on 30 July 2026.
