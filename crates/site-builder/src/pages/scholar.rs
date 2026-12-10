@@ -290,12 +290,12 @@ pub fn render_omega_page() -> Markup {
                 p {
                     "This is an unpublished manuscript, not a peer-reviewed paper. It has not been submitted to a journal or posted to a preprint server. The manuscript's own analysis reports null statistical significance against current gravitational-wave and cosmological data and explicitly flags open problems: dimensional inconsistencies in select predictions, tension with cosmic microwave background bounds, and an observer connection not yet derived from first principles."
                 }
-                p style="margin-top: 16px; color: #f3d7d1;" {
+                p style="margin-top: 16px; color: var(--ink-secondary);" {
                     "It is published openly here so readers can inspect the algebraic construction, verify the error analysis, and critique the gaps directly."
                 }
                 div class="aegis-actions" {
-                    a href="/scholar" style="color: #fff8ee; text-decoration: underline; font-weight: 700;" { "← Back to Scholar Index" }
-                    a href="/research" style="color: #fff8ee; text-decoration: underline; font-weight: 700;" { "View Systems Research →" }
+                    a href="/scholar" style="color: var(--accent-cyan); text-decoration: underline; font-weight: 700;" { "<- Back to Scholar Index" }
+                    a href="/research" style="color: var(--accent-cyan); text-decoration: underline; font-weight: 700;" { "View Systems Research ->" }
                 }
             }
         }

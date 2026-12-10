@@ -1,10 +1,16 @@
-# Drake Stapleton
-> Freedom Fighter, AI Architect & Operator. Building a Machine-Native Habitat for deterministic AI self-play on bare Grace Blackwell silicon: verifiable-reward self-play, trustless distributed verification, permissionless open math/coding/optimization scoreboards, and sealed zero-C bare-metal silicon appliances. Nothing for sale, no login, no trackers.
+# M. Drake Stapleton
+> Constitutional Lawmaker, AI Architect & Operator. Building a Machine-Native Habitat and 4-Rung Closed-Loop Flywheel for deterministic AI self-play and physical control on bare Grace Blackwell silicon: OMSC01 -> OLLMSP01/02, OMBN01, OMAP01, and ORESSD01 < 4 KiB seed crystal. Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers.
 
-Drake Stapleton documents production orchestration, bare-silicon GPU systems, pure seeded Omega (`OM-2`), Lean 4 formal verification (`0 sorry`, `0 native_decide`, `-DwarningAsError=true`, mandatory negative controls, `XID_DELTA=0` on live silicon, explicit `OPEN` / `NOT_RUN` / `NOT_QUALIFIED` boundaries), model training, academic research, and Atlas. Built as a pure Rust static site (`crates/site-builder`, Maud + pulldown-cmark) with an optional Rust Axum server (`crates/site-server`).
+I document production orchestration, bare-silicon GPU systems, pure seeded Omega (`OM-2`), Lean 4 formal verification (`0 sorry`, `0 native_decide`, `-DwarningAsError=true`, mandatory `neg_ctrl_*` broken-model negative controls, `XID_DELTA=0` on live silicon, explicit `VERIFIED` vs `OPEN` / `NOT BUILT YET` / `REGENERATING` / `PARTIAL` boundaries), model training, academic research, and Atlas. Built as a pure Rust static site (`crates/site-builder`, Maud + pulldown-cmark) with an optional Rust Axum server (`crates/site-server`).
+
+## Unified Silicon Instrument Surfaces
+- [AienOS](https://www.aienos.com/): operating system and bare-silicon self-play habitat written in Omega
+- [Interplane](https://interplane.io/): open-source distribution, Strand Exchange, and verification portal
+- [Interplane Forge](https://interplane.io/explore): public Git repositories and receipts
+- [Personal Record](https://www.drakestapleton.com/): M. Drake Stapleton identity, 4-Rung Flywheel overview, evidence hub, career ladder, and works
 
 ## Core Pages
-- [Home](https://www.drakestapleton.com/): life, four core organs, Grace Blackwell telemetry summary, and project record
+- [Home](https://www.drakestapleton.com/): Constitutional Lawmaker role, 4-Rung Closed-Loop Flywheel, VERIFIED vs OPEN boundaries, four core organs, and personal record
 - [Career path](https://www.drakestapleton.com/path): chemist to manufacturing engineer to AI Architect
 - [What I learned](https://www.drakestapleton.com/what-i-learned): lessons and production returns
 - [Dad memorial](https://www.drakestapleton.com/dad): Russell Ballentine memorial
@@ -33,5 +39,6 @@ Drake Stapleton documents production orchestration, bare-silicon GPU systems, pu
 - [Inference Research](https://www.drakestapleton.com/works/research)
 
 ## Contact
-- GitHub: https://github.com/aien-dev
+- X: https://x.com/drakestapleton
+- Email: drake@aienos.com
 - Conversation and AI research: https://www.drakestapleton.com/interest

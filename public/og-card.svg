@@ -1,25 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Drake Stapleton: Freedom Fighter, AI Architect &amp; Operator</title>
-  <desc id="desc">An aubergine, ember, and parchment editorial card for Drake Stapleton, Freedom Fighter, AI Architect &amp; Operator.</desc>
+  <title id="title">M. Drake Stapleton | Constitutional Lawmaker, AI Architect &amp; Operator</title>
+  <desc id="desc">Silicon Instrument Panel card for M. Drake Stapleton: Constitutional Lawmaker for bare-silicon intelligence, 4-Rung Closed-Loop Flywheel, and verified proofs.</desc>
   <defs>
-    <pattern id="grid" width="102" height="102" patternUnits="userSpaceOnUse">
-      <path d="M 102 0 L 0 0 0 102" fill="none" stroke="#5a4668" stroke-width="1" opacity="0.12"/>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#1e293b" stroke-width="1"/>
     </pattern>
-    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ede6ef" stop-opacity="0.7"/>
-      <stop offset="1" stop-color="#f4efe6" stop-opacity="0"/>
+    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#34d399"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#f4efe6"/>
-  <rect x="760" width="440" height="630" fill="url(#grid)"/>
-  <rect x="690" y="0" width="510" height="630" fill="url(#wash)"/>
-  <rect width="14" height="630" fill="#a9462b"/>
-  <line x1="70" y1="86" x2="1130" y2="86" stroke="#2b2233" stroke-width="4"/>
-  <text x="70" y="61" fill="#a9462b" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="3">FREEDOM FIGHTER · AI ARCHITECT · OPERATOR</text>
-  <text x="70" y="275" fill="#2b2233" font-family="Georgia, 'Times New Roman', serif" font-size="158" letter-spacing="-7">Drake</text>
-  <text x="70" y="438" fill="#2b2233" font-family="Georgia, 'Times New Roman', serif" font-size="158" letter-spacing="-7">Stapleton</text>
-  <line x1="70" y1="486" x2="755" y2="486" stroke="#a9462b" stroke-width="3"/>
-  <text x="70" y="540" fill="#a9462b" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic">I keep finding the strength.</text>
-  <text x="790" y="442" fill="#5a4668" font-family="Georgia, 'Times New Roman', serif" font-size="350" opacity="0.12">32</text>
-  <text x="800" y="570" fill="#544a52" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">ORCHESTRATION · GPU SYSTEMS · EVIDENCE · ATLAS</text>
+  <rect width="1200" height="630" fill="#07090d"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.55"/>
+  <rect x="0" y="0" width="1200" height="8" fill="url(#accent-bar)"/>
+  <rect x="56" y="54" width="1088" height="522" rx="14" fill="#0c1017" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="96" cy="108" r="6" fill="#22d3ee"/>
+  <text x="114" y="114" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="2.2">SILICON INSTRUMENT PANEL · CONSTITUTIONAL LAWMAKER</text>
+  <text x="92" y="232" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="78" font-weight="800" letter-spacing="-2.5">M. Drake Stapleton</text>
+  <text x="92" y="302" fill="#38bdf8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="-1">Constitutional Lawmaker for bare-silicon intelligence.</text>
+  <text x="92" y="366" fill="#94a3b8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="23">4-Rung Closed-Loop Flywheel · OMSC01 · OMBN01 · OMAP01 · ORESSD01 &lt; 4 KiB Seed</text>
+  <rect x="92" y="422" width="236" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="112" y="454" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">OMSC01 CAPSULES</text>
+  <text x="112" y="494" fill="#f1f5f9" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">633 .omp</text>
+  <rect x="348" y="422" width="246" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="368" y="454" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">GB10 SM121</text>
+  <text x="368" y="494" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">991.23 TF</text>
+  <rect x="614" y="422" width="236" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="634" y="454" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">REFLEX P50</text>
+  <text x="634" y="494" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">5.8 us</text>
+  <rect x="870" y="422" width="238" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="890" y="454" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">EPISTEMIC FLOOR</text>
+  <text x="890" y="494" fill="#818cf8" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">0 sorry</text>
 </svg>

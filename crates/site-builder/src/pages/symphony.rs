@@ -344,16 +344,16 @@ fn render_first_run_svg() -> Markup {
 
 fn render_command_tree_svg() -> Markup {
     let boxes: &[(u32, u32, u32, u32, &str, &str, &str)] = &[
-        (445, 22, 290, 62, "Drake Stapleton", "purpose · limits · final approval", "#a9462b"),
-        (420, 126, 340, 68, "L1 · Conductor", "scope · sequence · authority · synthesis", "#2b2233"),
-        (55, 242, 250, 62, "L2 · Architecture", "design and implementation steward", "#2b2233"),
-        (325, 242, 250, 62, "L2 · Independent Review", "challenge · verify · approve", "#a9462b"),
-        (595, 242, 250, 62, "L2 · Evidence", "tests · hashes · sources · verdict", "#a9462b"),
-        (865, 242, 250, 62, "L2 · Operations", "provider state · cost · teardown", "#2b2233"),
-        (55, 382, 240, 66, "L3 · Build Cells", "focused edits · unit tests", "#2b2233"),
-        (330, 382, 240, 66, "L3 · Review Cells", "threats · mismatch · falsifiers", "#a9462b"),
-        (610, 382, 240, 66, "L3 · Proof Cells", "manifests · receipts · readback", "#a9462b"),
-        (885, 382, 240, 66, "L3 · Provider Cells", "inventory · lifecycle · cleanup", "#2b2233"),
+        (445, 22, 290, 62, "Drake Stapleton", "purpose · limits · final approval", "#38bdf8"),
+        (420, 126, 340, 68, "L1 · Conductor", "scope · sequence · authority · synthesis", "#818cf8"),
+        (55, 242, 250, 62, "L2 · Architecture", "design and implementation steward", "#38bdf8"),
+        (325, 242, 250, 62, "L2 · Independent Review", "challenge · verify · approve", "#34d399"),
+        (595, 242, 250, 62, "L2 · Evidence", "tests · hashes · sources · verdict", "#34d399"),
+        (865, 242, 250, 62, "L2 · Operations", "provider state · cost · teardown", "#f59e0b"),
+        (55, 382, 240, 66, "L3 · Build Cells", "focused edits · unit tests", "#38bdf8"),
+        (330, 382, 240, 66, "L3 · Review Cells", "threats · mismatch · falsifiers", "#34d399"),
+        (610, 382, 240, 66, "L3 · Proof Cells", "manifests · receipts · readback", "#34d399"),
+        (885, 382, 240, 66, "L3 · Provider Cells", "inventory · lifecycle · cleanup", "#f59e0b"),
     ];
 
     html! {
@@ -365,39 +365,39 @@ fn render_command_tree_svg() -> Markup {
         {
             defs {
                 marker id="cmd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" {
-                    path d="M 0 0 L 10 5 L 0 10 z" fill="#5a4668" {}
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8" {}
                 }
                 marker id="cmd-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" {
-                    path d="M 0 0 L 10 5 L 0 10 z" fill="#a9462b" {}
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399" {}
                 }
             }
-            text class="svg-diagram-accent" x="24" y="54" fill="#a9462b" font-size="11" font-weight="700" letter-spacing="1.5" { "HUMAN" }
-            text class="svg-diagram-accent" x="24" y="164" fill="#a9462b" font-size="11" font-weight="700" letter-spacing="1.5" { "L1" }
-            text class="svg-diagram-accent" x="24" y="276" fill="#a9462b" font-size="11" font-weight="700" letter-spacing="1.5" { "L2" }
-            text class="svg-diagram-accent" x="24" y="418" fill="#a9462b" font-size="11" font-weight="700" letter-spacing="1.5" { "L3" }
+            text class="svg-diagram-accent" x="24" y="54" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1.5" { "HUMAN" }
+            text class="svg-diagram-accent" x="24" y="164" fill="#818cf8" font-size="11" font-weight="700" letter-spacing="1.5" { "L1" }
+            text class="svg-diagram-accent" x="24" y="276" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1.5" { "L2" }
+            text class="svg-diagram-accent" x="24" y="418" fill="#34d399" font-size="11" font-weight="700" letter-spacing="1.5" { "L3" }
 
-            line x1="590" y1="84" x2="590" y2="126" stroke="#5a4668" stroke-width="2" marker-end="url(#cmd-arrow)" {}
-            line x1="590" y1="194" x2="590" y2="232" stroke="#5a4668" stroke-width="2" marker-end="url(#cmd-arrow)" {}
-            path d="M 590 212 H 180 V 242 M 590 212 H 450 V 242 M 590 212 H 720 V 242 M 590 212 H 990 V 242" fill="none" stroke="#5a4668" stroke-width="1.8" {}
-            line x1="175" y1="304" x2="175" y2="382" stroke="#5a4668" stroke-width="1.8" marker-end="url(#cmd-arrow)" {}
-            line x1="450" y1="304" x2="450" y2="382" stroke="#a9462b" stroke-width="1.8" marker-end="url(#cmd-review)" {}
-            line x1="730" y1="304" x2="730" y2="382" stroke="#a9462b" stroke-width="1.8" marker-end="url(#cmd-review)" {}
-            line x1="1005" y1="304" x2="1005" y2="382" stroke="#5a4668" stroke-width="1.8" marker-end="url(#cmd-arrow)" {}
+            line x1="590" y1="84" x2="590" y2="126" stroke="#38bdf8" stroke-width="2" marker-end="url(#cmd-arrow)" {}
+            line x1="590" y1="194" x2="590" y2="232" stroke="#38bdf8" stroke-width="2" marker-end="url(#cmd-arrow)" {}
+            path d="M 590 212 H 180 V 242 M 590 212 H 450 V 242 M 590 212 H 720 V 242 M 590 212 H 990 V 242" fill="none" stroke="#38bdf8" stroke-width="1.8" {}
+            line x1="175" y1="304" x2="175" y2="382" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#cmd-arrow)" {}
+            line x1="450" y1="304" x2="450" y2="382" stroke="#34d399" stroke-width="1.8" marker-end="url(#cmd-review)" {}
+            line x1="730" y1="304" x2="730" y2="382" stroke="#34d399" stroke-width="1.8" marker-end="url(#cmd-review)" {}
+            line x1="1005" y1="304" x2="1005" y2="382" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#cmd-arrow)" {}
 
-            path d="M 450 304 C 450 336 720 336 720 304" fill="none" stroke="#a9462b" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#cmd-review)" {}
-            text class="svg-diagram-accent" x="585" y="348" text-anchor="middle" fill="#a9462b" font-size="11" font-weight="700" { "INDEPENDENT REVIEW CLEARS IMPLEMENTATION" }
+            path d="M 450 304 C 450 336 720 336 720 304" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#cmd-review)" {}
+            text class="svg-diagram-accent" x="585" y="348" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" { "INDEPENDENT REVIEW CLEARS IMPLEMENTATION" }
 
             @for (x, y, w, h, title, sub, accent) in boxes {
                 g {
-                    rect x=(x) y=(y) width=(w) height=(h) rx="6" fill="#fffaf3" stroke=(accent) stroke-width="2" {}
+                    rect x=(x) y=(y) width=(w) height=(h) rx="6" fill="#111722" stroke=(accent) stroke-width="1.8" {}
                     rect x=(x) y=(y) width="6" height=(h) rx="2" fill=(accent) {}
-                    text x=(x + w / 2 + 3) y=(y + 24) text-anchor="middle" fill="#2b2233" font-size="14" font-weight="700" { (title) }
-                    text x=(x + w / 2 + 3) y=(y + 44) text-anchor="middle" fill="#6d626a" font-size="11" { (sub) }
+                    text x=(x + w / 2 + 3) y=(y + 24) text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="700" { (title) }
+                    text x=(x + w / 2 + 3) y=(y + 44) text-anchor="middle" fill="#94a3b8" font-size="11" { (sub) }
                 }
             }
 
-            path d="M 175 448 V 480 H 1005 V 448" fill="none" stroke="#5a4668" stroke-width="1.6" {}
-            text class="svg-diagram-note" x="590" y="502" text-anchor="middle" fill="#5a4668" font-size="12" font-weight="700" { "L3 RECEIPTS -> L2 VERDICTS -> L1 SYNTHESIS -> HUMAN GO WHEN REQUIRED" }
+            path d="M 175 448 V 480 H 1005 V 448" fill="none" stroke="#38bdf8" stroke-width="1.6" {}
+            text class="svg-diagram-note" x="590" y="502" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700" { "L3 RECEIPTS -> L2 VERDICTS -> L1 SYNTHESIS -> HUMAN GO WHEN REQUIRED" }
         }
     }
 }
@@ -424,23 +424,23 @@ fn render_cycle_overview_svg() -> Markup {
         {
             @for (idx, phase) in SYMPHONY_PHASES.iter().enumerate() {
                 @let x = 12 + (idx as u32) * 198;
-                @let accent = if idx % 2 == 0 { "#a9462b" } else { "#2b2233" };
+                @let accent = if idx % 2 == 0 { "#38bdf8" } else { "#818cf8" };
                 @let (line1, line2) = cycle_scope_lines(phase.id, phase.scope);
                 g {
-                    rect x=(x) y="24" width="182" height="140" rx="6" fill="#fffaf3" stroke=(accent) stroke-width="2" {}
-                    rect x=(x) y="24" width="182" height="7" fill=(accent) {}
+                    rect x=(x) y="24" width="182" height="140" rx="6" fill="#111722" stroke=(accent) stroke-width="1.8" {}
+                    rect x=(x) y="24" width="182" height="6" fill=(accent) {}
                     text x=(x + 14) y="56" fill=(accent) font-size="11" font-weight="700" letter-spacing="1.4" { (phase.step) }
-                    text x=(x + 14) y="84" fill="#2b2233" font-size="16" font-weight="700" { (phase.title) }
-                    text x=(x + 14) y="110" fill="#544a52" font-size="11" { (line1) }
+                    text x=(x + 14) y="84" fill="#f1f5f9" font-size="16" font-weight="700" { (phase.title) }
+                    text x=(x + 14) y="110" fill="#94a3b8" font-size="11" { (line1) }
                     @if !line2.is_empty() {
-                        text x=(x + 14) y="128" fill="#544a52" font-size="11" { (line2) }
+                        text x=(x + 14) y="128" fill="#94a3b8" font-size="11" { (line2) }
                     }
                 }
                 @if idx < SYMPHONY_PHASES.len() - 1 {
-                    line x1=(x + 182) y1="94" x2=(x + 198) y2="94" stroke="#5a4668" stroke-width="2" {}
+                    line x1=(x + 182) y1="94" x2=(x + 198) y2="94" stroke="#38bdf8" stroke-width="2" {}
                 }
             }
-            text class="svg-diagram-note" x="600" y="192" text-anchor="middle" fill="#6d626a" font-size="12" {
+            text class="svg-diagram-note" x="600" y="192" text-anchor="middle" fill="#94a3b8" font-size="12" {
                 "Each gate preserves evidence and returns the verified state to the next focused attempt."
             }
         }

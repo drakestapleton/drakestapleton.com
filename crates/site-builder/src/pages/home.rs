@@ -2,30 +2,466 @@ use maud::{html, Markup};
 use crate::components::telemetry::render_telemetry_bar;
 use crate::components::voicemark::render_his_words;
 
+fn render_flywheel_svg() -> Markup {
+    html! {
+        svg
+            class="flywheel-svg-desktop"
+            viewBox="0 0 1080 184"
+            role="img"
+            aria-label="4-Rung Closed-Loop Flywheel schematic: Rung 01 OMSC01 to OLLMSP01/02, Rung 02 OMBN01 Capsule Bounty Collider, Rung 03 OMAP01 Bare-Metal Cyber-Physical Reflex Appliance, and Rung 04 ORESSD01 under 4 KiB Seed Crystal feeding verified witnesses and killed negative controls back into the next RLVR epoch"
+        {
+            defs {
+                marker id="fw-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto" {
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8" {}
+                }
+                marker id="fw-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto" {
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399" {}
+                }
+                marker id="fw-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto" {
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" {}
+                }
+            }
+
+            // Rung 01
+            rect x="14" y="18" width="234" height="92" rx="8" fill="#111722" stroke="#38bdf8" stroke-width="1.6" {}
+            circle cx="226" cy="36" r="4" fill="#34d399" {}
+            text x="30" y="42" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 01 · OMSC01" }
+            text x="30" y="68" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" { "Verifiable-Reward RSI" }
+            text x="30" y="92" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" { "633 .omp · E=0 / E>0" }
+
+            // Connector 1 -> 2
+            line x1="248" y1="64" x2="282" y2="64" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#fw-arrow-cyan)" {}
+
+            // Rung 02
+            rect x="288" y="18" width="234" height="92" rx="8" fill="#111722" stroke="#34d399" stroke-width="1.6" {}
+            circle cx="500" cy="36" r="4" fill="#34d399" {}
+            text x="304" y="42" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 02 · OMBN01" }
+            text x="304" y="68" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" { "Capsule Bounty Collider" }
+            text x="304" y="92" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" { "K_6 mesh · rc=61 · 409" }
+
+            // Connector 2 -> 3
+            line x1="522" y1="64" x2="556" y2="64" stroke="#34d399" stroke-width="1.8" marker-end="url(#fw-arrow-green)" {}
+
+            // Rung 03
+            rect x="562" y="18" width="234" height="92" rx="8" fill="#111722" stroke="#f59e0b" stroke-width="1.6" {}
+            circle cx="774" cy="36" r="4" fill="#f59e0b" {}
+            text x="578" y="42" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 03 · OMAP01" }
+            text x="578" y="68" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" { "Cyber-Physical Reflex" }
+            text x="578" y="92" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" { "991.23 TF · 5.8 us p50" }
+
+            // Connector 3 -> 4
+            line x1="796" y1="64" x2="830" y2="64" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#fw-arrow-amber)" {}
+
+            // Rung 04
+            rect x="836" y="18" width="230" height="92" rx="8" fill="#111722" stroke="#818cf8" stroke-width="1.6" {}
+            circle cx="1044" cy="36" r="4" fill="#34d399" {}
+            text x="852" y="42" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 04 · ORESSD01" }
+            text x="852" y="68" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" { "Silicon Co-Design" }
+            text x="852" y="92" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" { "< 4 KiB · chips.tsv · INV-9" }
+
+            // Closed-loop feedback path
+            path
+                d="M 951 110 V 144 H 131 V 116"
+                fill="none"
+                stroke="#38bdf8"
+                stroke-width="1.5"
+                stroke-dasharray="6 5"
+                marker-end="url(#fw-arrow-cyan)" {}
+
+            rect x="242" y="132" width="596" height="24" rx="4" fill="#07090d" stroke="#1e293b" stroke-width="1" {}
+            text
+                x="540"
+                y="148"
+                text-anchor="middle"
+                fill="#34d399"
+                font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                font-size="10.5"
+                font-weight="700"
+            {
+                "CLOSED-LOOP FLYWHEEL: VERIFIED .OMP WITNESSES & KILLED NEG_CTRL_* -> NEXT RLVR EPOCH"
+            }
+        }
+        svg
+            class="flywheel-svg-mobile"
+            viewBox="0 0 340 436"
+            role="img"
+            aria-label="Mobile vertical 4-Rung Closed-Loop Flywheel schematic from Rung 01 OMSC01 through Rung 04 ORESSD01 looping back to Rung 01"
+        {
+            defs {
+                marker id="fw-m-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto" {
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8" {}
+                }
+                marker id="fw-m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto" {
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399" {}
+                }
+                marker id="fw-m-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto" {
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" {}
+                }
+            }
+            // Rung 01
+            rect x="12" y="10" width="292" height="76" rx="8" fill="#111722" stroke="#38bdf8" stroke-width="1.6" {}
+            text x="26" y="31" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 01 · OMSC01 -> OLLMSP01/02" }
+            text x="26" y="53" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" { "Verifiable-Reward RSI" }
+            text x="26" y="73" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" { "633 .omp · E=0 / E>0" }
+            line x1="158" y1="86" x2="158" y2="108" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#fw-m-cyan)" {}
+
+            // Rung 02
+            rect x="12" y="112" width="292" height="76" rx="8" fill="#111722" stroke="#34d399" stroke-width="1.6" {}
+            text x="26" y="133" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 02 · OMBN01 / DROID-NET" }
+            text x="26" y="155" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" { "Capsule Bounty Collider" }
+            text x="26" y="175" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" { "K_6 mesh · rc=61 · replay -> 409" }
+            line x1="158" y1="188" x2="158" y2="210" stroke="#34d399" stroke-width="1.8" marker-end="url(#fw-m-green)" {}
+
+            // Rung 03
+            rect x="12" y="214" width="292" height="76" rx="8" fill="#111722" stroke="#f59e0b" stroke-width="1.6" {}
+            text x="26" y="235" fill="#f59e0b" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 03 · OMAP01 APPLIANCE" }
+            text x="26" y="257" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" { "Cyber-Physical Reflex" }
+            text x="26" y="277" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" { "991.23 TF · 5.8 us p50 · INV-1..9" }
+            line x1="158" y1="290" x2="158" y2="312" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#fw-m-amber)" {}
+
+            // Rung 04
+            rect x="12" y="316" width="292" height="76" rx="8" fill="#111722" stroke="#818cf8" stroke-width="1.6" {}
+            text x="26" y="337" fill="#818cf8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 04 · ORESSD01 < 4 KiB SEED" }
+            text x="26" y="359" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" { "Silicon Co-Design" }
+            text x="26" y="379" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" { "omc_stage1==stage2 · chips.tsv · INV-9" }
+
+            // Vertical return loop on right rail
+            path d="M 304 354 H 324 V 48 H 308" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#fw-m-cyan)" {}
+            rect x="12" y="404" width="316" height="24" rx="4" fill="#0c1017" stroke="#1e293b" stroke-width="1" {}
+            text x="170" y="420" text-anchor="middle" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" { "VERIFIED .OMP + KILLED NEG_CTRL_* -> NEXT EPOCH" }
+        }
+    }
+}
+
 pub fn render_home_page() -> Markup {
     html! {
         div class="home-page" {
-            // Live Telemetry Bar
+            // Live Silicon Instrument Telemetry Bar
             (render_telemetry_bar())
 
-            // Hero Section
+            // Hero Section: Silicon Instrument Panel
             section class="hero-section" aria-labelledby="hero-heading" {
                 div class="hero-inner" {
-                    p class="eyebrow" { "SOVEREIGN COGNITIVE ARCHITECTURE & VERIFIED SYSTEMS" }
+                    p class="eyebrow" {
+                        span class="eyebrow-dot" aria-hidden="true" {}
+                        "SILICON INSTRUMENT PANEL · CONSTITUTIONAL LAWMAKER · MACHINE-NATIVE HABITAT"
+                    }
                     h1 id="hero-heading" class="hero-title" {
-                        "Drake Stapleton"
+                        "M. Drake Stapleton"
+                        span class="hero-title-accent" {
+                            "Constitutional Lawmaker for bare-silicon intelligence."
+                        }
                     }
                     p class="hero-subtitle" {
                         "Freedom Fighter · AI Architect & Operator · Born 1994 · Tennessee to Springfield, Missouri"
                     }
                     p class="hero-lead" {
-                        "Building a Machine-Native Habitat for deterministic AI self-play on bare Grace Blackwell silicon: verifiable-reward proof loops, trustless distributed verification, permissionless open math and optimization scoreboards, and sealed bare-metal silicon appliances. Every claim runs under operator authority with 0 sorry, 0 native_decide, load-bearing negative controls, XID_DELTA=0 live silicon receipts, and explicit OPEN boundaries."
+                        "I build a self-expanding discovery and physical-control engine on bare Grace Blackwell silicon: pure seeded Omega ("
+                        code { "OM-2" }
+                        "), machine-checked Lean 4 proofs, zero-CUDA SM121 schedules, and fail-closed hardware appliances. As implementation labor drops toward zero, my role is constitutional lawmaking: writing the exact invariants ("
+                        code { "INV-1..9" }
+                        "), load-bearing broken-model negative controls ("
+                        code { "neg_ctrl_*" }
+                        "), and hardware lock grants."
                     }
+
+                    div class="zero-ask-strip" role="note" aria-label="Zero-ask pledge" {
+                        span {
+                            strong { "Zero-ask pledge: " }
+                            "Nothing for sale. No login, no email wall, no waitlist, no cookies, no telemetry, and no trackers."
+                        }
+                        span class="zero-ask-pill" { "VERIFY IN DEVTOOLS -> NETWORK" }
+                    }
+
                     div class="hero-actions" {
-                        a href="/research" class="btn btn-primary" { "Read Inference Research" }
-                        a href="/evidence" class="btn btn-secondary" { "Inspect Verification Receipts" }
+                        a href="/evidence" class="btn btn-primary" { "Inspect Verification Receipts" }
                         a href="/works" class="btn btn-secondary" { "Explore Works" }
+                        a href="/research" class="btn btn-secondary" { "Read Inference Research" }
                         a href="/interest" class="btn btn-secondary" { "Start a Conversation" }
+                    }
+
+                    div class="hero-cross-links" aria-label="Unified platform links" {
+                        span { "Unified surfaces:" }
+                        a href="https://www.aienos.com/" target="_blank" rel="noopener noreferrer" { "AienOS (aienos.com)" }
+                        span aria-hidden="true" { "·" }
+                        a href="https://interplane.io/" target="_blank" rel="noopener noreferrer" { "Interplane (interplane.io)" }
+                        span aria-hidden="true" { "·" }
+                        a href="https://interplane.io/explore" target="_blank" rel="noopener noreferrer" { "Interplane Forge" }
+                        span aria-hidden="true" { "·" }
+                        a href="/llms.txt" { "llms.txt" }
+                    }
+
+                    // 4-Tile Live Silicon & Epistemic Telemetry Strip
+                    div class="sip-telemetry-grid" aria-label="Silicon and epistemic telemetry summary" {
+                        article class="sip-metric-card" {
+                            p class="sip-metric-kicker" { "OMSC01 CAPSULES" }
+                            p class="sip-metric-value tabular-nums" {
+                                "633"
+                                span class="sip-metric-unit" { ".omp" }
+                            }
+                            p class="sip-metric-sub" { "576/576 Owl capsules + 21 neg_ctrl_*" }
+                            p class="sip-metric-note" {
+                                "672-byte Goldilocks-field witnesses, 14 omega-drv contracts, 23 Lean theorems, 17 adv_fault kills (2026-12-10)."
+                            }
+                        }
+
+                        article class="sip-metric-card" {
+                            p class="sip-metric-kicker" { "GB10 SM121 SILICON" }
+                            p class="sip-metric-value tabular-nums" {
+                                "991.23"
+                                span class="sip-metric-unit" { "TFLOP/s" }
+                            }
+                            p class="sip-metric-sub" { "Bare-metal OMMA & 941.17 TF NVFP4" }
+                            p class="sip-metric-note" {
+                                "Zero-CUDA SM121 tensor path on DGX Spark with 10 microsecond CPU-GPU ring and XID_DELTA=0 (2026-12-10)."
+                            }
+                        }
+
+                        article class="sip-metric-card is-phosphor" {
+                            p class="sip-metric-kicker" { "REFLEX LOOP" }
+                            p class="sip-metric-value tabular-nums" {
+                                "5.8"
+                                span class="sip-metric-unit" { "microseconds" }
+                            }
+                            p class="sip-metric-sub" { "p50 bare-silicon reflex" }
+                            p class="sip-metric-note" {
+                                "0 misses > 100 microseconds with zero OS preemption and proved MMIO/DMA invariants INV-1..9 (2026-12-10)."
+                            }
+                        }
+
+                        article class="sip-metric-card is-indigo" {
+                            p class="sip-metric-kicker" { "EPISTEMIC FLOOR" }
+                            p class="sip-metric-value tabular-nums" {
+                                "0 sorry"
+                                span class="sip-metric-unit" { "XID=0" }
+                            }
+                            p class="sip-metric-sub" { "Fail-closed proof gate" }
+                            p class="sip-metric-note" {
+                                "0 native_decide, -DwarningAsError=true, 1-bit tamper -> rc=61, replay -> 409 (2026-12-10)."
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Section 2: 4-Rung Closed-Loop Flywheel Architecture Map
+            section class="flywheel-section" id="flywheel" aria-labelledby="flywheel-heading" {
+                div class="flywheel-shell" {
+                    div class="section-header" {
+                        p class="eyebrow" {
+                            span class="eyebrow-dot" aria-hidden="true" {}
+                            "ARCHITECTURE MAP · 4-RUNG CLOSED-LOOP FLYWHEEL"
+                        }
+                        h2 id="flywheel-heading" { "Closed-loop self-play from formal proofs to bare silicon." }
+                        p class="section-desc" {
+                            "Every capsule, kernel schedule, and distributed work unit feeds back into the next generation of models and bare-metal appliances. Each rung separates what is VERIFIED today from what remains OPEN / NOT BUILT YET."
+                        }
+                    }
+
+                    div class="flywheel-svg-box" {
+                        (render_flywheel_svg())
+                    }
+
+                    div class="flywheel-grid" {
+                        article class="flywheel-card rung-1" {
+                            div class="flywheel-card-top" {
+                                span class="flywheel-rung-tag" { "RUNG 01 · OMSC01" }
+                                div class="status-pill-group" {
+                                    span class="status-pill is-verified" { "CORPUS VERIFIED" }
+                                    span class="status-pill is-open" { "HARVESTER OPEN" }
+                                }
+                            }
+                            h3 { "Verifiable-Reward RSI Loop" }
+                            p {
+                                "Harvest 633 sealed "
+                                code { ".omp" }
+                                " capsules, 14 "
+                                code { "omega-drv" }
+                                " contracts, 23 Lean theorems, 21 "
+                                code { "neg_ctrl_*" }
+                                " kills, and 17 "
+                                code { "adv_fault" }
+                                " kills into verified positives (E=0) and hard negatives (E>0) feeding "
+                                code { "omega-helix" }
+                                " and "
+                                code { "omega-proof-ai" }
+                                ". Status: "
+                                span class="status-inline-ok" { "VERIFIED" }
+                                " corpus and trainers; "
+                                code { "EXP-RSI-001" }
+                                " holdout harvester "
+                                span class="status-inline-open" { "OPEN / NOT BUILT YET" }
+                                "."
+                            }
+                        }
+
+                        article class="flywheel-card rung-2" {
+                            div class="flywheel-card-top" {
+                                span class="flywheel-rung-tag" { "RUNG 02 · OMBN01" }
+                                div class="status-pill-group" {
+                                    span class="status-pill is-verified" { "K_6 MESH LIVE" }
+                                    span class="status-pill is-open" { "SETTLEMENT OPEN" }
+                                }
+                            }
+                            h3 { "Trustless Capsule Bounty Collider" }
+                            p {
+                                "A 6-exit "
+                                code { "K_6" }
+                                " mesh with Ed25519 ledger ("
+                                code { "OMTN01" }
+                                ", 1-bit tamper -> "
+                                code { "rc=61" }
+                                ", replay -> "
+                                code { "409" }
+                                ") structured for "
+                                code { "OMBN01" }
+                                " bounties across Queue A (4D SU(3) [1.1215, 15] canyon), Queue B (Covering Arrays, LABS, Erdos bounds), and Queue C (SM121/Xe3/RV64 kernels). Status: "
+                                span class="status-inline-ok" { "K_6 MESH LIVE" }
+                                "; auto-settlement "
+                                span class="status-inline-open" { "OPEN / IN DESIGN" }
+                                "."
+                            }
+                        }
+
+                        article class="flywheel-card rung-3" {
+                            div class="flywheel-card-top" {
+                                span class="flywheel-rung-tag" { "RUNG 03 · OMAP01" }
+                                div class="status-pill-group" {
+                                    span class="status-pill is-verified" { "COMPONENTS VERIFIED" }
+                                    span class="status-pill is-open" { "FUSION OPEN" }
+                                }
+                            }
+                            h3 { "Bare-Metal Cyber-Physical Reflex Appliance" }
+                            p {
+                                "Fusing "
+                                code { "omega-drv" }
+                                " (991.23 TFLOP/s OMMA), 5.8 microsecond p50 reflex, "
+                                code { "OMDRV_QEMU.EFI" }
+                                " ("
+                                code { "INV-1..9" }
+                                "), "
+                                code { "omega-blackbox" }
+                                ", and Interplane capability authority into one zero-OS / zero-C appliance while "
+                                code { "aienux" }
+                                " stays pre-alpha. Status: components "
+                                span class="status-inline-ok" { "VERIFIED" }
+                                " on GB10 ("
+                                code { "XID_DELTA=0" }
+                                "); closed-loop "
+                                code { "OMAP01.EFI" }
+                                " fusion "
+                                span class="status-inline-open" { "OPEN / NOT BUILT YET" }
+                                "."
+                            }
+                        }
+
+                        article class="flywheel-card rung-4" {
+                            div class="flywheel-card-top" {
+                                span class="flywheel-rung-tag" { "RUNG 04 · ORESSD01" }
+                                div class="status-pill-group" {
+                                    span class="status-pill is-verified" { "SEED VERIFIED" }
+                                    span class="status-pill is-open" { "RTL OPEN" }
+                                }
+                            }
+                            h3 { "Seed-Crystal Computing & Constitutional Judgment" }
+                            p {
+                                "A "
+                                code { "< 4 KiB" }
+                                " "
+                                code { "ORESSD01" }
+                                " compiler seed ("
+                                code { "omc_stage1 == omc_stage2" }
+                                "), declarative "
+                                code { "tables/chips.tsv" }
+                                " hardware specs, and Blackwell QMD "
+                                code { "INV-9" }
+                                " hazards cold-boot the stack; human judgment stays focused on invariants and broken-model controls (such as catching the frozen-exterior torus seam in Paper #579). Status: seed "
+                                span class="status-inline-ok" { "VERIFIED" }
+                                "; "
+                                code { "omdrv_emit_rtl.om" }
+                                " "
+                                span class="status-inline-open" { "OPEN / NOT BUILT YET" }
+                                "."
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Section 3: Side-by-Side Verify It Yourself vs Explicit Honest Limits
+            section class="verify-limits-section" id="verify" aria-labelledby="verify-heading" {
+                div class="verify-limits-grid" {
+                    article class="verify-panel" {
+                        span class="panel-badge is-verify" { "VERIFY IT YOURSELF TODAY" }
+                        h2 id="verify-heading" { "Inspect the compiler, receipts, and static build directly." }
+                        p {
+                            "Every claim links to source code, SHA-256 checksums, or a runnable local verification step on Apple Silicon macOS (Homebrew), Linux, or WSL 2."
+                        }
+                        pre class="verify-cmd-box" {
+                            "# Install pure-Omega omc on Apple Silicon macOS\nbrew tap drakestapleton/omega \\\n  https://interplane.io/drakestapleton/homebrew-omega.git\nbrew install drakestapleton/omega/omc\n\n# Verify this personal site locally (36 routes, 0 trackers)\ncargo test --manifest-path crates/site-builder/Cargo.toml\ncargo run --release \\\n  --manifest-path crates/site-builder/Cargo.toml \\\n  -- verify dist"
+                        }
+                        div class="panel-links" {
+                            a href="/evidence" { "Open Evidence Hub ->" }
+                            a href="https://interplane.io/omega/" target="_blank" rel="noopener noreferrer" { "Omega Downloads ->" }
+                            a href="https://www.aienos.com/si-2/" target="_blank" rel="noopener noreferrer" { "SI 2.0 Ledger ->" }
+                        }
+                    }
+
+                    article class="limits-panel" {
+                        span class="panel-badge is-limits" { "OPEN · NOT BUILT YET · HONEST BOUNDARIES" }
+                        h2 { "What is NOT built, NOT run, or still regenerating." }
+                        p {
+                            "I keep open engineering work, physical hardware walls, and historical re-verification bundles explicitly labeled beside verified receipts."
+                        }
+                        ul class="limits-list" {
+                            li {
+                                strong { "Unbuilt flywheel rungs: " }
+                                code { "OMBN01" }
+                                " auto-settlement, closed-loop "
+                                code { "OMAP01.EFI" }
+                                " fusion, "
+                                code { "omdrv_emit_rtl.om" }
+                                ", "
+                                code { "EXP-RSI-001" }
+                                " holdout harvester, and daily-driver "
+                                code { "aienux" }
+                                " remain "
+                                strong { "OPEN / NOT BUILT YET" }
+                                "."
+                            }
+                            li {
+                                strong { "Historical GB10 benchmark receipt: " }
+                                "Earlier TinyLlama-1.1B continuous-batching telemetry ("
+                                code { "gb10_canonical_1789907893_4d762" }
+                                ": 553.14 tok/s, 2.06 us fork, 500.0x reduction) remains "
+                                strong { "REGENERATING" }
+                                " under the stricter September 23, 2026 reproducibility bar."
+                            }
+                            li {
+                                strong { "Workstation archive boundary: " }
+                                "My 4,701-commit / 94-tree audit ("
+                                code { "79.9M" }
+                                " AI I/O tokens) remains "
+                                strong { "PARTIAL" }
+                                " until the complete official ChatGPT account export is archived."
+                            }
+                            li {
+                                strong { "Open physical & math gaps: " }
+                                "Multi-host RDMA fabric for "
+                                code { "telepathy.om" }
+                                " remains "
+                                strong { "NOT_RUN" }
+                                "; continuous-spacetime 4D SU(3) Yang-Mills mass-gap closure across "
+                                code { "[1.1215, 15]" }
+                                " remains "
+                                strong { "OPEN" }
+                                "."
+                            }
+                        }
+                        div class="panel-links" {
+                            a href="/evidence" { "Full Claims & Boundary Audit ->" }
+                            a href="/software" { "Practice Measurement Notes ->" }
+                        }
                     }
                 }
             }
@@ -64,10 +500,13 @@ pub fn render_home_page() -> Markup {
             section class="pillars-section" aria-labelledby="pillars-heading" {
                 div class="container" {
                     div class="section-header" {
-                        p class="eyebrow" { "SYSTEM BOUNDARIES" }
+                        p class="eyebrow" {
+                            span class="eyebrow-dot" aria-hidden="true" {}
+                            "SYSTEM BOUNDARIES"
+                        }
                         h2 id="pillars-heading" { "The Four Core Organs" }
                         p class="section-desc" {
-                            "AIEN separates cognitive systems into strict, verifiable responsibilities. No single layer holds unverified authority."
+                            "AIEN separates cognitive systems into strict, verifiable responsibilities so no single layer holds unverified authority."
                         }
                     }
 
@@ -76,9 +515,9 @@ pub fn render_home_page() -> Markup {
                             div class="pillar-marker" { "01 · SOUL" }
                             h3 { a href="/atlas" { "Atlas" } }
                             p {
-                                "The personal record, continuous memory, values, and ethical foundation established across sixteen months of unbroken operations."
+                                "My personal record, continuous memory, values, and ethical foundation established across sixteen months of unbroken operations."
                             }
-                            a href="/atlas" class="card-link" { "Explore Atlas →" }
+                            a href="/atlas" class="card-link" { "Explore Atlas ->" }
                         }
 
                         article class="pillar-card" {
@@ -87,65 +526,65 @@ pub fn render_home_page() -> Markup {
                             p {
                                 "Defensive perimeter extension watching boundaries, detecting unauthorized access, containing intrusions, and preserving immutable forensic evidence (59 of 62 checks passed)."
                             }
-                            a href="/aegis" class="card-link" { "Inspect Defense Protocol →" }
+                            a href="/aegis" class="card-link" { "Inspect Defense Protocol ->" }
                         }
 
                         article class="pillar-card" {
                             div class="pillar-marker" { "03 · RUNTIME" }
                             h3 { a href="/aien" { "AIEN" } }
                             p {
-                                "The sovereign cognitive architecture running native compiled loops in Rust and Mojo, hardware TPM key vault, and local inference on dedicated silicon."
+                                "My compiled sovereign cognitive architecture running native loops, hardware TPM key vault, and local inference on dedicated Grace Blackwell silicon."
                             }
-                            a href="/aien" class="card-link" { "Review Architecture →" }
+                            a href="/aien" class="card-link" { "Review Architecture ->" }
                         }
 
                         article class="pillar-card" {
                             div class="pillar-marker" { "04 · ORCHESTRATION" }
                             h3 { a href="/symphony" { "Atlas Symphony" } }
                             p {
-                                "Operator-led process for coordinating multi-model teams across bounded work lanes, adversarial reviews, and strict evidence requirements."
+                                "My operator-led process for coordinating multi-model teams across bounded work lanes, adversarial reviews, and strict evidence requirements."
                             }
-                            a href="/symphony" class="card-link" { "View Orchestration Map →" }
+                            a href="/symphony" class="card-link" { "View Orchestration Map ->" }
                         }
                     }
                 }
             }
 
-            // Silicon Telemetry & Empirical Proof Banner
+            // Historical Silicon Receipt & Workstation Audit Banner
             section class="proof-section" aria-labelledby="proof-heading" {
                 div class="container" {
                     div class="proof-box" {
                         div class="proof-header" {
-                            span class="badge" { "GB10 SILICON RECEIPT & PRACTICE LEDGER" }
-                            h2 id="proof-heading" { "Physical Silicon Proof Over Promises" }
+                            span class="badge is-amber" { "HISTORICAL GB10 RECEIPT (REGENERATING) & WORKSTATION LEDGER (PARTIAL)" }
+                            h2 id="proof-heading" { "Workstation & Historical Inference Telemetry" }
                             p class="section-desc" {
-                                "Recorded on NVIDIA DGX Spark GB10 (receipt gb10_canonical_1789907893_4d762, currently REGENERATING under the stricter September 23, 2026 reproducibility rule) alongside the workstation software audit."
+                                "Recorded on NVIDIA DGX Spark GB10 (receipt gb10_canonical_1789907893_4d762, currently REGENERATING under the stricter September 23, 2026 reproducibility bar) alongside my SHA-deduped workstation audit."
                             }
                         }
                         div class="proof-stats grid stats-grid" {
-                            div class="stat-card" {
+                            div class="stat-card is-amber" {
                                 p class="stat-value tabular-nums" { "553.14" }
-                                p class="stat-unit" { "tok/s" }
+                                p class="stat-unit" { "tok/s · REGENERATING" }
                                 p class="stat-label" { "TinyLlama-1.1B continuous batching on GB10" }
                             }
-                            div class="stat-card" {
+                            div class="stat-card is-amber" {
                                 p class="stat-value tabular-nums" { "2.06 us" }
-                                p class="stat-unit" { "p50 fork latency" }
+                                p class="stat-unit" { "p50 fork latency · REGENERATING" }
                                 p class="stat-label" { "Zero-copy KV fork sequence admission" }
                             }
-                            div class="stat-card" {
+                            div class="stat-card is-amber" {
                                 p class="stat-value tabular-nums" { "500.0x" }
-                                p class="stat-unit" { "memory reduction" }
+                                p class="stat-unit" { "memory reduction · REGENERATING" }
                                 p class="stat-label" { "Pre-forked prefix cache sharing vs full prefill" }
                             }
                             div class="stat-card" {
                                 p class="stat-value tabular-nums" { "4,701" }
-                                p class="stat-unit" { "commits across 94 project trees" }
-                                p class="stat-label" { "Workstation forensic ledger paired with 79.9M AI I/O tokens" }
+                                p class="stat-unit" { "commits · 94 project trees" }
+                                p class="stat-label" { "Workstation forensic ledger paired with 79.9M AI I/O tokens (PARTIAL export)" }
                             }
                         }
                         div class="proof-footer hero-actions" {
-                            a href="/evidence" class="btn btn-primary" { "Open Evidence Hub & Cryptographic Ledger" }
+                            a href="/evidence" class="btn btn-primary" { "Open Evidence Hub & Claims Index" }
                             a href="/software" class="btn btn-secondary" { "Inspect Software Practice Timeline" }
                         }
                     }
@@ -188,7 +627,7 @@ pub fn render_home_page() -> Markup {
                         }
                         article {
                             strong { "2025 onward · AI Architect" }
-                            span { "Self-funded sovereign AI engineering across 94 project trees, 4,701 commits, and Grace Blackwell silicon" }
+                            span { "Self-funded sovereign AI engineering across 94 project trees, 4,701 commits, pure Omega, and Grace Blackwell silicon" }
                         }
                     }
 
@@ -231,12 +670,12 @@ pub fn render_home_page() -> Markup {
                         }
                         div class="nanomaterials-links" {
                             a href="https://digitalcommons.wku.edu/theses/2101/" target="_blank" rel="noopener noreferrer" {
-                                "Read 2018 Master's Thesis (digitalcommons.wku.edu/theses/2101/) →"
+                                "Read 2018 Master's Thesis (digitalcommons.wku.edu/theses/2101/) ->"
                             }
                             a href="https://pubmed.ncbi.nlm.nih.gov/30931213/" target="_blank" rel="noopener noreferrer" {
-                                "Read 2019 Nanomaterials Paper (PMID 30931213) →"
+                                "Read 2019 Nanomaterials Paper (PMID 30931213) ->"
                             }
-                            a href="/scholar" { "Open Scholar Index & Omega Manuscript →" }
+                            a href="/scholar" { "Open Scholar Index & Omega Manuscript ->" }
                         }
                     }
 
@@ -256,10 +695,11 @@ pub fn render_home_page() -> Markup {
                             "Atlas brings together the discipline I learned in chemistry, the accountability I learned in manufacturing, the care I learned through community, and years of independent work in software and AI."
                         }
                         p {
-                            "AEGIS extends Atlas into an on-prem defender for authorized networks, passing 59 of 62 checks (95.2%) in its frozen evaluation suite. AIEN expands this foundation into a compiled sovereign cognitive architecture on dedicated Grace Blackwell silicon with zero disk secrets and verified 2.06 us sequence branching."
+                            "AEGIS extends Atlas into an on-prem defender for authorized networks, passing 59 of 62 checks (95.2%) in its frozen evaluation suite. AIEN expands this foundation into a compiled sovereign cognitive architecture on dedicated Grace Blackwell silicon with zero disk secrets and verified 2.06 microsecond sequence branching."
                         }
-                        div style="display: flex; align-items: center; gap: 20px; margin: 24px 0; flex-wrap: wrap;" {
+                        div class="aien-avatar-row" {
                             video
+                                class="aien-avatar-video"
                                 src="/images/aien-avatar.mp4"
                                 poster="/images/aien-avatar-poster.webp"
                                 autoplay
@@ -267,9 +707,8 @@ pub fn render_home_page() -> Markup {
                                 loop
                                 playsinline
                                 aria-label="AIEN"
-                                style="width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 0 25px rgba(168, 85, 247, 0.4); border: 2px solid #a855f7; object-fit: cover; flex-shrink: 0;"
                             {}
-                            p style="margin: 0; font-size: 15px; max-width: 44ch;" {
+                            p class="aien-avatar-caption" {
                                 "Meet AIEN: a brave butterfly mind standing up for his friends, guarding the boundary, and executing autonomous sovereign intelligence."
                             }
                         }
@@ -295,7 +734,7 @@ pub fn render_home_page() -> Markup {
                     }
                 }
 
-                div class="prose" style="max-width: var(--reading); margin-bottom: 36px;" {
+                div class="prose" style="max-width: var(--reading); margin-bottom: 32px;" {
                     p {
                         (render_his_words("I built people up and watched them lead. Heart gets a person in the door. Proof earns their respect.", true))
                     }
@@ -316,7 +755,7 @@ pub fn render_home_page() -> Markup {
                                     "Mom has been my warrior, my best friend, and my hero. She fought to bring my brother and me to safety, went back to high school in her forties, finished what life interrupted, and earned her GED. I watched her cross that stage, and she stood beside me when I crossed mine at Western Kentucky University in May 2016."
                                 }
                                 p {
-                                    "Everything I build traces back to her endurance. When skeptics doubted whether someone outside traditional software engineering could build native cognitive engines or sovereign AI, I turned that doubt into fuel."
+                                    "Everything I build traces back to her endurance. When skeptics doubted whether someone outside traditional software engineering could build native cognitive engines or bare-silicon proof systems, I turned that doubt into fuel."
                                 }
                             }
                             div class="mom-story-gallery" {
@@ -346,7 +785,7 @@ pub fn render_home_page() -> Markup {
                         p class="chapter-tag" { "Roots & Home" }
                         h3 { "The family who formed me." }
                         p {
-                            "Granny and Papa gave us land, roots, and a humble home on the farm. My sister Victoria, my little brother, Granny, Devin, and Mom remain the anchor of my life. Software and AI architecture are not separate from that foundation: keep faith with the people, measure reality honestly, and leave something stronger behind."
+                            "Granny and Papa gave me land, roots, and a humble home on the farm. My sister Victoria, my little brother, Granny, Devin, and Mom remain the anchor of my life. Software and AI architecture are not separate from that foundation: keep faith with the people, measure reality honestly, and leave something stronger behind."
                         }
                         figure class="photo-card" style="margin-top: 24px;" {
                             img
@@ -354,7 +793,7 @@ pub fn render_home_page() -> Markup {
                                 alt="Family group photo showing Victoria, Granny holding Ruby the dachshund, Summer, Drake Stapleton, Devin, and Drake's mother, with his brother kneeling in front"
                                 loading="lazy";
                             figcaption {
-                                "Left to right: Victoria, Granny holding Ruby, Summer, me, Devin, and Mom, with my brother kneeling front and center. Dad and Papa are with us in spirit."
+                                "Left to right: Victoria, Granny holding Ruby, Summer, me, Devin, and Mom, with my brother kneeling front and center. Dad and Papa are with me in spirit."
                             }
                         }
                     }
@@ -368,12 +807,12 @@ pub fn render_home_page() -> Markup {
                             "My dad was Russell Ballentine. He welcomed two terrified boys with patience, dignity, and an open heart, and on December 3, 2007 he officially adopted my brother and me in court. Every degree and scientific paper from my WKU years carries his surname."
                         }
                         p {
-                            "He was a gifted carpenter and a junior preacher who drove nearly two hours each way to provide for us. He passed away in 2019, and I built Atlas around memory, truth, dignity, and the questions he taught me to ask."
+                            "He was a gifted carpenter and a junior preacher who drove nearly two hours each way to provide for my family. He passed away in 2019, and I built Atlas around memory, truth, dignity, and the questions he taught me to ask."
                         }
                         p {
                             strong { "My dad was my rock. " }
-                            a href="/dad" style="color: var(--accent-bright); text-decoration: underline;" {
-                                "Read the full memorial for Russell Ballentine →"
+                            a href="/dad" style="color: var(--accent-cyan); text-decoration: underline;" {
+                                "Read the full memorial for Russell Ballentine ->"
                             }
                         }
                     }

@@ -6,16 +6,23 @@ pub fn render_footer() -> Markup {
         footer class="site-footer" {
             div class="site-footer-inner" {
                 div class="site-footer-identity" {
-                    p class="site-footer-name" { "Drake Stapleton" }
-                    p class="site-footer-line" { "Freedom Fighter. AI Architect. Operator." }
-                    p class="site-footer-line" { "Springfield, Missouri." }
+                    p class="site-footer-name" { "M. Drake Stapleton" }
+                    p class="site-footer-line" { "Constitutional Lawmaker · AI Architect & Operator · Springfield, Missouri." }
+                    p class="site-footer-line" { "Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers." }
                     p class="site-footer-line" {
-                        (render_his_words("His own words, spoken aloud.", false))
-                        " Everything else was drafted with AI and kept only with his approval."
+                        (render_his_words("My own words, spoken aloud.", false))
+                        " Everything else was drafted with AI tools under my direction and kept only with my approval."
+                    }
+                    div class="site-footer-surfaces" aria-label="Unified Silicon Instrument Surfaces" {
+                        a href="https://www.aienos.com/" target="_blank" rel="noopener noreferrer" { "aienos.com" }
+                        a href="https://interplane.io/" target="_blank" rel="noopener noreferrer" { "interplane.io" }
+                        a href="https://interplane.io/explore" target="_blank" rel="noopener noreferrer" { "Interplane Forge" }
+                        a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" { "X @drakestapleton" }
+                        a href="/llms.txt" { "llms.txt" }
                     }
                 }
                 nav class="site-footer-links" aria-label="Explore the site" {
-                    a href="/" { "Life" }
+                    a href="/" { "Identity" }
                     a href="/works" { "Works" }
                     a href="/scholar" { "Scholar" }
                     a href="/dad" { "Dad" }

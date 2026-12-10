@@ -1,40 +1,66 @@
-.interest-home { color: var(--on-dark); background: var(--navy); }
+/* Silicon Instrument Panel Conversation / Interest Stylesheet */
+.interest-home {
+  color: var(--ink-primary, #f1f5f9);
+  background: var(--bg-surface, #0c1017);
+  border-top: 1px solid var(--border-subtle, #1e293b);
+}
 .interest-home-grid {
   padding-top: var(--section);
   padding-bottom: var(--section);
   display: grid;
-  grid-template-columns: .42fr .58fr;
+  grid-template-columns: 0.42fr 0.58fr;
   gap: clamp(36px, 7vw, 96px);
   align-items: start;
 }
-.interest-home .portrait-index { color: var(--accent-bright); }
-.interest-home h2 { color: var(--white); }
-.interest-home-grid > div:first-child p { margin: 18px 0 0; color: var(--on-dark-copy); font-size: 18px; line-height: 1.7; }
+.interest-home .portrait-index {
+  color: var(--accent-cyan, #38bdf8);
+}
+.interest-home h2 {
+  color: var(--ink-primary, #f1f5f9);
+}
+.interest-home-grid > div:first-child p {
+  margin: 18px 0 0;
+  color: var(--ink-secondary, #94a3b8);
+  font-size: 17px;
+  line-height: 1.7;
+}
 
-.interest-page { padding-bottom: var(--section); }
+.interest-page {
+  padding-bottom: var(--section);
+}
 .interest-form {
   position: relative;
   display: grid;
   gap: 22px;
-  padding: 28px;
-  color: var(--ink);
-  background: var(--white);
-  border: 1px solid var(--line-strong);
+  padding: clamp(22px, 3.5vw, 32px);
+  color: var(--ink-primary, #f1f5f9);
+  background: var(--bg-card, #111722);
+  border: 1px solid var(--border-strong, #293548);
+  border-radius: 8px;
 }
-.interest-home .interest-form { background: var(--paper); }
+.interest-home .interest-form {
+  background: var(--bg-card, #111722);
+}
 .interest-card-label,
 .interest-form label,
 .interest-more summary {
   display: grid;
   gap: 8px;
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 740;
-  letter-spacing: .07em;
+  color: var(--ink-secondary, #94a3b8);
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.interest-card-label { margin: 0 0 4px; color: var(--red); }
-.interest-fields { display: grid; gap: 16px; }
+.interest-card-label {
+  margin: 0 0 4px;
+  color: var(--accent-cyan, #38bdf8);
+}
+.interest-fields {
+  display: grid;
+  gap: 16px;
+}
 .interest-form input[type="text"],
 .interest-form input[type="email"],
 .interest-form select,
@@ -42,59 +68,81 @@
   width: 100%;
   min-height: 44px;
   padding: 12px 14px;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
-  background: var(--white);
-  font-size: 16px;
+  border: 1px solid var(--border-strong, #293548);
+  border-radius: 6px;
+  color: var(--ink-primary, #f1f5f9);
+  background: var(--bg-base, #07090d);
+  font-family: var(--sans, Inter, ui-sans-serif, system-ui, sans-serif);
+  font-size: 15.5px;
   line-height: 1.45;
 }
-.interest-form textarea { resize: vertical; min-height: 92px; }
+.interest-form input:focus-visible,
+.interest-form select:focus-visible,
+.interest-form textarea:focus-visible {
+  outline: 2px solid var(--accent-cyan, #38bdf8);
+  outline-offset: 2px;
+  border-color: var(--accent-cyan, #38bdf8);
+}
+.interest-form textarea {
+  resize: vertical;
+  min-height: 108px;
+}
 .interest-more {
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle, #1e293b);
 }
 .interest-more summary {
   cursor: pointer;
   list-style: none;
-  color: var(--red);
+  color: var(--accent-cyan, #38bdf8);
   min-height: 44px;
   display: flex;
   align-items: center;
 }
-.interest-more summary::-webkit-details-marker { display: none; }
-.interest-more[open] summary { margin-bottom: 16px; }
+.interest-more summary::-webkit-details-marker {
+  display: none;
+}
+.interest-more[open] summary {
+  margin-bottom: 16px;
+}
 .interest-consent {
   display: grid;
   grid-template-columns: 20px 1fr;
   gap: 10px;
   align-items: start;
+  font-family: var(--sans, Inter, ui-sans-serif, system-ui, sans-serif);
   text-transform: none;
   letter-spacing: 0;
   font-size: 14px;
   font-weight: 500;
-  color: var(--copy);
+  color: var(--ink-secondary, #94a3b8);
   min-height: 44px;
 }
 .interest-consent input {
   margin-top: 3px;
   width: 18px;
   height: 18px;
-  accent-color: var(--red);
+  accent-color: var(--accent-cyan, #38bdf8);
 }
 .interest-form button {
   justify-self: start;
   min-height: 44px;
-  padding: 13px 22px;
-  border: 0;
-  color: var(--white);
-  background: var(--red);
-  font-size: 13px;
-  font-weight: 780;
-  letter-spacing: .08em;
+  padding: 12px 24px;
+  border: 1px solid var(--accent-cyan, #38bdf8);
+  border-radius: 6px;
+  color: #07090d;
+  background: var(--accent-cyan, #38bdf8);
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
 }
-.interest-form button:hover { background: var(--red-deep); }
+.interest-form button:hover {
+  background: var(--accent-cyan-bright, #22d3ee);
+  border-color: var(--accent-cyan-bright, #22d3ee);
+}
 .interest-honeypot {
   position: absolute;
   left: -10000px;
@@ -107,78 +155,31 @@
 }
 .interest-received,
 #interest-received-banner {
-  max-width: 640px;
-  padding: 28px 32px;
-  border: 1px solid var(--line-strong);
-  border-left: 4px solid var(--red);
-  background: var(--white);
-  color: var(--ink);
+  max-width: 680px;
+  padding: 24px 28px;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-left: 4px solid var(--accent-phosphor, #34d399);
+  border-radius: 8px;
+  background: var(--bg-card, #111722);
+  color: var(--ink-primary, #f1f5f9);
 }
 #interest-received-banner[hidden] {
   display: none;
 }
 .interest-received h2,
 #interest-received-banner h2 {
-  margin: 10px 0 12px;
-  color: var(--navy);
+  margin: 8px 0 10px;
+  color: var(--ink-primary, #f1f5f9);
 }
 .interest-received p,
 #interest-received-banner p {
   margin: 0;
-  color: var(--copy);
-  font-size: 18px;
+  color: var(--ink-secondary, #94a3b8);
+  font-size: 16px;
 }
 
 @media (max-width: 820px) {
-  .interest-home-grid { grid-template-columns: 1fr; }
-}
-
-@media (prefers-color-scheme: dark) {
-  .interest-form,
-  .interest-home .interest-form {
-    background: var(--dark-surface, #151a23);
-    border-color: var(--line-strong);
-    color: #f4f7fb;
-  }
-  .interest-card-label {
-    color: var(--red, #ff735e);
-  }
-  .interest-form label,
-  .interest-more summary {
-    color: var(--on-dark-copy, #cbd5e1);
-  }
-  .interest-consent {
-    color: var(--on-dark-copy, #cbd5e1);
-  }
-  .interest-form input[type="text"],
-  .interest-form input[type="email"],
-  .interest-form select,
-  .interest-form textarea {
-    background: #0d1117;
-    border-color: var(--line-strong);
-    color: #f4f7fb;
-  }
-  .interest-form button {
-    background: #8a2f22;
-    color: #fff8ee;
-  }
-  .interest-form button:hover {
-    background: #a9462b;
-    color: #fff8ee;
-  }
-  .interest-received,
-  #interest-received-banner {
-    background: var(--dark-surface, #151a23);
-    border-color: var(--line-strong);
-    border-left-color: var(--red, #ff735e);
-    color: #f4f7fb;
-  }
-  .interest-received h2,
-  #interest-received-banner h2 {
-    color: #f4f7fb;
-  }
-  .interest-received p,
-  #interest-received-banner p {
-    color: #cbd5e1;
+  .interest-home-grid {
+    grid-template-columns: 1fr;
   }
 }

@@ -153,9 +153,9 @@ impl TimelineMetric {
 
     fn color(self) -> &'static str {
         match self {
-            TimelineMetric::Lines => "#a9462b",
-            TimelineMetric::Commits => "#5a4668",
-            TimelineMetric::Tokens => "#9a712d",
+            TimelineMetric::Lines => "#38bdf8",
+            TimelineMetric::Commits => "#818cf8",
+            TimelineMetric::Tokens => "#34d399",
         }
     }
 
@@ -341,13 +341,13 @@ fn render_timeline_panel(metric: TimelineMetric, initially_active: bool) -> Mark
                                     x2=(format!("{:.1}", width - pad_right))
                                     y1=(format!("{y:.1}"))
                                     y2=(format!("{y:.1}"))
-                                    stroke="rgba(43, 34, 51, 0.16)"
+                                    stroke="rgba(148, 163, 184, 0.16)"
                                     stroke-width="1" {}
                                 text
                                     x=(format!("{:.1}", pad_left - 8.0))
                                     y=(format!("{:.1}", y + 3.5))
                                     text-anchor="end"
-                                    fill="#6d626a"
+                                    fill="#94a3b8"
                                     font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
                                     font-size="10"
                                 {
@@ -378,7 +378,7 @@ fn render_timeline_panel(metric: TimelineMetric, initially_active: bool) -> Mark
                                         x=(format!("{:.1}", pad_left + (idx as f64) * step + step * 0.5))
                                         y=(format!("{:.1}", height - 12.0))
                                         text-anchor="middle"
-                                        fill="#6d626a"
+                                        fill="#94a3b8"
                                         font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
                                         font-size="10"
                                     {
@@ -400,7 +400,7 @@ fn render_timeline_panel(metric: TimelineMetric, initially_active: bool) -> Mark
                             cy=(format!("{peak_cy:.1}"))
                             r="4"
                             fill=(metric.color())
-                            stroke="#fffaf3"
+                            stroke="#07090d"
                             stroke-width="1.5" {}
 
                         text

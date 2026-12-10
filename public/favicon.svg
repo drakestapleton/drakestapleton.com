@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Drake Stapleton">
-  <rect width="64" height="64" fill="#2b2233"/>
-  <path d="M14 12h18c13 0 21 8 21 20S45 52 32 52H14V12Zm10 9v22h7c8 0 12-4 12-11s-4-11-12-11h-7Z" fill="#fff8ee"/>
-  <rect x="14" y="47" width="29" height="5" fill="#ef8b67"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="M. Drake Stapleton">
+  <rect width="64" height="64" rx="10" fill="#07090d"/>
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <path d="M15 13h17c13 0 21 8 21 19S45 51 32 51H15V13Zm9 8v22h8c8 0 12-4 12-11s-4-11-12-11h-8Z" fill="#f1f5f9"/>
+  <rect x="15" y="47" width="29" height="4" rx="2" fill="#38bdf8"/>
 </svg>

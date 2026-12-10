@@ -1,14 +1,15 @@
+/* Silicon Instrument Panel Reader Stylesheet */
 .reader {
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding: 2rem 1rem 3.5rem;
-  overflow-x: hidden;
-  color: var(--ink, #1c1915);
-  background: var(--paper, #f7f4ee);
-  font-family: var(--sans, Georgia, "Times New Roman", serif);
-  font-size: 1.125rem;
-  line-height: 1.7;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter, 1.25rem) 4rem;
+  overflow-x: clip;
+  color: var(--ink-primary, #f1f5f9);
+  background: var(--bg-base, #07090d);
+  font-family: var(--sans, Inter, ui-sans-serif, system-ui, sans-serif);
+  font-size: 1.0625rem;
+  line-height: 1.72;
   overflow-wrap: break-word;
 }
 
@@ -16,61 +17,69 @@
 .reader article,
 .reader-header,
 .reader-content {
-  width: min(66ch, 100%);
-  max-width: 66ch;
+  width: min(72ch, 100%);
+  max-width: 72ch;
   margin-inline: auto;
 }
 
 .reader-header {
-  margin-bottom: 2rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line, rgba(43, 34, 51, 0.18));
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle, #1e293b);
 }
 
 .reader-summary {
-  margin: 0.75rem 0 0;
-  color: var(--copy, #544a52);
-  font-size: 1.15rem;
+  margin: 0.85rem 0 0;
+  color: var(--ink-secondary, #94a3b8);
+  font-size: 1.125rem;
   line-height: 1.65;
-  max-width: 66ch;
+  max-width: 68ch;
 }
 
 .reader h1 {
   margin: 0 0 0.75rem;
-  color: var(--navy, var(--ink, #1c1915));
-  font-family: var(--display, Georgia, "Times New Roman", serif);
-  font-size: 2.15rem;
-  font-weight: 500;
-  line-height: 1.15;
+  color: var(--ink-primary, #f1f5f9);
+  font-family: var(--display, Inter, ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(1.9rem, 4vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
 .reader p {
   text-wrap: pretty;
+  color: var(--ink-secondary, #94a3b8);
+}
+
+.reader strong {
+  color: var(--ink-primary, #f1f5f9);
 }
 
 .reader a {
-  color: inherit;
+  color: var(--accent-cyan, #38bdf8);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
+  text-underline-offset: 0.18em;
 }
 
 .reader a:hover {
-  color: var(--red, #a9462b);
+  color: var(--accent-cyan-bright, #22d3ee);
 }
 
 .reader a:focus-visible {
-  outline: 3px solid var(--red, #a9462b);
+  outline: 2px solid var(--accent-cyan, #38bdf8);
   outline-offset: 3px;
 }
 
 .reader-date {
-  margin: 0 0 1.25rem;
-  color: var(--muted, #6d626a);
+  margin: 0 0 0.9rem;
+  color: var(--accent-cyan, #38bdf8);
   font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .reader ul.reader-index {
@@ -80,8 +89,8 @@
 }
 
 .reader-index article {
-  padding-block: 1.1rem 1.25rem;
-  border-bottom: 1px solid var(--line, rgba(43, 34, 51, 0.18));
+  padding-block: 1.15rem 1.3rem;
+  border-bottom: 1px solid var(--border-subtle, #1e293b);
 }
 
 .reader-index > li:nth-child(n + 2) {
@@ -96,15 +105,12 @@
 }
 
 .reader-index h2 {
-  margin: 0 0 0.3rem;
-  color: var(--navy, var(--ink, #1c1915));
-  font-family: var(--display, Georgia, "Times New Roman", serif);
-  font-size: 1.45rem;
-  font-weight: 500;
+  margin: 0 0 0.35rem;
+  color: var(--ink-primary, #f1f5f9);
+  font-family: var(--display, Inter, ui-sans-serif, system-ui, sans-serif);
+  font-size: 1.4rem;
+  font-weight: 650;
   line-height: 1.25;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
 }
 
 .reader-index .reader-date {
@@ -125,21 +131,24 @@
 .reader-content h4,
 .reader-content h5,
 .reader-content h6 {
-  margin: 1.75rem 0 0.5rem;
-  color: var(--navy, var(--ink, #1c1915));
-  font-family: var(--display, Georgia, "Times New Roman", serif);
-  font-weight: 500;
+  margin: 2rem 0 0.65rem;
+  color: var(--ink-primary, #f1f5f9);
+  font-family: var(--display, Inter, ui-sans-serif, system-ui, sans-serif);
+  font-weight: 680;
+  letter-spacing: -0.02em;
   line-height: 1.25;
 }
 
 .reader-body h2,
 .reader-content h2 {
   font-size: 1.45rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle, #1e293b);
 }
 
 .reader-body h3,
 .reader-content h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
 .reader-body p,
@@ -148,31 +157,35 @@
 .reader-content p,
 .reader-content ul,
 .reader-content ol {
-  margin: 0 0 1rem;
+  margin: 0 0 1.05rem;
+  color: var(--ink-secondary, #94a3b8);
 }
 
 .reader-body ul,
 .reader-body ol,
 .reader-content ul,
 .reader-content ol {
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 1.35rem;
 }
 
 .reader-body li + li,
 .reader-content li + li {
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
 }
 
 .reader-body blockquote,
 .reader-content blockquote {
-  margin: 0 0 1rem;
-  padding-inline-start: 1rem;
-  border-inline-start: 2px solid var(--navy, var(--ink, #1c1915));
+  margin: 1.25rem 0;
+  padding: 0.85rem 1.15rem;
+  border-inline-start: 3px solid var(--accent-cyan, #38bdf8);
+  background: var(--bg-surface, #0c1017);
+  border-radius: 0 6px 6px 0;
 }
 
 .reader-body blockquote p,
 .reader-content blockquote p {
   margin: 0;
+  color: var(--ink-primary, #f1f5f9);
 }
 
 .reader-content pre {
@@ -180,16 +193,23 @@
   max-width: 100%;
   padding: 1rem 1.15rem;
   border-radius: 6px;
-  background: var(--navy-deep, #18111f);
-  color: var(--on-dark, #fff8ee);
+  border: 1px solid var(--border-subtle, #1e293b);
+  background: var(--bg-surface, #0c1017);
+  color: var(--ink-primary, #f1f5f9);
   font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .reader-content code {
   font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-  font-size: 0.9em;
+  font-size: 0.88em;
+  color: var(--accent-cyan-bright, #22d3ee);
+  background: rgba(56, 189, 248, 0.08);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
 }
 
 .reader-content pre code {
@@ -202,81 +222,50 @@
   overflow-x: auto;
   max-width: 100%;
   -webkit-overflow-scrolling: touch;
-  margin: 1.25rem 0;
+  margin: 1.4rem 0;
+  border: 1px solid var(--border-subtle, #1e293b);
+  border-radius: 6px;
+  background: var(--bg-surface, #0c1017);
 }
 
 .table-scroll table,
 .reader-content table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
-  line-height: 1.45;
+  font-size: 0.92rem;
+  line-height: 1.48;
 }
 
 .table-scroll th,
 .table-scroll td,
 .reader-content th,
 .reader-content td {
-  padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid var(--line, rgba(43, 34, 51, 0.18));
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border-subtle, #1e293b);
   text-align: left;
   vertical-align: top;
 }
 
-.table-scroll th,
-.reader-content th {
-  color: var(--navy, #2b2233);
-  font-weight: 700;
-  border-bottom-width: 2px;
+.table-scroll td,
+.reader-content td {
+  color: var(--ink-secondary, #94a3b8);
 }
 
-@media (prefers-color-scheme: dark) {
-  .reader {
-    color: var(--ink, #f4f7fb);
-    background: var(--paper, #0d1117);
-  }
-  .reader h1,
-  .reader-index h2,
-  .reader-body h2,
-  .reader-body h3,
-  .reader-body h4,
-  .reader-body h5,
-  .reader-body h6,
-  .reader-content h2,
-  .reader-content h3,
-  .reader-content h4,
-  .reader-content h5,
-  .reader-content h6,
-  .table-scroll th,
-  .reader-content th {
-    color: var(--navy, #f4f7fb);
-  }
-  .reader-summary,
-  .reader-content p,
-  .reader-content li,
-  .reader-content td {
-    color: var(--copy, #c7d0dc);
-  }
-  .reader-date {
-    color: var(--muted, #929cab);
-  }
-  .reader-header,
-  .reader-index article,
-  .table-scroll th,
-  .table-scroll td,
-  .reader-content th,
-  .reader-content td {
-    border-color: var(--line, rgba(217, 226, 239, 0.16));
-  }
-  .reader-content pre {
-    background: var(--dark-surface, #151a23);
-    border: 1px solid var(--line, rgba(217, 226, 239, 0.16));
-  }
+.table-scroll th,
+.reader-content th {
+  color: var(--ink-primary, #f1f5f9);
+  background: var(--bg-card, #111722);
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-strong, #293548);
 }
 
 @media (max-width: 40rem) {
   .reader {
-    padding: 1rem;
+    padding: 1.5rem 1rem 3rem;
   }
 }
 
