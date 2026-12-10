@@ -385,6 +385,8 @@ fn verify_site(dist: &Path) {
         "llms.txt",
         "sitemap.xml",
         "robots.txt",
+        "prove_it.sh",
+        "live-soak.json",
     ];
     for root_file in required_root_files {
         let root_path = dist.join(root_file);

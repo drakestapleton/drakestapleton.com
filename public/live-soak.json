@@ -1,0 +1,18 @@
+{
+  "status": "RUNNING",
+  "mode": "NOMINAL",
+  "target_hours": 72,
+  "ticks": 80,
+  "elapsed_seconds": 23825,
+  "elapsed_hours": 6.62,
+  "progress_pct": 9.19,
+  "down_nodes": "0/6",
+  "temp_c": 52.9,
+  "nvidia_mods": 0,
+  "xid_delta": 0,
+  "alerts_emitted": 0,
+  "seq": 79,
+  "merkle_root": "609b3c1982f0668f312648a45a76d66b8ec2b3c58643df76836bcf9c468c1ecd",
+  "last_tick_utc": "2026-12-10T21:26:43Z",
+  "daemon_pid": 1795721
+}
