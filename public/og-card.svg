@@ -21,15 +21,15 @@
   <text x="92" y="302" fill="#38bdf8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="-1">Constitutional Lawmaker for bare-silicon intelligence.</text>
   <text x="92" y="366" fill="#94a3b8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="23">4-Rung Closed-Loop Flywheel · OMSC01 · OMBN01 · OMAP01 · ORESSD01 &lt; 4 KiB Seed</text>
   <rect x="92" y="422" width="236" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="112" y="454" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">OMSC01 CAPSULES</text>
+  <text x="112" y="454" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">OMSC01 CAPSULES</text>
   <text x="112" y="494" fill="#f1f5f9" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">633 .omp</text>
   <rect x="348" y="422" width="246" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="368" y="454" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">GB10 SM121</text>
+  <text x="368" y="454" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">GB10 SM121</text>
   <text x="368" y="494" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">991.23 TF</text>
   <rect x="614" y="422" width="236" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="634" y="454" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">REFLEX P50</text>
-  <text x="634" y="494" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">5.8 us</text>
+  <text x="634" y="454" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">REFLEX P50</text>
+  <text x="634" y="494" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">5.8 µs</text>
   <rect x="870" y="422" width="238" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="890" y="454" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">EPISTEMIC FLOOR</text>
+  <text x="890" y="454" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">EPISTEMIC FLOOR</text>
   <text x="890" y="494" fill="#818cf8" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">0 sorry</text>
 </svg>

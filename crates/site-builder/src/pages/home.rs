@@ -47,7 +47,7 @@ fn render_flywheel_svg() -> Markup {
             circle cx="774" cy="36" r="4" fill="#f59e0b" {}
             text x="578" y="42" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 03 · OMAP01" }
             text x="578" y="68" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" { "Cyber-Physical Reflex" }
-            text x="578" y="92" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" { "991.23 TF · 5.8 us p50" }
+            text x="578" y="92" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" { "991.23 TF · 5.8 µs p50" }
 
             // Connector 3 -> 4
             line x1="796" y1="64" x2="830" y2="64" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#fw-arrow-amber)" {}
@@ -116,7 +116,7 @@ fn render_flywheel_svg() -> Markup {
             rect x="12" y="214" width="292" height="76" rx="8" fill="#111722" stroke="#f59e0b" stroke-width="1.6" {}
             text x="26" y="235" fill="#f59e0b" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" { "RUNG 03 · OMAP01 APPLIANCE" }
             text x="26" y="257" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" { "Cyber-Physical Reflex" }
-            text x="26" y="277" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" { "991.23 TF · 5.8 us p50 · INV-1..9" }
+            text x="26" y="277" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" { "991.23 TF · 5.8 µs p50 · INV-1..9" }
             line x1="158" y1="290" x2="158" y2="312" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#fw-m-amber)" {}
 
             // Rung 04
@@ -237,7 +237,11 @@ pub fn render_home_page() -> Markup {
                             }
                             p class="sip-metric-sub" { "Fail-closed proof gate" }
                             p class="sip-metric-note" {
-                                "0 native_decide, -DwarningAsError=true, 1-bit tamper -> rc=61, replay -> 409 (2026-12-10)."
+                                "0 native_decide, "
+                                span class="nowrap-token" { "-DwarningAsError=true" }
+                                ", 1-bit tamper -> "
+                                span class="nowrap-token" { "rc=61" }
+                                ", replay -> 409 (2026-12-10)."
                             }
                         }
                     }
@@ -433,7 +437,7 @@ pub fn render_home_page() -> Markup {
                                 strong { "Historical GB10 benchmark receipt: " }
                                 "Earlier TinyLlama-1.1B continuous-batching telemetry ("
                                 code { "gb10_canonical_1789907893_4d762" }
-                                ": 553.14 tok/s, 2.06 us fork, 500.0x reduction) remains "
+                                ": 553.14 tok/s, 2.06 microsecond fork, 500.0x reduction) remains "
                                 strong { "REGENERATING" }
                                 " under the stricter September 23, 2026 reproducibility bar."
                             }
@@ -568,8 +572,8 @@ pub fn render_home_page() -> Markup {
                                 p class="stat-label" { "TinyLlama-1.1B continuous batching on GB10" }
                             }
                             div class="stat-card is-amber" {
-                                p class="stat-value tabular-nums" { "2.06 us" }
-                                p class="stat-unit" { "p50 fork latency · REGENERATING" }
+                                p class="stat-value tabular-nums" { "2.06" }
+                                p class="stat-unit" { "microseconds p50 fork · REGENERATING" }
                                 p class="stat-label" { "Zero-copy KV fork sequence admission" }
                             }
                             div class="stat-card is-amber" {

@@ -19,7 +19,7 @@ pub fn render_telemetry_bar() -> Markup {
                 span class="telemetry-sep" aria-hidden="true" { "|" }
                 span class="telemetry-stat is-phosphor" {
                     "REFLEX: "
-                    strong class="tabular-nums" { "5.8 us p50" }
+                    strong class="tabular-nums" { "5.8 microseconds p50" }
                 }
                 span class="telemetry-sep" aria-hidden="true" { "|" }
                 span class="telemetry-stat is-indigo" {

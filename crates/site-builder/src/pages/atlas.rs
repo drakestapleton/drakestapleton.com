@@ -43,7 +43,7 @@ const CORE_ORGANS: &[CoreOrgan<'static>] = &[
         href: "/aien",
         body: "Compiled native inference and memory engine executing on NVIDIA DGX Spark Grace Blackwell GB10 hardware with paged KV cache, zero-copy sequence branching, and hardware TPM 2.0 / Secure Enclave secret resolution.",
         mechanics: &[
-            "2.06 us zero-copy fork",
+            "2.06 microsecond zero-copy fork",
             "500.0x KV memory reduction",
             "4.8 MB native daemon RSS",
         ],

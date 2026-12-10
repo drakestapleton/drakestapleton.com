@@ -31,7 +31,7 @@ pub fn render_evidence_page() -> Markup {
                         span { "Peak Continuous Batching (TinyLlama-1.1B at C=16)" }
                     }
                     div class="silicon-metric-item" {
-                        strong class="tabular-nums" { "2.06 us" }
+                        strong class="tabular-nums" { "2.06 microseconds" }
                         span { "Median Fork Latency (500 branches, 32,768-token prefix)" }
                     }
                     div class="silicon-metric-item" {
@@ -39,7 +39,7 @@ pub fn render_evidence_page() -> Markup {
                         span { "Physical Memory Reduction (704.00 MB vs 352,000 MB naive)" }
                     }
                     div class="silicon-metric-item" {
-                        strong class="tabular-nums" { "13.04 us" }
+                        strong class="tabular-nums" { "13.04 microseconds" }
                         span { "Cold Fork to First Token (0 CPU Fallback)" }
                     }
                 }
