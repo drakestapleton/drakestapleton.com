@@ -1,7 +1,7 @@
 # Drake Stapleton
-> Freedom Fighter, AI Architect & Operator. A personal record of projects, research, and the life behind the work. Open to good conversation and research partnerships that advance what our generation can build with AI.
+> Freedom Fighter, AI Architect & Operator. Building a Machine-Native Habitat for deterministic AI self-play on bare Grace Blackwell silicon: verifiable-reward self-play, trustless distributed verification, permissionless open math/coding/optimization scoreboards, and sealed zero-C bare-metal silicon appliances. Nothing for sale, no login, no trackers.
 
-Drake Stapleton documents production orchestration, GPU systems, model training, community work, academic research, and Atlas. Built as a pure Rust static site (`crates/site-builder`, Maud + pulldown-cmark) with an optional Rust Axum server (`crates/site-server`).
+Drake Stapleton documents production orchestration, bare-silicon GPU systems, pure seeded Omega (`OM-2`), Lean 4 formal verification (`0 sorry`, `0 native_decide`, `-DwarningAsError=true`, mandatory negative controls, `XID_DELTA=0` on live silicon, explicit `OPEN` / `NOT_RUN` / `NOT_QUALIFIED` boundaries), model training, academic research, and Atlas. Built as a pure Rust static site (`crates/site-builder`, Maud + pulldown-cmark) with an optional Rust Axum server (`crates/site-server`).
 
 ## Core Pages
 - [Home](https://www.drakestapleton.com/): life, four core organs, Grace Blackwell telemetry summary, and project record

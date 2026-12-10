@@ -1,6 +1,8 @@
 # Drake Stapleton: Freedom Fighter, AI Architect & Operator
 
-The personal project record of Drake Stapleton: production orchestration, GPU systems, model training, research, and Atlas.
+The personal project record of Drake Stapleton: building a Machine-Native Habitat for deterministic AI self-play on bare Grace Blackwell silicon, pure seeded Omega (`OM-2`), compiled native inference, formal Lean 4 proofs, and Atlas.
+
+The work compounds across four loops: verifiable-reward self-play (`OMSC01` capsules, Lean 4 proofs, killed broken-model mutants), trustless distributed verification (`omega-droid-net`), permissionless open math/coding/optimization scoreboards (Covering Arrays, LABS, Legendre pairs, Erdos bounds, FMM, QECC, TSPLIB95), and sealed zero-C bare-metal silicon appliances. Non-negotiable epistemic floor across all proof repos: `sorry_count: 0`, `native_decide_count: 0`, `-DwarningAsError=true`, `axioms: [propext, Classical.choice, Quot.sound]` (or `[]`), mandatory load-bearing broken-model negative controls refuted (`broken_model_controls: verified`, `neg_ctrl_*` mutation kills), multi-node bit-exact parity, `XID_DELTA=0` on live silicon, and explicit `OPEN` / `NOT_RUN` / `NOT_QUALIFIED` boundaries. Nothing for sale, no login, no trackers.
 
 Open to good conversation and research partnerships that advance what our generation can build with AI.
 

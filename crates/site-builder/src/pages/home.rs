@@ -19,7 +19,7 @@ pub fn render_home_page() -> Markup {
                         "Freedom Fighter · AI Architect & Operator · Born 1994 · Tennessee to Springfield, Missouri"
                     }
                     p class="hero-lead" {
-                        "Building accountable AI architectures, compiled native inference, and sovereign systems on Grace Blackwell silicon. Every process runs under operator authority with verifiable proof records and zero uninspected abstractions."
+                        "Building a Machine-Native Habitat for deterministic AI self-play on bare Grace Blackwell silicon: verifiable-reward proof loops, trustless distributed verification, permissionless open math and optimization scoreboards, and sealed bare-metal silicon appliances. Every claim runs under operator authority with 0 sorry, 0 native_decide, load-bearing negative controls, XID_DELTA=0 live silicon receipts, and explicit OPEN boundaries."
                     }
                     div class="hero-actions" {
                         a href="/research" class="btn btn-primary" { "Read Inference Research" }
