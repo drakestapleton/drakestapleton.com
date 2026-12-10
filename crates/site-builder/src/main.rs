@@ -68,6 +68,32 @@ fn generate_sitemap_and_robots(dist: &Path, routes: &[(&str, &str)]) {
     println!("  [GEN] Emitted native sitemap.xml and robots.txt in: {}", dist.display());
 }
 
+fn og_image_url_for_route(route: &str) -> String {
+    if route == "/" {
+        "https://www.drakestapleton.com/og.png".to_string()
+    } else {
+        let slug = route.trim_start_matches('/').replace('/', "-");
+        format!("https://www.drakestapleton.com/images/og/{}.png", slug)
+    }
+}
+
+fn og_image_alt_for_route(route: &str, title: &str) -> String {
+    let clean_title = title.replace('\u{2014}', "-").replace('\u{2013}', "-");
+    let visual = match route {
+        "/" => "4-rung local AI and hardware verification overview card on an obsidian instrument grid",
+        "/evidence" => "Public test records, hardware telemetry metrics, and verification status card",
+        "/atlas" => "Personal AI boundary diagram separating memory, values, and human approval",
+        "/software" => "70-week build log card showing 4,701 commits across 94 project trees",
+        "/works" => "Catalog preview card for 10 shipped software systems and research papers",
+        "/scholar" | "/scholar/omega" => "Academic publications and 12-chapter manuscript browser preview card",
+        r if r.starts_with("/symphony") => "Multi-model team orchestration topology and phase card",
+        r if r.starts_with("/works/") => "Detailed engineering work dossier preview card",
+        "/404" => "Site directory card listing all pages on drakestapleton.com",
+        _ => "Silicon Instrument Panel preview card for drakestapleton.com",
+    };
+    format!("{} - {}", clean_title, visual)
+}
+
 fn render_and_write_page(
     dist: &Path,
     route: &str,
@@ -79,12 +105,16 @@ fn render_and_write_page(
     let title = meta.map(|m| m.title.as_str()).unwrap_or("Drake Stapleton");
     let desc = meta.map(|m| m.description.as_str()).unwrap_or("");
     let canonical = format!("https://www.drakestapleton.com{}", route);
+    let og_image = og_image_url_for_route(route);
+    let og_image_alt = og_image_alt_for_route(route, title);
 
     let doc_meta = PageMeta {
         title,
         description: desc,
         canonical_url: &canonical,
         current_route: route,
+        og_image_url: &og_image,
+        og_image_alt: &og_image_alt,
     };
 
     let page_content = markup_fn();
@@ -194,15 +224,26 @@ fn build_pure_rust_site(dist: &Path) {
     for (work_meta, html_body, filename) in parsed_works {
         let route = format!("/{}", work_meta.slug);
         let site_meta = metadata.get(&route);
-        let title = site_meta.map(|m| m.title.as_str()).unwrap_or(&work_meta.title);
-        let desc = site_meta.map(|m| m.description.as_str()).unwrap_or(&work_meta.summary);
+        let works_route = format!("/works/{}", work_meta.slug);
+        let works_site_meta = metadata.get(&works_route);
+        let title = site_meta
+            .map(|m| m.title.as_str())
+            .or_else(|| works_site_meta.map(|m| m.title.as_str()))
+            .unwrap_or(&work_meta.title);
+        let desc = site_meta
+            .map(|m| m.description.as_str())
+            .unwrap_or(&work_meta.summary);
         let canonical = format!("https://www.drakestapleton.com/{}", work_meta.slug);
+        let og_image = og_image_url_for_route(&route);
+        let og_image_alt = og_image_alt_for_route(&route, title);
 
         let doc_meta = PageMeta {
             title,
             description: desc,
             canonical_url: &canonical,
             current_route: &route,
+            og_image_url: &og_image,
+            og_image_alt: &og_image_alt,
         };
 
         let page_html = render_reader_page(&work_meta, &html_body);
@@ -216,17 +257,19 @@ fn build_pure_rust_site(dist: &Path) {
             .expect("Failed to write slug index.html");
 
         // Emit to /works/{slug}/index.html with works metadata
-        let works_route = format!("/works/{}", work_meta.slug);
-        let works_site_meta = metadata.get(&works_route);
         let works_title = works_site_meta.map(|m| m.title.as_str()).unwrap_or(title);
         let works_desc = works_site_meta.map(|m| m.description.as_str()).unwrap_or(desc);
         let works_canonical = format!("https://www.drakestapleton.com/works/{}", work_meta.slug);
+        let works_og_image = og_image_url_for_route(&works_route);
+        let works_og_image_alt = og_image_alt_for_route(&works_route, works_title);
 
         let works_doc_meta = PageMeta {
             title: works_title,
             description: works_desc,
             canonical_url: &works_canonical,
             current_route: &works_route,
+            og_image_url: &works_og_image,
+            og_image_alt: &works_og_image_alt,
         };
         let works_page_html = render_reader_page(&work_meta, &html_body);
         let works_markup = render_base_layout(&works_doc_meta, works_page_html);
@@ -251,11 +294,16 @@ fn build_pure_rust_site(dist: &Path) {
     let works_title = works_meta.map(|m| m.title.as_str()).unwrap_or("Works | Drake Stapleton");
     let works_desc = works_meta.map(|m| m.description.as_str()).unwrap_or("A public catalog of Drake Stapleton's shipped systems.");
 
+    let works_og_image = og_image_url_for_route("/works");
+    let works_og_image_alt = og_image_alt_for_route("/works", works_title);
+
     let works_doc_meta = PageMeta {
         title: works_title,
         description: works_desc,
         canonical_url: "https://www.drakestapleton.com/works",
         current_route: "/works",
+        og_image_url: &works_og_image,
+        og_image_alt: &works_og_image_alt,
     };
     let works_markup = render_base_layout(&works_doc_meta, render_works_index(&collected_works));
     fs::write(works_dir_out.join("index.html"), works_markup.into_string())
@@ -385,6 +433,8 @@ fn verify_site(dist: &Path) {
         "llms.txt",
         "sitemap.xml",
         "robots.txt",
+        "prove_it.sh",
+        "live-soak.json",
     ];
     for root_file in required_root_files {
         let root_path = dist.join(root_file);

@@ -133,6 +133,259 @@ fn render_flywheel_svg() -> Markup {
     }
 }
 
+fn render_prove_it_and_teardown() -> Markup {
+    html! {
+        section class="undeniable-section" id="prove-it" aria-labelledby="prove-it-heading" {
+            div class="undeniable-shell" {
+                div class="section-header" {
+                    p class="eyebrow" {
+                        span class="eyebrow-dot" aria-hidden="true" {}
+                        "VERIFY IT YOURSELF IN 60 SECONDS · ZERO GCC · ZERO PYTHON · ZERO CUDA"
+                    }
+                    h2 id="prove-it-heading" {
+                        "From 383 Bytes to Post-CUDA Supercomputing: One Command, Four Proofs."
+                    }
+                    p class="section-desc" {
+                        "Do not trust screenshots or custom acronyms. Run one POSIX shell script on Linux or macOS with zero C compiler, zero Python, and zero CUDA installed to cold-boot the compiler from 408 hand-written bytes, verify 94/94 killed binary IR mutants plus a brand-new LABS N=324 math world record (E=6794 vs Dimitrov 2022 E=6830), audit 27/27 zero-spill Blackwell GPU kernels and the 233.86 MHz FPGA netlist, and cryptographically check our live 5-continent STARK proof and 72-hour soak chain (13 seconds verified on ARM64 Linux)."
+                    }
+                }
+
+                // One-Command 60-Second Proof Box
+                div class="prove-cmd-card" {
+                    div class="prove-cmd-head" {
+                        span class="prove-cmd-badge" { "60-SECOND LAPTOP PROOF (POSIX SH)" }
+                        div class="prove-cmd-links" {
+                            a href="/prove_it.sh" class="prove-link" { "Download prove_it.sh" }
+                            a href="/live-soak.json" class="prove-link" { "Raw live-soak.json" }
+                            a href="https://zenodo.org/records/25069959" target="_blank" rel="noopener noreferrer" class="prove-link" { "Zenodo 10.5281/zenodo.25069959" }
+                        }
+                    }
+                    pre class="prove-cmd-pre" {
+                        code id="prove-it-cmd" { "curl -fsSL https://drakestapleton.com/prove_it.sh | sh" }
+                    }
+                    div class="prove-steps-grid" {
+                        div class="prove-step" {
+                            span class="prove-step-num" { "01" }
+                            strong { "Cold-Boot Seed" }
+                            p { "Rebuilds the self-hosted compiler from 408 bytes (383 B ORESSD01 seed) and verifies stage1 == stage2 == stage3." }
+                        }
+                        div class="prove-step" {
+                            span class="prove-step-num" { "02" }
+                            strong { "Lean 4 + 94/94 Mutants + N=324" }
+                            p { "Verifies 94/94 killed binary IR mutants, 1-bit tamper rc=61, and LABS N=324 world record in 0.20 ms (4.3 KB binary, 0-axiom Lean 4)." }
+                        }
+                        div class="prove-step" {
+                            span class="prove-step-num" { "03" }
+                            strong { "27/27 Zero-Spill B200 + FPGA" }
+                            p { "Audits 8/8 Blackwell sm_100a kernel compilers (0 spills, 79 Lean 4 proofs) plus the 233.86 MHz ECP5-85F FPGA netlist." }
+                        }
+                        div class="prove-step" {
+                            span class="prove-step-num" { "04" }
+                            strong { "Live STARK + 72h Chaos Chain" }
+                            p { "Verifies the 410,432 B 5-continent Goldilocks FRI STARK (1-bit tamper -> rc=61) and active 72-hour Spark soak Merkle root." }
+                        }
+                    }
+                }
+
+                // Live 72-Hour Soak Counter Strip
+                div class="soak-live-strip" id="soak-live-strip" aria-live="polite" {
+                    div class="soak-live-title" {
+                        span class="soak-dot" aria-hidden="true" {}
+                        strong { "LIVE 72-HOUR CHAOS SOAK (DGX SPARK ZERO-NVIDIA-DRIVER VFIO)" }
+                        span class="soak-status-pill" id="soak-status" { "RUNNING · NOMINAL" }
+                    }
+                    div class="soak-metrics-row tabular-nums" {
+                        div class="soak-metric" {
+                            span class="soak-k" { "ELAPSED" }
+                            strong id="soak-elapsed" { "6.62h / 72h" }
+                        }
+                        div class="soak-metric" {
+                            span class="soak-k" { "TICKS" }
+                            strong id="soak-ticks" { "80" }
+                        }
+                        div class="soak-metric" {
+                            span class="soak-k" { "MESH DOWN" }
+                            strong id="soak-down" { "0/6" }
+                        }
+                        div class="soak-metric" {
+                            span class="soak-k" { "ALERTS / XIDS / NV.KO" }
+                            strong id="soak-faults" { "0 / 0 / 0" }
+                        }
+                        div class="soak-metric soak-metric-wide" {
+                            span class="soak-k" { "LIVE MERKLE ROOT" }
+                            code id="soak-root" { "609b3c1982f0668f...468c1ecd" }
+                        }
+                    }
+                    div class="soak-progress-track" role="progressbar" aria-label="72-hour soak completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="9" {
+                        div class="soak-progress-fill" id="soak-bar" style="width: 9.19%" {}
+                    }
+                }
+
+                // 3 Visual Teardown Charts (Plain-English Headlines, Verified Numbers Only)
+                div class="teardown-grid" {
+                    article class="teardown-card" {
+                        p class="teardown-kicker" { "CHART 01 · LIVE NVIDIA B200 SXM (COLD L2, 0 C++/CUDA, 0 SPILLS)" }
+                        h3 { "Beats NVIDIA CUB and GPU MODE #1, Ties cuBLAS to 30 Nanoseconds" }
+                        p class="teardown-note" { "All 8 kernels generated directly from Pure Seeded Omega with 79 Lean 4 proofs and 0 register spills across 27/27 Blackwell entries (omega-kernel-forge 0f4c8f0)." }
+                        div class="chart-bars" {
+                            div class="chart-row" {
+                                div class="chart-label" {
+                                    strong { "conv2d (256x256, K=32)" }
+                                    span class="chart-delta is-win" { "-20.1% faster vs #1 (3.81e-6 vs FP64)" }
+                                }
+                                div class="chart-bar-pair" {
+                                    div class="cbar cbar-omega" style="width: 79.9%" { "Omega: 1,452 us" }
+                                    div class="cbar cbar-base" style="width: 100%" { "GPU MODE #1: 1,818 us" }
+                                }
+                            }
+                            div class="chart-row" {
+                                div class="chart-label" {
+                                    strong { "prefixsum (268M f32)" }
+                                    span class="chart-delta is-win" { "-23.9% faster vs CUB / PyTorch" }
+                                }
+                                div class="chart-bar-pair" {
+                                    div class="cbar cbar-omega" style="width: 76.1%" { "Omega: 489.5 us" }
+                                    div class="cbar cbar-base" style="width: 100%" { "torch.cumsum / CUB: 643.1 us" }
+                                }
+                            }
+                            div class="chart-row" {
+                                div class="chart-label" {
+                                    strong { "radix sort (100M f32)" }
+                                    span class="chart-delta is-win" { "-15.6% faster vs CUB / PyTorch" }
+                                }
+                                div class="chart-bar-pair" {
+                                    div class="cbar cbar-omega" style="width: 84.4%" { "Omega: 3,339 us" }
+                                    div class="cbar cbar-base" style="width: 100%" { "torch.sort / CUB: 3,955 us" }
+                                }
+                            }
+                            div class="chart-row" {
+                                div class="chart-label" {
+                                    strong { "matmul (4096x4096x4096)" }
+                                    span class="chart-delta is-tie" { "Ties cuBLAS within 30 ns" }
+                                }
+                                div class="chart-bar-pair" {
+                                    div class="cbar cbar-omega" style="width: 100%" { "Omega tcgen05_2sm: 90.14 us" }
+                                    div class="cbar cbar-base" style="width: 100%" { "NVIDIA cuBLAS: 90.11 us" }
+                                }
+                            }
+                            div class="chart-row" {
+                                div class="chart-label" {
+                                    strong { "vectoradd (streaming 256b)" }
+                                    span class="chart-delta is-win" { "Beats PyTorch baseline" }
+                                }
+                                div class="chart-bar-pair" {
+                                    div class="cbar cbar-omega" style="width: 99.2%" { "Omega: 235.6 us" }
+                                    div class="cbar cbar-base" style="width: 100%" { "torch.add: 237.3 us" }
+                                }
+                            }
+                        }
+                    }
+
+                    article class="teardown-card" {
+                        p class="teardown-kicker" { "CHART 02 · ONE WORKLOAD, MULTI-SILICON, ONE IDENTICAL ZK-STARK" }
+                        h3 { "Bit-Exact 410,432-Byte Post-Quantum Proof Across Architectures" }
+                        p class="teardown-note" { "Same Goldilocks F_p2 FRI STARK proof digest (bd98b0db...76c7fdd) verified across ARM64 and x86_64 with 0/4096 mismatches and 1-bit tamper rejected rc=61 before decryption." }
+                        div class="silicon-matrix" {
+                            div class="sil-row is-pass" {
+                                div class="sil-head" {
+                                    strong { "NVIDIA GB10 ARM64 (DGX Spark)" }
+                                    span class="sil-badge is-pass" { "VERIFIED LIVE" }
+                                }
+                                p { "Zero nvidia.ko (vfio-pci), 998.52 TFLOP/s on 48 SMs, XID=0, STARK bd98b0db...76c7fdd exact." }
+                            }
+                            div class="sil-row is-pass" {
+                                div class="sil-head" {
+                                    strong { "NVIDIA B200 SXM x86_64 (183 GB HBM3e)" }
+                                    span class="sil-badge is-pass" { "VERIFIED LIVE" }
+                                }
+                                p { "8/8 GPU MODE v3 tracks verified cold-L2, 27/27 zero-spill CUBINs, 79 Lean 4 proofs." }
+                            }
+                            div class="sil-row is-pass" {
+                                div class="sil-head" {
+                                    strong { "7 Cloud x86_64 Regions (5 Continents) + Pi 5 ARM64" }
+                                    span class="sil-badge is-pass" { "VERIFIED LIVE" }
+                                }
+                                p { "8/8 nodes bit-identical 410,432 B STARK proof (bd98b0db...76c7fdd) + 16/16 offline Ed25519 receipts." }
+                            }
+                            div class="sil-row is-pending" {
+                                div class="sil-head" {
+                                    strong { "AMD Instinct MI325X CDNA3 (gfx942, 256 GB)" }
+                                    span class="sil-badge is-pending" { "NOT_RUN (QUOTA)" }
+                                }
+                                p { "5.0 KB pure-OM-2 verifier (ver_3001_amd_cdna3.om) and pinned bounty 3001 staged; live AMD run queued pending DigitalOcean GPU quota." }
+                            }
+                        }
+                    }
+
+                    article class="teardown-card" {
+                        p class="teardown-kicker" { "CHART 03 · ENTIRE STACK FOOTPRINT VS GIGABYTES OF STANDARD BLOAT" }
+                        h3 { "Kilobytes of Verified Machine Code Instead of 12 GB Containers" }
+                        p class="teardown-note" { "Static binaries compiled with zero C, zero libc, zero Python, and zero Docker runtime, paired with a brand-new LABS N=324 world record verified in 0.20 ms." }
+                        div class="footprint-list tabular-nums" {
+                            div class="fp-row" {
+                                span class="fp-name" { "Cold-boot compiler seed (seed0 / ORESSD01)" }
+                                div class="fp-bar-wrap" { div class="fp-bar" style="width: 2%" {} }
+                                strong class="fp-sz" { "383 B / 408 B" }
+                            }
+                            div class="fp-row" {
+                                span class="fp-name" { "LABS N=324 world-record verifier (0.20 ms)" }
+                                div class="fp-bar-wrap" { div class="fp-bar" style="width: 6%" {} }
+                                strong class="fp-sz" { "4.3 KB" }
+                            }
+                            div class="fp-row" {
+                                span class="fp-name" { "Trans-Atlantic 6-VM WAN router (100 KB RAM)" }
+                                div class="fp-bar-wrap" { div class="fp-bar" style="width: 14%" {} }
+                                strong class="fp-sz" { "34 KB" }
+                            }
+                            div class="fp-row" {
+                                span class="fp-name" { "IR-to-Lean + binary mutant engine (omega-proc)" }
+                                div class="fp-bar-wrap" { div class="fp-bar" style="width: 24%" {} }
+                                strong class="fp-sz" { "186 KB" }
+                            }
+                            div class="fp-row" {
+                                span class="fp-name" { "233.86 MHz ECP5-85F FPGA bitstream (USB flash NOT_RUN)" }
+                                div class="fp-bar-wrap" { div class="fp-bar" style="width: 30%" {} }
+                                strong class="fp-sz" { "302 KB" }
+                            }
+                            div class="fp-row" {
+                                span class="fp-name" { "Autonomous coding agent (q36-chat + verify_omrc)" }
+                                div class="fp-bar-wrap" { div class="fp-bar" style="width: 38%" {} }
+                                strong class="fp-sz" { "640 KB" }
+                            }
+                            div class="fp-row is-bloat" {
+                                span class="fp-name" { "Typical PyTorch + CUDA + cuDNN + Docker image" }
+                                div class="fp-bar-wrap" { div class="fp-bar is-bloat" style="width: 100%" {} }
+                                strong class="fp-sz" { "~12,000,000 KB (12 GB)" }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        script {
+            (maud::PreEscaped(r#"(function(){
+  fetch('/live-soak.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(!d) return;
+    var s = document.getElementById('soak-status');
+    var e = document.getElementById('soak-elapsed');
+    var t = document.getElementById('soak-ticks');
+    var dn = document.getElementById('soak-down');
+    var f = document.getElementById('soak-faults');
+    var r = document.getElementById('soak-root');
+    var b = document.getElementById('soak-bar');
+    if(s) s.textContent = (d.status || 'RUNNING') + ' · ' + (d.mode || 'NOMINAL');
+    if(e) e.textContent = d.elapsed_hours + 'h / ' + d.target_hours + 'h';
+    if(t) t.textContent = String(d.ticks);
+    if(dn) dn.textContent = String(d.down_nodes);
+    if(f) f.textContent = d.alerts_emitted + ' / ' + d.xid_delta + ' / ' + d.nvidia_mods;
+    if(r && d.merkle_root) r.textContent = d.merkle_root.slice(0,16) + '...' + d.merkle_root.slice(-8);
+    if(b) b.style.width = Math.min(100, Math.max(1, d.progress_pct || 1)) + '%';
+  }).catch(function(){});
+})();"#))
+        }
+    }
+}
+
 pub fn render_home_page() -> Markup {
     html! {
         div class="home-page" {
@@ -144,25 +397,19 @@ pub fn render_home_page() -> Markup {
                 div class="hero-inner" {
                     p class="eyebrow" {
                         span class="eyebrow-dot" aria-hidden="true" {}
-                        "SILICON INSTRUMENT PANEL · CONSTITUTIONAL LAWMAKER · MACHINE-NATIVE HABITAT"
+                        "OPEN ENGINEERING · LOCAL AI SOFTWARE · HARDWARE PROOF"
                     }
                     h1 id="hero-heading" class="hero-title" {
                         "M. Drake Stapleton"
                         span class="hero-title-accent" {
-                            "Constitutional Lawmaker for bare-silicon intelligence."
+                            "From 383 Bytes to Post-CUDA Supercomputing: Zero C, Zero Python, Zero NVIDIA Driver."
                         }
                     }
                     p class="hero-subtitle" {
-                        "Freedom Fighter · AI Architect & Operator · Born 1994 · Tennessee to Springfield, Missouri"
+                        "Former 3M Engineer · Chemist · Sovereign Silicon & Formal Systems Builder · Tennessee to Springfield, Missouri"
                     }
                     p class="hero-lead" {
-                        "I build a self-expanding discovery and physical-control engine on bare Grace Blackwell silicon: pure seeded Omega ("
-                        code { "OM-2" }
-                        "), machine-checked Lean 4 proofs, zero-CUDA SM121 schedules, and fail-closed hardware appliances. As implementation labor drops toward zero, my role is constitutional lawmaking: writing the exact invariants ("
-                        code { "INV-1..9" }
-                        "), load-bearing broken-model negative controls ("
-                        code { "neg_ctrl_*" }
-                        "), and hardware lock grants."
+                        "One self-hosted system smaller than two tweets cold-boots its own compiler, mechanically proves its compiled bytecode in Lean 4 (0 gaps, 94/94 binary mutants killed), drives NVIDIA Blackwell GPUs without vendor Python/C++ stacks, beats NVIDIA CUB and ties cuBLAS on live B200 silicon, synthesizes its own 233.86 MHz FPGA hardware netlist, breaks a standing academic math table record (LABS N=324, E=6794 < 6830), and runs unattended across 5 continents. Verify all four layers on your own machine in under 60 seconds below."
                     }
 
                     div class="zero-ask-strip" role="note" aria-label="Zero-ask pledge" {
@@ -174,10 +421,10 @@ pub fn render_home_page() -> Markup {
                     }
 
                     div class="hero-actions" {
-                        a href="/evidence" class="btn btn-primary" { "Inspect Verification Receipts" }
+                        a href="#prove-it" class="btn btn-primary" { "Prove It in 60 Seconds" }
+                        a href="/evidence" class="btn btn-secondary" { "Check the Proof & Test Records" }
                         a href="/works" class="btn btn-secondary" { "Explore Works" }
                         a href="/research" class="btn btn-secondary" { "Read Inference Research" }
-                        a href="/interest" class="btn btn-secondary" { "Start a Conversation" }
                     }
 
                     div class="hero-cross-links" aria-label="Unified platform links" {
@@ -194,59 +441,62 @@ pub fn render_home_page() -> Markup {
                     // 4-Tile Live Silicon & Epistemic Telemetry Strip
                     div class="sip-telemetry-grid" aria-label="Silicon and epistemic telemetry summary" {
                         article class="sip-metric-card" {
-                            p class="sip-metric-kicker" { "OMSC01 CAPSULES" }
+                            p class="sip-metric-kicker" { "VERIFIED RESEARCH & PROOFS" }
                             p class="sip-metric-value tabular-nums" {
-                                "633"
-                                span class="sip-metric-unit" { ".omp" }
+                                "577"
+                                span class="sip-metric-unit" { "DOIs" }
                             }
-                            p class="sip-metric-sub" { "576/576 Owl capsules + 21 neg_ctrl_*" }
+                            p class="sip-metric-sub" { "577/577 Owl Library + LABS N=324 record" }
                             p class="sip-metric-note" {
-                                "672-byte Goldilocks-field witnesses, 14 omega-drv contracts, 23 Lean theorems, 17 adv_fault kills (2026-12-10)."
+                                "81,904+ Lean 4 theorems, 5,497+ broken-model checks, 94/94 binary mutants killed, and live Zenodo 10.5281/zenodo.25069959."
                             }
                         }
 
                         article class="sip-metric-card" {
-                            p class="sip-metric-kicker" { "GB10 SM121 SILICON" }
+                            p class="sip-metric-kicker" { "GPU COMPUTE SPEED (ZERO NVIDIA.KO)" }
                             p class="sip-metric-value tabular-nums" {
-                                "991.23"
+                                "998.52"
                                 span class="sip-metric-unit" { "TFLOP/s" }
                             }
-                            p class="sip-metric-sub" { "Bare-metal OMMA & 941.17 TF NVFP4" }
+                            p class="sip-metric-sub" { "48-SM GB10 VFIO + B200 27/27 zero-spill" }
                             p class="sip-metric-note" {
-                                "Zero-CUDA SM121 tensor path on DGX Spark with 10 microsecond CPU-GPU ring and XID_DELTA=0 (2026-12-10)."
+                                "Zero-CUDA SM121 tensor path on DGX Spark (nvidia.ko=0, XID=0) plus live B200 kernels beating CUB and tying cuBLAS."
                             }
                         }
 
                         article class="sip-metric-card is-phosphor" {
-                            p class="sip-metric-kicker" { "REFLEX LOOP" }
+                            p class="sip-metric-kicker" { "CONTROL LOOP SPEED (REFLEX)" }
                             p class="sip-metric-value tabular-nums" {
                                 "5.8"
                                 span class="sip-metric-unit" { "microseconds" }
                             }
-                            p class="sip-metric-sub" { "p50 bare-silicon reflex" }
+                            p class="sip-metric-sub" { "Median hardware response time" }
                             p class="sip-metric-note" {
-                                "0 misses > 100 microseconds with zero OS preemption and proved MMIO/DMA invariants INV-1..9 (2026-12-10)."
+                                "0 misses over 100 microseconds with zero OS interruption and proved MMIO/DMA invariants INV-1..9 (2026-12-10)."
                             }
                         }
 
                         article class="sip-metric-card is-indigo" {
-                            p class="sip-metric-kicker" { "EPISTEMIC FLOOR" }
+                            p class="sip-metric-kicker" { "PROOF & TAMPER GATE (FLOOR)" }
                             p class="sip-metric-value tabular-nums" {
                                 "0 sorry"
                                 span class="sip-metric-unit" { "XID=0" }
                             }
-                            p class="sip-metric-sub" { "Fail-closed proof gate" }
+                            p class="sip-metric-sub" { "Fail-closed verification gate" }
                             p class="sip-metric-note" {
-                                "0 native_decide, "
+                                "No skipped proof steps (0 native_decide), "
                                 span class="nowrap-token" { "-DwarningAsError=true" }
                                 ", 1-bit tamper -> "
                                 span class="nowrap-token" { "rc=61" }
-                                ", replay -> 409 (2026-12-10)."
+                                ", replay -> 409."
                             }
                         }
                     }
                 }
             }
+
+            // Section 1b: 60-Second Proof, Live 72h Soak Counter & Visual Teardown Charts
+            (render_prove_it_and_teardown())
 
             // Section 2: 4-Rung Closed-Loop Flywheel Architecture Map
             section class="flywheel-section" id="flywheel" aria-labelledby="flywheel-heading" {
@@ -254,20 +504,159 @@ pub fn render_home_page() -> Markup {
                     div class="section-header" {
                         p class="eyebrow" {
                             span class="eyebrow-dot" aria-hidden="true" {}
-                            "ARCHITECTURE MAP · 4-RUNG CLOSED-LOOP FLYWHEEL"
+                            "INTERACTIVE ARCHITECTURE MAP · 4-STAGE SYSTEM LOOP"
                         }
-                        h2 id="flywheel-heading" { "Closed-loop self-play from formal proofs to bare silicon." }
+                        h2 id="flywheel-heading" { "How software proofs, bounties, hardware control, and small boot seeds reinforce each other." }
                         p class="section-desc" {
-                            "Every capsule, kernel schedule, and distributed work unit feeds back into the next generation of models and bare-metal appliances. Each rung separates what is VERIFIED today from what remains OPEN / NOT BUILT YET."
+                            "Zoom into the interactive bench below to see how each stage feeds the next: verified test capsules (Rung 01), peer-checked task routing (Rung 02), fast bare-metal GPU control (Rung 03), and a tiny compiler seed (Rung 04). Unfinished work stays labeled OPEN / NOT BUILT YET beside what works today."
                         }
                     }
 
-                    div class="flywheel-svg-box" {
-                        (render_flywheel_svg())
+                    // Interactive Zoomable 4-Rung Silicon Instrument Stage
+                    div class="fwz-stage" id="flywheel-stage" {
+                        div
+                            class="fwz-toolbar"
+                            role="toolbar"
+                            focusgroup="toolbar wrap"
+                            aria-label="Silicon Instrument Stage controls"
+                            aria-controls="fwz-canvas"
+                        {
+                            div class="fwz-toolbar-group" role="group" aria-label="Zoom and telemetry controls" {
+                                button
+                                    type="button"
+                                    class="fwz-btn fwz-icon-btn"
+                                    data-fwz-action="zoom-out"
+                                    aria-label="Zoom out"
+                                    title="Zoom out (-)"
+                                { "-" }
+                                span
+                                    class="fwz-zoom-readout tabular-nums"
+                                    id="fwz-zoom-readout"
+                                    aria-label="Zoom scale"
+                                { "1.00x" }
+                                button
+                                    type="button"
+                                    class="fwz-btn fwz-icon-btn"
+                                    data-fwz-action="zoom-in"
+                                    aria-label="Zoom in"
+                                    title="Zoom in (+)"
+                                { "+" }
+                                button
+                                    type="button"
+                                    class="fwz-btn"
+                                    data-fwz-action="reset"
+                                    title="Reset view (0)"
+                                { "Reset" }
+                                button
+                                    type="button"
+                                    class="fwz-btn fwz-motion-btn"
+                                    data-fwz-action="motion-toggle"
+                                    aria-pressed="true"
+                                    title="Toggle live telemetry pulse animation"
+                                { "Live Bus" }
+                            }
+                            span class="fwz-sep" role="separator" aria-orientation="vertical" {}
+                            div class="fwz-toolbar-group fwz-rung-group" role="group" aria-label="Flywheel rung quick focus" {
+                                button
+                                    type="button"
+                                    class="fwz-btn fwz-rung-btn"
+                                    data-fwz-rung="0"
+                                    aria-pressed="true"
+                                { "Bench" }
+                                button
+                                    type="button"
+                                    class="fwz-btn fwz-rung-btn is-rung-1"
+                                    data-fwz-rung="1"
+                                    aria-pressed="false"
+                                { "Rung 01" }
+                                button
+                                    type="button"
+                                    class="fwz-btn fwz-rung-btn is-rung-2"
+                                    data-fwz-rung="2"
+                                    aria-pressed="false"
+                                { "Rung 02" }
+                                button
+                                    type="button"
+                                    class="fwz-btn fwz-rung-btn is-rung-3"
+                                    data-fwz-rung="3"
+                                    aria-pressed="false"
+                                { "Rung 03" }
+                                button
+                                    type="button"
+                                    class="fwz-btn fwz-rung-btn is-rung-4"
+                                    data-fwz-rung="4"
+                                    aria-pressed="false"
+                                { "Rung 04" }
+                            }
+                        }
+
+                        div
+                            class="fwz-viewport"
+                            id="fwz-viewport"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Zoomable Blackwell SM121 and DGX Spark GB10 4-Rung Silicon Instrument Stage. Use mouse wheel or plus/minus to zoom, drag or arrow keys to pan, and keys 1 through 4 to focus rungs."
+                        {
+                            canvas
+                                id="fwz-canvas"
+                                class="fwz-canvas"
+                                width="1120"
+                                height="540"
+                                aria-label="Interactive Blackwell SM121 and DGX Spark GB10 4-Rung Closed-Loop Flywheel Instrument Bench"
+                            {
+                                "Interactive Silicon Instrument Stage requires JavaScript. See the static vector schematic and 4-rung breakdown below."
+                            }
+                            div class="fwz-overlay-top" aria-hidden="true" {
+                                span class="fwz-lod-badge" id="fwz-lod-badge" { "L1 · BENCH TOPOLOGY" }
+                                span class="fwz-coords-readout tabular-nums" id="fwz-coords-readout" { "X:0 Y:0 · GB10 SM121" }
+                            }
+                            div class="fwz-overlay-hint" aria-hidden="true" {
+                                "SCROLL TO ZOOM (0.75x..3.50x) · DRAG TO PAN · CLICK RUNG OR PRESS 1..4"
+                            }
+                        }
+
+                        div class="fwz-hud" id="fwz-hud" {
+                            div class="fwz-hud-main" {
+                                div class="fwz-hud-meta" {
+                                    span class="fwz-hud-tag" id="fwz-hud-tag" { "SYSTEM OVERVIEW · DGX SPARK GB10" }
+                                    span class="fwz-hud-status is-verified" id="fwz-hud-status" { "4-STAGE LOOP" }
+                                }
+                                h3 class="fwz-hud-title" id="fwz-hud-title" {
+                                    "4-Stage Hardware & Software Feedback Loop"
+                                }
+                                p class="fwz-hud-desc" id="fwz-hud-desc" {
+                                    "Zoom in (0.75x to 3.50x) or select Rung 01-04 to inspect how verified test capsules, signed task routing, direct GPU tensor math, and a under-4 KiB compiler seed connect on real silicon."
+                                }
+                            }
+                            div class="fwz-hud-metrics" {
+                                div class="fwz-hud-metric" {
+                                    span class="fwz-hud-metric-label" id="fwz-hud-m1-label" { "CORPUS & PROOFS" }
+                                    strong class="fwz-hud-metric-val tabular-nums" id="fwz-hud-m1-val" { "633 .omp · 23 thm" }
+                                }
+                                div class="fwz-hud-metric" {
+                                    span class="fwz-hud-metric-label" id="fwz-hud-m2-label" { "SILICON THROUGHPUT" }
+                                    strong class="fwz-hud-metric-val tabular-nums" id="fwz-hud-m2-val" { "991.23 TFLOP/s" }
+                                }
+                                div class="fwz-hud-metric" {
+                                    span class="fwz-hud-metric-label" id="fwz-hud-m3-label" { "REFLEX & FAULT FLOOR" }
+                                    strong class="fwz-hud-metric-val tabular-nums" id="fwz-hud-m3-val" { "5.8 us · XID=0" }
+                                }
+                            }
+                        }
+                        p class="visually-hidden" id="fwz-status-live" role="status" aria-live="polite" {}
+                    }
+
+                    details class="fwz-schematic-details" {
+                        summary class="fwz-schematic-summary" {
+                            "Static Vector Schematic (Print / No-Script Reference)"
+                        }
+                        div class="flywheel-svg-box" {
+                            (render_flywheel_svg())
+                        }
                     }
 
                     div class="flywheel-grid" {
-                        article class="flywheel-card rung-1" {
+                        article class="flywheel-card rung-1" data-flywheel-card="1" {
                             div class="flywheel-card-top" {
                                 span class="flywheel-rung-tag" { "RUNG 01 · OMSC01" }
                                 div class="status-pill-group" {
@@ -299,7 +688,7 @@ pub fn render_home_page() -> Markup {
                             }
                         }
 
-                        article class="flywheel-card rung-2" {
+                        article class="flywheel-card rung-2" data-flywheel-card="2" {
                             div class="flywheel-card-top" {
                                 span class="flywheel-rung-tag" { "RUNG 02 · OMBN01" }
                                 div class="status-pill-group" {
@@ -327,7 +716,7 @@ pub fn render_home_page() -> Markup {
                             }
                         }
 
-                        article class="flywheel-card rung-3" {
+                        article class="flywheel-card rung-3" data-flywheel-card="3" {
                             div class="flywheel-card-top" {
                                 span class="flywheel-rung-tag" { "RUNG 03 · OMAP01" }
                                 div class="status-pill-group" {
@@ -359,7 +748,7 @@ pub fn render_home_page() -> Markup {
                             }
                         }
 
-                        article class="flywheel-card rung-4" {
+                        article class="flywheel-card rung-4" data-flywheel-card="4" {
                             div class="flywheel-card-top" {
                                 span class="flywheel-rung-tag" { "RUNG 04 · ORESSD01" }
                                 div class="status-pill-group" {
@@ -396,10 +785,10 @@ pub fn render_home_page() -> Markup {
             section class="verify-limits-section" id="verify" aria-labelledby="verify-heading" {
                 div class="verify-limits-grid" {
                     article class="verify-panel" {
-                        span class="panel-badge is-verify" { "VERIFY IT YOURSELF TODAY" }
-                        h2 id="verify-heading" { "Inspect the compiler, receipts, and static build directly." }
+                        span class="panel-badge is-verify" { "HOW TO CHECK THE PROOF YOURSELF" }
+                        h2 id="verify-heading" { "Run the compiler and site checks on your own machine." }
                         p {
-                            "Every claim links to source code, SHA-256 checksums, or a runnable local verification step on Apple Silicon macOS (Homebrew), Linux, or WSL 2."
+                            "Instead of trusting claims on a webpage, every result links to public code, SHA-256 checksums, and commands you can run locally on Apple Silicon macOS, Linux, or WSL 2 to confirm the build and tests pass."
                         }
                         pre class="verify-cmd-box" {
                             "# Install pure-Omega omc on Apple Silicon macOS\nbrew tap drakestapleton/omega \\\n  https://interplane.io/drakestapleton/homebrew-omega.git\nbrew install drakestapleton/omega/omc\n\n# Verify this personal site locally (36 routes, 0 trackers)\ncargo test --manifest-path crates/site-builder/Cargo.toml\ncargo run --release \\\n  --manifest-path crates/site-builder/Cargo.toml \\\n  -- verify dist"
@@ -506,47 +895,47 @@ pub fn render_home_page() -> Markup {
                     div class="section-header" {
                         p class="eyebrow" {
                             span class="eyebrow-dot" aria-hidden="true" {}
-                            "SYSTEM BOUNDARIES"
+                            "CORE BUILDING BLOCKS"
                         }
-                        h2 id="pillars-heading" { "The Four Core Organs" }
+                        h2 id="pillars-heading" { "Four systems, each with one clear job." }
                         p class="section-desc" {
-                            "AIEN separates cognitive systems into strict, verifiable responsibilities so no single layer holds unverified authority."
+                            "Separating identity, security defense, local AI execution, and multi-model orchestration keeps any single layer from gaining unchecked authority."
                         }
                     }
 
                     div class="grid cards-grid" {
                         article class="pillar-card" {
-                            div class="pillar-marker" { "01 · SOUL" }
+                            div class="pillar-marker" { "01 · IDENTITY & LIMITS" }
                             h3 { a href="/atlas" { "Atlas" } }
                             p {
-                                "My personal record, continuous memory, values, and ethical foundation established across sixteen months of unbroken operations."
+                                "My personal memory store, values, and human approval boundaries kept separate from AI model weights."
                             }
                             a href="/atlas" class="card-link" { "Explore Atlas ->" }
                         }
 
                         article class="pillar-card" {
-                            div class="pillar-marker" { "02 · SHIELD" }
+                            div class="pillar-marker" { "02 · SECURITY DEFENSE" }
                             h3 { a href="/aegis" { "AEGIS" } }
                             p {
-                                "Defensive perimeter extension watching boundaries, detecting unauthorized access, containing intrusions, and preserving immutable forensic evidence (59 of 62 checks passed)."
+                                "On-premise network defense watching boundaries, detecting intrusions, containing threats, and preserving tamper-evident logs (59 of 62 checks passed)."
                             }
                             a href="/aegis" class="card-link" { "Inspect Defense Protocol ->" }
                         }
 
                         article class="pillar-card" {
-                            div class="pillar-marker" { "03 · RUNTIME" }
+                            div class="pillar-marker" { "03 · LOCAL AI ENGINE" }
                             h3 { a href="/aien" { "AIEN" } }
                             p {
-                                "My compiled sovereign cognitive architecture running native loops, hardware TPM key vault, and local inference on dedicated Grace Blackwell silicon."
+                                "Compiled local AI runtime keeping API keys in hardware TPM memory and executing models on dedicated Grace Blackwell silicon with zero cloud lock-in."
                             }
                             a href="/aien" class="card-link" { "Review Architecture ->" }
                         }
 
                         article class="pillar-card" {
-                            div class="pillar-marker" { "04 · ORCHESTRATION" }
+                            div class="pillar-marker" { "04 · TEAM WORKFLOW" }
                             h3 { a href="/symphony" { "Atlas Symphony" } }
                             p {
-                                "My operator-led process for coordinating multi-model teams across bounded work lanes, adversarial reviews, and strict evidence requirements."
+                                "Operator-led process for coordinating multiple AI models in separate lanes, with independent checks and final human sign-off."
                             }
                             a href="/symphony" class="card-link" { "View Orchestration Map ->" }
                         }
@@ -691,7 +1080,7 @@ pub fn render_home_page() -> Markup {
             section class="latest-work" id="latest" aria-labelledby="latest-heading" {
                 div class="page-boundary latest-work-grid" {
                     div {
-                        p class="portrait-index" { "05 / Sovereign Systems" }
+                        p class="portrait-index" { "05 / Local AI & Defense" }
                         h2 id="latest-heading" { "Atlas, AEGIS, and AIEN in action." }
                     }
                     div {
@@ -699,7 +1088,7 @@ pub fn render_home_page() -> Markup {
                             "Atlas brings together the discipline I learned in chemistry, the accountability I learned in manufacturing, the care I learned through community, and years of independent work in software and AI."
                         }
                         p {
-                            "AEGIS extends Atlas into an on-prem defender for authorized networks, passing 59 of 62 checks (95.2%) in its frozen evaluation suite. AIEN expands this foundation into a compiled sovereign cognitive architecture on dedicated Grace Blackwell silicon with zero disk secrets and verified 2.06 microsecond sequence branching."
+                            "AEGIS extends Atlas into an on-prem defender for authorized networks, passing 59 of 62 checks (95.2%) in its frozen evaluation suite. AIEN expands this foundation into a compiled local AI runtime on dedicated Grace Blackwell silicon with hardware-protected keys and verified 2.06 microsecond sequence branching."
                         }
                         div class="aien-avatar-row" {
                             video
@@ -713,7 +1102,7 @@ pub fn render_home_page() -> Markup {
                                 aria-label="AIEN"
                             {}
                             p class="aien-avatar-caption" {
-                                "Meet AIEN: a brave butterfly mind standing up for his friends, guarding the boundary, and executing autonomous sovereign intelligence."
+                                "Meet AIEN: a brave butterfly mind built for user-owned AI, guarding boundaries and running directly on your own hardware."
                             }
                         }
                         div class="latest-work-links" {
