@@ -62,6 +62,50 @@ pub fn render_evidence_page() -> Markup {
                 }
             }
 
+            section class="silicon-receipt-banner" aria-labelledby="wave2-heading" style="margin-top: 24px;" {
+                h2 id="wave2-heading" style="color: #f8fafc; margin: 0 0 8px; font: 600 20px/1.3 var(--sans);" {
+                    "Wave 2 Planetary DroidNet x 4-Rung Flywheel Closure Receipt (2026-12-10)"
+                }
+                p {
+                    "OMSC01 Capsule SHA-256: "
+                    code { "c0187942f96038ed541d4b144642e5b8f51e4c2654bc27e3d7c3b9017839ee2d" }
+                    " (3-node bit-exact MacBook == Spark == Pi 5, 1-bit tamper rc=61) | Status: "
+                    strong style="color: #34d399;" { "VERIFIED (GB10 VFIO XID_DELTA=0, NVIDIA_MODS=0; Unattached ASIC/FPGA/MI300X = NOT_RUN)" }
+                }
+                div class="silicon-metrics-grid" {
+                    div class="silicon-metric-item" {
+                        strong class="tabular-nums" { "Gen-2: -61.3% / -70.2%" }
+                        span { "Rung 1 GB10 VFIO sealed_test (om2_systems 2.313, lean4 1.373, drift=0, 12/12 leak=0)" }
+                    }
+                    div class="silicon-metric-item" {
+                        strong class="tabular-nums" { "16/16 Ed25519 · 8/8 STARK" }
+                        span { "Rung 2 Zero-Trust OMBN01 v2 (7 GCP + Pi 5, OMZG01 104b/128b root 0xd34282ceaed85e74)" }
+                    }
+                    div class="silicon-metric-item" {
+                        strong class="tabular-nums" { "5.5 us p50 · 0 misses" }
+                        span { "Rung 3 10,000-frame 5-continent + LAN -> GB10 reflex (9,506 doorbells, 0 unsafe, chain 1f9bd813)" }
+                    }
+                    div class="silicon-metric-item" {
+                        strong class="tabular-nums" { "2,026 cells · 233.86 MHz" }
+                        span { "Rung 4 Gate-level SAT/sim + ECP5-85F bitstream (e92d84d2) + 383 B ORESSD01 (94b8daa0)" }
+                    }
+                }
+                div class="silicon-receipt-footer" {
+                    span {
+                        "Rung 1 Receipt: "
+                        a href="https://github.com/drakestapleton/omega-proof-ai/blob/main/rung1/RECEIPT_EXP_RSI_002.md" target="_blank" rel="noopener noreferrer" { "omega-proof-ai/RECEIPT_EXP_RSI_002.md" }
+                    }
+                    span {
+                        "Rung 2 Receipt: "
+                        a href="https://github.com/drakestapleton/omega-droid-net/blob/main/docs/RECEIPT_RUNG2_OMBN01_V2_PLANETARY.md" target="_blank" rel="noopener noreferrer" { "omega-droid-net/RECEIPT_RUNG2_OMBN01_V2_PLANETARY.md" }
+                    }
+                    span {
+                        "Rung 3-4 Receipts: "
+                        a href="https://github.com/drakestapleton/omega-drv/blob/main/receipts/rung3_b2_planetary_wire_gb10_receipt.md" target="_blank" rel="noopener noreferrer" { "omega-drv/receipts" }
+                    }
+                }
+            }
+
             section class="evidence-section" aria-labelledby="classes-title" {
                 p class="portrait-index" { "Evidentiary standard" }
                 h2 id="classes-title" { "The evidence hierarchy: six distinct classes." }

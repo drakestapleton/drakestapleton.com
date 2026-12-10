@@ -218,14 +218,14 @@ pub fn render_home_page() -> Markup {
                         }
 
                         article class="sip-metric-card is-phosphor" {
-                            p class="sip-metric-kicker" { "REFLEX LOOP" }
+                            p class="sip-metric-kicker" { "PLANETARY REFLEX" }
                             p class="sip-metric-value tabular-nums" {
-                                "5.8"
+                                "5.5"
                                 span class="sip-metric-unit" { "microseconds" }
                             }
-                            p class="sip-metric-sub" { "p50 bare-silicon reflex" }
+                            p class="sip-metric-sub" { "10,000 live 5-continent + LAN frames" }
                             p class="sip-metric-note" {
-                                "0 misses > 100 microseconds with zero OS preemption and proved MMIO/DMA invariants INV-1..9 (2026-12-10)."
+                                "9,506 GB10 VFIO doorbells, 494 hostile frames blocked inline, 0 unsafe doorbells, 0 misses > 100 microseconds, XID_DELTA=0 (2026-12-10)."
                             }
                         }
 
@@ -271,30 +271,34 @@ pub fn render_home_page() -> Markup {
                             div class="flywheel-card-top" {
                                 span class="flywheel-rung-tag" { "RUNG 01 · OMSC01" }
                                 div class="status-pill-group" {
-                                    span class="status-pill is-verified" { "CORPUS VERIFIED" }
-                                    span class="status-pill is-open" { "HARVESTER OPEN" }
+                                    span class="status-pill is-verified" { "GEN-2 GB10 PASS" }
+                                    span class="status-pill is-verified" { "7/7 W^X PARITY" }
                                 }
                             }
                             h3 { "Verifiable-Reward RSI Loop" }
                             p {
-                                "Harvest 633 sealed "
-                                code { ".omp" }
-                                " capsules, 14 "
-                                code { "omega-drv" }
-                                " contracts, 23 Lean theorems, 21 "
-                                code { "neg_ctrl_*" }
-                                " kills, and 17 "
-                                code { "adv_fault" }
-                                " kills into verified positives (E=0) and hard negatives (E>0) feeding "
-                                code { "omega-helix" }
-                                " and "
-                                code { "omega-proof-ai" }
-                                ". Status: "
-                                span class="status-inline-ok" { "VERIFIED" }
-                                " corpus and trainers; "
+                                "Live 48-SM GB10 VFIO closed-loop RSI ("
                                 code { "EXP-RSI-001" }
-                                " holdout harvester "
-                                span class="status-inline-open" { "OPEN / NOT BUILT YET" }
+                                " -> "
+                                code { "EXP-RSI-002" }
+                                ") converged with 102 promotes, 12/12 streaming leak audits ("
+                                code { "collisions=0" }
+                                "), and strict Gen-2 improvement ("
+                                code { "om2_systems 5.978 -> 2.327 -> 2.313" }
+                                "; "
+                                code { "lean4_canyon 4.613 -> 1.391 -> 1.373" }
+                                ", "
+                                code { "drift=0" }
+                                ", "
+                                code { "XID_DELTA=0" }
+                                "). Companion "
+                                code { "qwen3.6-35b" }
+                                " + "
+                                code { "BCG-TR" }
+                                " crossed the 24-task sealed semantic/proof holdout (Lean 4.36.0 3/12 -> 4/12, OM-2 5/5 binary I/O; 10M spine capacity ceiling 0/12 reported honestly; 7/7 GCP x86_64 Wormhole W^X parity "
+                                code { "0x4c30641e807605ad" }
+                                "). Capsule SHA: "
+                                code { "c0187942" }
                                 "."
                             }
                         }
@@ -303,26 +307,30 @@ pub fn render_home_page() -> Markup {
                             div class="flywheel-card-top" {
                                 span class="flywheel-rung-tag" { "RUNG 02 · OMBN01" }
                                 div class="status-pill-group" {
-                                    span class="status-pill is-verified" { "K_6 MESH LIVE" }
-                                    span class="status-pill is-open" { "SETTLEMENT OPEN" }
+                                    span class="status-pill is-verified" { "5-CONTINENT PASS" }
+                                    span class="status-pill is-verified" { "OMZG01 104b/128b" }
                                 }
                             }
                             h3 { "Trustless Capsule Bounty Collider" }
                             p {
-                                "A 6-exit "
-                                code { "K_6" }
-                                " mesh with Ed25519 ledger ("
-                                code { "OMTN01" }
-                                ", 1-bit tamper -> "
-                                code { "rc=61" }
-                                ", replay -> "
-                                code { "409" }
-                                ") structured for "
+                                "Zero-trust "
                                 code { "OMBN01" }
-                                " bounties across Queue A (4D SU(3) [1.1215, 15] canyon), Queue B (Covering Arrays, LABS, Erdos bounds), and Queue C (SM121/Xe3/RV64 kernels). Status: "
-                                span class="status-inline-ok" { "K_6 MESH LIVE" }
-                                "; auto-settlement "
-                                span class="status-inline-open" { "OPEN / IN DESIGN" }
+                                " v2 removes caller score trust completely ("
+                                code { "RLIMIT_FSIZE=0" }
+                                " sandbox, pinned verifier/input SHA-256 "
+                                code { "rc=62" }
+                                ", non-zero verifier "
+                                code { "rc=63" }
+                                ", 10/10 negative controls & Lean 4.36.0 "
+                                code { "neg_ctrl_forged_claimed_score" }
+                                "). All 7 GCP x86_64 regions + Pi 5 settled 16/16 Ed25519 receipts (LABS N=67 merit 6.1493, CA R=12, YM 1001/1002, W^X 3002) with 8/8 bit-exact Goldilocks "
+                                code { "OMZG01" }
+                                " FRI STARK fold ("
+                                code { "0xd34282ceaed85e74" }
+                                ", 1-bit tamper "
+                                code { "rc=61" }
+                                ") + 2-region partition/OMAE03 heal + 3-platform offline verification. Queue C MI300X silicon: "
+                                span class="status-inline-open" { "NOT_RUN" }
                                 "."
                             }
                         }
@@ -331,30 +339,34 @@ pub fn render_home_page() -> Markup {
                             div class="flywheel-card-top" {
                                 span class="flywheel-rung-tag" { "RUNG 03 · OMAP01" }
                                 div class="status-pill-group" {
-                                    span class="status-pill is-verified" { "COMPONENTS VERIFIED" }
-                                    span class="status-pill is-open" { "FUSION OPEN" }
+                                    span class="status-pill is-verified" { "10K WIRE GB10 PASS" }
+                                    span class="status-pill is-verified" { "0 UNSAFE DOORBELLS" }
                                 }
                             }
                             h3 { "Bare-Metal Cyber-Physical Reflex Appliance" }
                             p {
-                                "Fusing "
-                                code { "omega-drv" }
-                                " (991.23 TFLOP/s OMMA), 5.8 microsecond p50 reflex, "
-                                code { "OMDRV_QEMU.EFI" }
-                                " ("
+                                "Pure-OM-2 "
+                                code { "omap_wire_bridge.om" }
+                                " ingested 10,000 live authenticated "
+                                code { "OMTN01/OMBG01" }
+                                " frames (1,000 Pi 5 LAN + 9,000 6-exit 5-continent WAN) into Spark's live 48-SM GB10 VFIO reflex ring with mounted "
+                                code { "om2_systems_v2.sp2" }
+                                " policy and inline Aegis "
                                 code { "INV-1..9" }
-                                "), "
-                                code { "omega-blackbox" }
-                                ", and Interplane capability authority into one zero-OS / zero-C appliance while "
-                                code { "aienux" }
-                                " stays pre-alpha. Status: components "
-                                span class="status-inline-ok" { "VERIFIED" }
-                                " on GB10 ("
+                                ": 9,506 live doorbells, 494 hostile frames blocked (67 401, 67 409, 360 INV faults), "
+                                code { "unsafe_gpu_doorbells=0" }
+                                ", "
+                                code { "misses_100us=0" }
+                                " (5.5 us p50, 22.6 us max, "
                                 code { "XID_DELTA=0" }
-                                "); closed-loop "
-                                code { "OMAP01.EFI" }
-                                " fusion "
-                                span class="status-inline-open" { "OPEN / NOT BUILT YET" }
+                                "). Chain SHA "
+                                code { "1f9bd813" }
+                                " verified 8/8 globally ("
+                                code { "rc=61" }
+                                " tamper). Daily-driver "
+                                code { "aienux" }
+                                ": "
+                                span class="status-inline-open" { "PRE-ALPHA" }
                                 "."
                             }
                         }
@@ -363,28 +375,40 @@ pub fn render_home_page() -> Markup {
                             div class="flywheel-card-top" {
                                 span class="flywheel-rung-tag" { "RUNG 04 · ORESSD01" }
                                 div class="status-pill-group" {
-                                    span class="status-pill is-verified" { "SEED VERIFIED" }
-                                    span class="status-pill is-open" { "RTL OPEN" }
+                                    span class="status-pill is-verified" { "GATE-SIM & ECP5 PASS" }
+                                    span class="status-pill is-verified" { "383 B COLD-BOOT" }
                                 }
                             }
-                            h3 { "Seed-Crystal Computing & Constitutional Judgment" }
+                            h3 { "Seed-Crystal Computing & Silicon Co-Design" }
                             p {
-                                "A "
-                                code { "< 4 KiB" }
-                                " "
-                                code { "ORESSD01" }
-                                " compiler seed ("
-                                code { "omc_stage1 == omc_stage2" }
-                                "), declarative "
-                                code { "tables/chips.tsv" }
-                                " hardware specs, and Blackwell QMD "
+                                "Yosys 2,026-cell ("
+                                code { "sm121" }
+                                ") & 2,027-cell ("
+                                code { "future-chip-2035" }
+                                ") post-synthesis gate-level SAT + Icarus + Verilator equivalence ("
+                                code { "blocked_faults=7, illegal_grants=0" }
+                                ", broken "
                                 code { "INV-9" }
-                                " hazards cold-boot the stack; human judgment stays focused on invariants and broken-model controls (such as catching the frozen-exterior torus seam in Paper #579). Status: seed "
-                                span class="status-inline-ok" { "VERIFIED" }
-                                "; "
-                                code { "omdrv_emit_rtl.om" }
-                                " "
-                                span class="status-inline-open" { "OPEN / NOT BUILT YET" }
+                                " caught "
+                                code { "rc=1" }
+                                "); open Lattice ECP5-85F bitstream ("
+                                code { "302,665 B" }
+                                ", "
+                                code { "Fmax=233.86 MHz" }
+                                ", SHA "
+                                code { "e92d84d2" }
+                                ", "
+                                code { "ecpunpack" }
+                                " verified); 1-script 383 B "
+                                code { "ORESSD01" }
+                                " ("
+                                code { "94b8daa0" }
+                                ") + "
+                                code { "omc" }
+                                " fixed-point ("
+                                code { "28fca13d" }
+                                ") cold-boot across all 4 rungs. Physical FPGA flash & ASIC tape-out: "
+                                span class="status-inline-open" { "NOT_RUN" }
                                 "."
                             }
                         }
@@ -419,19 +443,16 @@ pub fn render_home_page() -> Markup {
                         }
                         ul class="limits-list" {
                             li {
-                                strong { "Unbuilt flywheel rungs: " }
-                                code { "OMBN01" }
-                                " auto-settlement, closed-loop "
-                                code { "OMAP01.EFI" }
-                                " fusion, "
-                                code { "omdrv_emit_rtl.om" }
-                                ", "
-                                code { "EXP-RSI-001" }
-                                " holdout harvester, and daily-driver "
+                                strong { "Unattached physical hardware (NOT_RUN): " }
+                                "Physical USB Lattice ECP5 FPGA board flashing, ASIC silicon tape-out, physical "
+                                code { "amd-cdna3" }
+                                " (MI300X) Queue C execution, physical UEFI USB boot, and daily-driver "
                                 code { "aienux" }
-                                " remain "
-                                strong { "OPEN / NOT BUILT YET" }
-                                "."
+                                " remain explicitly "
+                                strong { "NOT_RUN / PRE-ALPHA" }
+                                " (Rungs 1-4 software, 5-continent mesh, live GB10 VFIO, gate-level SAT/sim, and deterministic ECP5 bitstream are verified in Wave 2 capsule "
+                                code { "c0187942" }
+                                ")."
                             }
                             li {
                                 strong { "Historical GB10 benchmark receipt: " }
