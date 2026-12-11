@@ -128,6 +128,15 @@ pub fn render_wku_page() -> Markup {
                                 "May 2016: standing beside Dad with the WKU Honors College diploma carrying his Ballentine surname."
                             }
                         }
+                        figure class="wku-photo-frame is-portrait" {
+                            img
+                                src="/images/wku-hoodie-lost-river-cave-2016.jpg"
+                                alt="Michael Drake wearing a crimson Western Kentucky Hilltoppers hoodie with Summer beneath the stone arch and waterwheel at Lost River Cave in Bowling Green, Kentucky"
+                                decoding="async";
+                            figcaption {
+                                "November 2016 in Bowling Green: wearing my crimson Western Kentucky Hilltoppers hoodie with Summer at Lost River Cave."
+                            }
+                        }
                         figure class="wku-photo-frame is-full" {
                             img
                                 src="/images/wku-diddle-arena-2016.jpg"

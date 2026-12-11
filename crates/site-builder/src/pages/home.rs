@@ -611,6 +611,42 @@ pub fn render_home_page() -> Markup {
                                         "Christmas 2016: Monopoly around the table with Dad, my brother, and Summer beside the tree."
                                     }
                                 }
+                                figure class="photo-card family-keepsake-card" {
+                                    img
+                                        src="/images/little-league-baseball.jpg"
+                                        alt="Young Michael Drake grinning with a missing front tooth and his little-league baseball bat over his shoulder"
+                                        decoding="async";
+                                    figcaption {
+                                        "Little league days: missing front tooth and baseball bat over my shoulder."
+                                    }
+                                }
+                                figure class="photo-card family-keepsake-card" {
+                                    img
+                                        src="/images/papa-porch-bunny-ears.jpg"
+                                        alt="Papa in his denim overalls sitting on the wooden porch steps playfully giving little Summer bunny ears"
+                                        decoding="async";
+                                    figcaption {
+                                        "Papa in his overalls on the porch steps, playfully giving little Summer bunny ears."
+                                    }
+                                }
+                                figure class="photo-card family-keepsake-card" {
+                                    img
+                                        src="/images/dog-red-grad-cap-papa-2012.jpg"
+                                        alt="Family brown dog happily wearing Michael Drake's red 2012 high school graduation cap on the porch while Papa watches from the bench in overalls"
+                                        decoding="async";
+                                    figcaption {
+                                        "May 19, 2012: our dog stole my red graduation cap on the porch while Papa watched in his overalls."
+                                    }
+                                }
+                                figure class="photo-card family-keepsake-card" {
+                                    img
+                                        src="/images/mom-ged-drake-cap-2016.jpg"
+                                        alt="Mom in her blue GED graduation gown smiling beside Michael Drake in a bow tie playfully wearing her graduation cap in May 2016"
+                                        decoding="async";
+                                    figcaption {
+                                        "May 5, 2016 at Mom's GED graduation: Mom in her blue gown beside me playfully wearing her cap, nine days before my WKU graduation."
+                                    }
+                                }
                             }
                         }
 

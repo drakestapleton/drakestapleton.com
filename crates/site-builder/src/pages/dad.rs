@@ -113,6 +113,24 @@ pub fn render_dad() -> Markup {
                     }
                     figure class="dad-keepsake-card" {
                         img
+                            src="/images/dad-bike-hill-2008.jpg"
+                            alt="Dad Russell Ballentine riding a mountain bike across the sunlit green Tennessee hill with young Michael Drake biking right behind him in May 2008"
+                            decoding="async";
+                        figcaption {
+                            "May 2008: Dad mountain biking across the green hill on Red Tuttle Rd with me right behind him."
+                        }
+                    }
+                    figure class="dad-keepsake-card is-portrait" {
+                        img
+                            src="/images/dad-drake-boat-2014.jpg"
+                            alt="Dad Russell Ballentine smiling beside Michael Drake pulling a wide-eyed mischievous grin on a boat at sunset in August 2014"
+                            decoding="async";
+                        figcaption {
+                            "August 2014 on the water at sunset: Dad steady as ever beside my classic mischievous grin."
+                        }
+                    }
+                    figure class="dad-keepsake-card" {
+                        img
                             src="/images/family-monopoly-christmas-2016.jpg"
                             alt="Christmas morning Monopoly around the table with brother, Summer laughing, Michael Drake in his WKU Big Red shirt, and Dad Russell Ballentine"
                             decoding="async";
