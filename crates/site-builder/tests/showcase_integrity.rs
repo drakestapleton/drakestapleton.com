@@ -123,7 +123,7 @@ const SITEMAP_ROUTES: [&str; 29] = [
     "/works/research",
 ];
 
-const REQUIRED_REFERENCED_ASSETS: [&str; 38] = [
+const REQUIRED_REFERENCED_ASSETS: [&str; 43] = [
     "/images/red-tuttle-rd.jpg",
     "/images/wku-hill-campus.jpg",
     "/images/industry-bench.jpg",
@@ -154,6 +154,11 @@ const REQUIRED_REFERENCED_ASSETS: [&str; 38] = [
     "/images/dad-drake-boat-2014.jpg",
     "/images/mom-ged-drake-cap-2016.jpg",
     "/images/wku-hoodie-lost-river-cave-2016.jpg",
+    "/images/wku-tem-nanorods-2018.jpg",
+    "/images/wku-qd-amber-glow-2018.jpg",
+    "/images/wku-qd-red-uv-2018.jpg",
+    "/images/wku-schlenk-hood-2018.jpg",
+    "/images/wku-blue-uv-cuvette-2018.jpg",
     "/images/aien-avatar.mp4",
     "/images/aien-avatar-poster.webp",
     "/js/showcase.js",

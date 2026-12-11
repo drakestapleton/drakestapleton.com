@@ -183,6 +183,53 @@ pub fn render_wku_page() -> Markup {
                             }
                         }
                     }
+                    div class="wku-full-gallery" aria-label="Inside the WKU nanomaterials laboratory" {
+                        figure class="wku-photo-frame is-full" {
+                            img
+                                src="/images/wku-tem-nanorods-2018.jpg"
+                                alt="Original transmission electron micrograph (20 nm scale bar) of high-aspect-ratio CdSe@CdS semiconductor nanorods decorated with dark platinum nanoparticles from April 2018"
+                                decoding="async";
+                            figcaption {
+                                "April 2018 original TEM micrograph (20 nm scale bar): colloidal CdSe@CdS nanorods decorated with catalytic platinum nanoparticles."
+                            }
+                        }
+                        figure class="wku-photo-frame is-wide" {
+                            img
+                                src="/images/wku-qd-amber-glow-2018.jpg"
+                                alt="50 mL Pyrex beaker of colloidal quantum dots glowing fiery amber and gold on a dark laboratory stir plate in June 2018"
+                                decoding="async";
+                            figcaption {
+                                "June 2018: 50 mL Pyrex beaker of colloidal quantum dots glowing fiery amber on the lab hotplate."
+                            }
+                        }
+                        figure class="wku-photo-frame is-portrait" {
+                            img
+                                src="/images/wku-qd-red-uv-2018.jpg"
+                                alt="Clamped Pyrex beaker filled with colloidal quantum dots glowing vibrant neon red under a Newport UV arc lamp in June 2018"
+                                decoding="async";
+                            figcaption {
+                                "June 2018: colloidal quantum dots glowing neon red under the Newport 62030 UV arc lamp."
+                            }
+                        }
+                        figure class="wku-photo-frame is-portrait" {
+                            img
+                                src="/images/wku-schlenk-hood-2018.jpg"
+                                alt="WKU chemistry fume hood with Chemglass Schlenk manifold, reflux condenser, septum-capped round-bottom flask in a heating mantle, and thermocouple controller in June 2018"
+                                decoding="async";
+                            figcaption {
+                                "June 2018 WKU fume hood: Chemglass Schlenk line, reflux condenser, heating mantle, and inert-atmosphere reaction flask."
+                            }
+                        }
+                        figure class="wku-photo-frame is-portrait" {
+                            img
+                                src="/images/wku-blue-uv-cuvette-2018.jpg"
+                                alt="Quartz cuvette clamped inside an optical fluorescence and photocatalysis rig glowing intense electric blue under UV excitation in June 2018"
+                                decoding="async";
+                            figcaption {
+                                "June 2018 optical bench: quartz cuvette clamped under intense electric-blue UV excitation during photocatalysis measurements."
+                            }
+                        }
+                    }
                     div class="wku-paper-links" {
                         a href="https://digitalcommons.wku.edu/theses/2101/" target="_blank" rel="noopener noreferrer" class="portrait-link" {
                             "Read 2018 M.S. Thesis (WKU TopSCHOLAR) ->"

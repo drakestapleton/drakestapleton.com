@@ -810,6 +810,35 @@ pub fn render_home_page() -> Markup {
                             p class="nanomaterials-intro" {
                                 "Between 2016 and 2018, I conducted graduate inorganic chemistry research under Dr. Lawrence J. Hill at Western Kentucky University, authoring my master's thesis and publishing under my legal name at the time, Michael Drake Ballentine. Standing beside the data at the ACS National Meeting gave me clarity: the physics of surfaces remains universal across every scale."
                             }
+                            div class="wku-photo-triptych" aria-label="WKU nanomaterials lab and electron microscopy photos" {
+                                figure class="wku-keepsake-card is-lead" {
+                                    img
+                                        src="/images/wku-tem-nanorods-2018.jpg"
+                                        alt="Original transmission electron micrograph (20 nm scale bar) of high-aspect-ratio CdSe@CdS semiconductor nanorods decorated with dark platinum nanoparticles from April 2018"
+                                        decoding="async";
+                                    figcaption {
+                                        "April 2018 TEM micrograph (20 nm scale bar): colloidal CdSe@CdS semiconductor nanorods decorated with platinum nanoparticles."
+                                    }
+                                }
+                                figure class="wku-keepsake-card is-portrait" {
+                                    img
+                                        src="/images/wku-qd-red-uv-2018.jpg"
+                                        alt="Clamped Pyrex beaker filled with colloidal quantum dots glowing vibrant neon red under a Newport UV arc lamp on a white laboratory stir plate in June 2018"
+                                        decoding="async";
+                                    figcaption {
+                                        "June 2018 in the WKU lab: colloidal quantum dots glowing neon red under a Newport UV arc lamp."
+                                    }
+                                }
+                                figure class="wku-keepsake-card is-portrait" {
+                                    img
+                                        src="/images/wku-schlenk-hood-2018.jpg"
+                                        alt="Western Kentucky University chemistry fume hood with a Chemglass Schlenk line, reflux condenser, septum-capped flask in a heating mantle, and temperature controller in June 2018"
+                                        decoding="async";
+                                    figcaption {
+                                        "June 2018 at WKU: air-free Chemglass Schlenk line, reflux condenser, and heating mantle inside the synthesis fume hood."
+                                    }
+                                }
+                            }
                             div class="nanomaterials-grid" {
                                 article class="nanomaterials-card" {
                                     h4 { "01 / CdSe@CdS Dot-in-Rod Heterostructures" }
