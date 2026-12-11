@@ -7,7 +7,7 @@ pub fn render_footer() -> Markup {
             div class="site-footer-inner" {
                 div class="site-footer-identity" {
                     p class="site-footer-name" { "Michael Drake Stapleton" }
-                    p class="site-footer-line" { "Product Engineer · Chemist · Systems Builder · Springfield, Missouri." }
+                    p class="site-footer-line" { "Engineer · Springfield, Missouri." }
                     p class="site-footer-line" { "Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers." }
                     p class="site-footer-line" {
                         (render_his_words("My own words, spoken aloud.", false))

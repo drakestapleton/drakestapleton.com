@@ -1,5 +1,5 @@
 # Michael Drake Stapleton
-> Product Engineer, Chemist & Systems Builder (3M Product Engineer, Springfield, Missouri). Building open-source compilers, direct GPU tools, formal Lean 4 proofs, and the 4-Rung Closed-Loop Flywheel on Grace Blackwell silicon: OMSC01 -> OLLMSP01/02, OMBN01, OMAP01, and ORESSD01 < 4 KiB seed crystal. Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers.
+> Engineer (Springfield, Missouri). Building open-source compilers, direct GPU tools, formal Lean 4 proofs, and the 4-Rung Closed-Loop Flywheel on Grace Blackwell silicon: OMSC01 -> OLLMSP01/02, OMBN01, OMAP01, and ORESSD01 < 4 KiB seed crystal. Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers.
 
 I document production orchestration, bare-silicon GPU systems, pure seeded Omega (`OM-2`), Lean 4 formal verification (`0 sorry`, `0 native_decide`, `-DwarningAsError=true`, mandatory `neg_ctrl_*` broken-model negative controls, `XID_DELTA=0` on live silicon, explicit `VERIFIED` vs `OPEN` / `NOT BUILT YET` / `REGENERATING` / `PARTIAL` boundaries), model training, academic research, and Atlas. Built as a pure Rust static site (`crates/site-builder`, Maud + pulldown-cmark) with an optional Rust Axum server (`crates/site-server`).
 

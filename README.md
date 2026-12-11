@@ -1,4 +1,4 @@
-# Drake Stapleton: Product Engineer, Chemist & Systems Builder
+# Drake Stapleton: Engineer
 
 The personal project record of Drake Stapleton: building a Machine-Native Habitat for deterministic AI self-play on bare Grace Blackwell silicon, pure seeded Omega (`OM-2`), compiled native inference, formal Lean 4 proofs, and Atlas.
 
