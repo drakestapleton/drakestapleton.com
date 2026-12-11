@@ -1,17 +1,17 @@
 # Michael Drake Stapleton
-> Engineer (Springfield, Missouri). Building open-source compilers, direct GPU tools, formal Lean 4 proofs, and the 4-Rung Closed-Loop Flywheel on Grace Blackwell silicon: OMSC01 -> OLLMSP01/02, OMBN01, OMAP01, and ORESSD01 < 4 KiB seed crystal. Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers.
+> My Adventure from Red Tuttle to the Moon and Back. 3M Product Engineer (2024 to Present, Springfield, Missouri), raised on a dark country farmtown road in Tennessee under Papa's streetlight. Outside of work, I build open-source compilers, direct GPU systems, formal Lean 4 proofs, and the 4-Rung Closed-Loop Flywheel on Grace Blackwell silicon: OMSC01 -> OLLMSP01/02, OMBN01, OMAP01, and ORESSD01 < 4 KiB seed crystal. Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers.
 
-I document production orchestration, bare-silicon GPU systems, pure seeded Omega (`OM-2`), Lean 4 formal verification (`0 sorry`, `0 native_decide`, `-DwarningAsError=true`, mandatory `neg_ctrl_*` broken-model negative controls, `XID_DELTA=0` on live silicon, explicit `VERIFIED` vs `OPEN` / `NOT BUILT YET` / `REGENERATING` / `PARTIAL` boundaries), model training, academic research, and Atlas. Built as a pure Rust static site (`crates/site-builder`, Maud + pulldown-cmark) with an optional Rust Axum server (`crates/site-server`).
+I am a stubborn truth-seeker and a curious, slightly mischievous country kid wired with autism and ADHD: asking the forbidden "why?" nobody else wants to ask, poking the box until it breaks, and digging until I hit bedrock truth. I document my family roots, chemistry and 3M plant engineering, production orchestration, bare-silicon GPU systems, pure seeded Omega (`OM-2`), Lean 4 formal verification (`0 sorry`, `0 native_decide`, `-DwarningAsError=true`, mandatory `neg_ctrl_*` broken-model negative controls, `XID_DELTA=0` on live silicon, explicit `VERIFIED` vs `OPEN` / `NOT BUILT YET` / `REGENERATING` / `PARTIAL` boundaries), model training, academic research, and Atlas. Built as a pure Rust static site (`crates/site-builder`, Maud + pulldown-cmark) with an optional Rust Axum server (`crates/site-server`).
 
 ## Unified Silicon Instrument Surfaces
 - [AienOS](https://www.aienos.com/): operating system and bare-silicon self-play habitat written in Omega
 - [Interplane](https://interplane.io/): open-source distribution, Strand Exchange, and verification portal
 - [Interplane Forge](https://interplane.io/explore): public Git repositories and receipts
-- [Personal Record](https://www.drakestapleton.com/): Michael Drake Stapleton identity, 4-Rung Flywheel overview, evidence hub, career ladder, and works
+- [Personal Record](https://www.drakestapleton.com/): Michael Drake Stapleton's 5-act journey from Red Tuttle and Papa's streetlight through family, chemistry, 3M Product Engineering, the Interactive Architecture Map, and 60-second verification
 
 ## Core Pages
-- [Home](https://www.drakestapleton.com/): personal roots, 4-Rung Closed-Loop Flywheel, VERIFIED vs OPEN boundaries, four core organs, and career record
-- [Career path](https://www.drakestapleton.com/path): chemist to current 3M Product Engineer to AI Architect
+- [Home](https://www.drakestapleton.com/): 5-act story from Red Tuttle and Papa's streetlight, family and Golden Hour porch, chemistry and 3M floor, interactive 4-Rung Flywheel map, and 60-second verification lab
+- [Career path](https://www.drakestapleton.com/path): Red Tuttle farm roots and industrial chemistry to current 3M Product Engineer and independent systems builder
 - [What I learned](https://www.drakestapleton.com/what-i-learned): lessons and production returns
 - [Dad memorial](https://www.drakestapleton.com/dad): Russell Ballentine memorial
 - [Scholar](https://www.drakestapleton.com/scholar): WKU thesis, Beilstein semiconductor nanorod paper, and research hubs

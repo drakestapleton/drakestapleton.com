@@ -7,7 +7,7 @@ pub fn render_footer() -> Markup {
             div class="site-footer-inner" {
                 div class="site-footer-identity" {
                     p class="site-footer-name" { "Michael Drake Stapleton" }
-                    p class="site-footer-line" { "Engineer · Springfield, Missouri." }
+                    p class="site-footer-line" { "From Red Tuttle to the Moon and Back · 3M Product Engineer · Springfield, Missouri." }
                     p class="site-footer-line" { "Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers." }
                     p class="site-footer-line" {
                         (render_his_words("My own words, spoken aloud.", false))
@@ -16,6 +16,7 @@ pub fn render_footer() -> Markup {
                     div class="site-footer-surfaces" aria-label="Unified Silicon Instrument Surfaces" {
                         a href="https://www.aienos.com/" target="_blank" rel="noopener noreferrer" { "aienos.com" }
                         a href="https://interplane.io/" target="_blank" rel="noopener noreferrer" { "interplane.io" }
+                        a href="https://hopbot.org/" target="_blank" rel="noopener noreferrer" { "hopbot.org" }
                         a href="https://interplane.io/explore" target="_blank" rel="noopener noreferrer" { "Interplane Forge" }
                         a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" { "X @drakestapleton" }
                         a href="/llms.txt" { "llms.txt" }

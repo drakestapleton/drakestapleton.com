@@ -1,35 +1,141 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Michael Drake Stapleton | Engineer</title>
-  <desc id="desc">Michael Drake Stapleton, Engineer: open-source compilers, direct GPU systems, formal Lean 4 proofs, AienOS, and Omega.</desc>
+  <title id="title">Michael Drake Stapleton | My Adventure from Red Tuttle to the Moon and Back</title>
+  <desc id="desc">Starry Tennessee night sky over Red Tuttle with a glowing Moon and Papa's warm amber streetlight: Michael Drake Stapleton, 3M Product Engineer, open-source compilers, direct GPU systems, and formal Lean 4 proofs.</desc>
   <defs>
-    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
-      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#1e293b" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="0.55" stop-color="#818cf8"/>
-      <stop offset="1" stop-color="#34d399"/>
+    <linearGradient id="og-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="56%" stop-color="#0a1224"/>
+      <stop offset="100%" stop-color="#192236"/>
     </linearGradient>
+    <radialGradient id="og-milky" cx="68%" cy="22%" r="54%">
+      <stop offset="0%" stop-color="#f7f1e3" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="og-accent-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="52%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f7f1e3"/>
+    </linearGradient>
+    <radialGradient id="og-moon-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbf7ec" stop-opacity="0.44"/>
+      <stop offset="44%" stop-color="#f7f1e3" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f7f1e3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="og-moon-disc" cx="38%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#fffdf7"/>
+      <stop offset="68%" stop-color="#f4ebd8"/>
+      <stop offset="100%" stop-color="#d8ccb4"/>
+    </radialGradient>
+    <radialGradient id="og-lamp-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="1"/>
+      <stop offset="24%" stop-color="#fde68a" stop-opacity="0.78"/>
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="og-cone-outer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.34"/>
+      <stop offset="46%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="og-cone-core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.52"/>
+      <stop offset="38%" stop-color="#fbbf24" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="og-road-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.48"/>
+      <stop offset="52%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1200" height="630" fill="#07090d"/>
-  <rect width="1200" height="630" fill="url(#grid)" opacity="0.55"/>
-  <rect x="0" y="0" width="1200" height="8" fill="url(#accent-bar)"/>
-  <rect x="56" y="54" width="1088" height="522" rx="14" fill="#0c1017" stroke="#1e293b" stroke-width="2"/>
-  <circle cx="96" cy="108" r="6" fill="#22d3ee"/>
-  <text x="114" y="114" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="2.2">ENGINEER · AIENOS · INTERPLANE</text>
-  <text x="92" y="232" fill="#f1f5f9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="800" letter-spacing="-2">Michael Drake Stapleton</text>
-  <text x="92" y="302" fill="#38bdf8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="-1">Engineer.</text>
-  <text x="92" y="366" fill="#94a3b8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="23">4-Rung Closed-Loop Flywheel · OMSC01 · OMBN01 · OMAP01 · ORESSD01 &lt; 4 KiB Seed</text>
-  <rect x="92" y="422" width="236" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="112" y="454" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">OMSC01 CAPSULES</text>
-  <text x="112" y="494" fill="#f1f5f9" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">633 .omp</text>
-  <rect x="348" y="422" width="246" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="368" y="454" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">GB10 SM121</text>
-  <text x="368" y="494" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">991.23 TF</text>
-  <rect x="614" y="422" width="236" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="634" y="454" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">REFLEX P50</text>
-  <text x="634" y="494" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">5.8 µs</text>
-  <rect x="870" y="422" width="238" height="96" rx="8" fill="#111722" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="890" y="454" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">EPISTEMIC FLOOR</text>
-  <text x="890" y="494" fill="#818cf8" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="800">0 sorry</text>
+
+  <!-- Starry sky backdrop + Milky Way wash -->
+  <rect width="1200" height="630" fill="url(#og-sky)"/>
+  <ellipse cx="820" cy="140" rx="460" ry="170" fill="url(#og-milky)" transform="rotate(-12 820 140)"/>
+  <rect x="0" y="0" width="1200" height="7" fill="url(#og-accent-bar)"/>
+
+  <!-- Subtle country constellations -->
+  <g stroke="#f7f1e3" stroke-width="0.8" stroke-opacity="0.16" fill="none">
+    <polyline points="694,48 772,96 848,54 926,88"/>
+    <polyline points="446,42 566,66 640,42"/>
+  </g>
+
+  <!-- Multi-temperature stars -->
+  <circle cx="88" cy="64" r="1.6" fill="#f7f1e3" opacity="0.78"/>
+  <circle cx="192" cy="46" r="1.4" fill="#fef3c7" opacity="0.82"/>
+  <circle cx="318" cy="72" r="1.2" fill="#dbeafe" opacity="0.64"/>
+  <circle cx="446" cy="42" r="1.8" fill="#fffbeb" opacity="0.88"/>
+  <circle cx="566" cy="66" r="1.4" fill="#f7f1e3" opacity="0.72"/>
+  <circle cx="640" cy="42" r="1.3" fill="#fde68a" opacity="0.76"/>
+  <circle cx="694" cy="48" r="1.7" fill="#fef3c7" opacity="0.86"/>
+  <circle cx="772" cy="96" r="1.4" fill="#f7f1e3" opacity="0.72"/>
+  <circle cx="848" cy="54" r="1.7" fill="#fffbeb" opacity="0.88"/>
+  <circle cx="926" cy="88" r="1.4" fill="#dbeafe" opacity="0.72"/>
+  <circle cx="1128" cy="72" r="1.8" fill="#fef3c7" opacity="0.86"/>
+  <circle cx="1156" cy="148" r="1.3" fill="#f7f1e3" opacity="0.66"/>
+  <circle cx="812" cy="176" r="1.3" fill="#f7f1e3" opacity="0.58"/>
+  <circle cx="904" cy="146" r="1.6" fill="#fffbeb" opacity="0.74"/>
+
+  <!-- Luminous Moon with soft lunar maria (upper right) -->
+  <circle cx="1044" cy="118" r="88" fill="url(#og-moon-halo)"/>
+  <circle cx="1044" cy="118" r="36" fill="url(#og-moon-disc)"/>
+  <ellipse cx="1032" cy="108" rx="10" ry="7" fill="#c2b49a" opacity="0.34" transform="rotate(-16 1032 108)"/>
+  <ellipse cx="1054" cy="126" rx="11" ry="8" fill="#b8aa8e" opacity="0.28" transform="rotate(14 1054 126)"/>
+  <circle cx="1038" cy="133" r="5" fill="#c2b49a" opacity="0.24"/>
+  <path d="M 1098 86 L 1100 94 L 1108 96 L 1100 98 L 1098 106 L 1096 98 L 1088 96 L 1096 94 Z" fill="#fef3c7" opacity="0.90"/>
+
+  <!-- Distant rolling Tennessee hills & treeline -->
+  <path d="M 0 478 Q 280 434 560 456 Q 820 474 1030 430 Q 1124 414 1200 436 L 1200 630 L 0 630 Z" fill="#0b1120"/>
+  <path d="M 0 508 Q 260 476 540 492 Q 810 506 1020 468 Q 1120 454 1200 474 L 1200 630 L 0 630 Z" fill="#070c17"/>
+  <path d="M 1136 472 L 1150 422 L 1164 472 Z M 1162 474 L 1178 416 L 1194 474 Z" fill="#050912"/>
+
+  <!-- Red Tuttle dark country road perspective (right side) -->
+  <polygon points="884,468 920,468 1170,630 718,630" fill="#101724"/>
+  <line x1="902" y1="472" x2="948" y2="624" stroke="#3b4861" stroke-width="2.2" stroke-dasharray="12 14" opacity="0.65"/>
+  <ellipse cx="964" cy="574" rx="194" ry="54" fill="url(#og-road-glow)"/>
+
+  <!-- Volumetric sodium-amber streetlight beams -->
+  <polygon points="940,244 740,620 1166,620 988,244" fill="url(#og-cone-outer)"/>
+  <polygon points="950,244 824,606 1096,606 978,244" fill="url(#og-cone-core)"/>
+
+  <!-- Warm fireflies in the beam -->
+  <circle cx="842" cy="534" r="2.2" fill="#fde68a" opacity="0.80"/>
+  <circle cx="916" cy="430" r="1.9" fill="#fffbeb" opacity="0.72"/>
+  <circle cx="1018" cy="472" r="2.1" fill="#fbbf24" opacity="0.76"/>
+
+  <!-- One lone wooden utility pole + Papa's streetlight -->
+  <polygon points="1096,214 1112,214 1126,630 1088,630" fill="#3a2517"/>
+  <line x1="1096" y1="216" x2="1088" y2="630" stroke="#fbbf24" stroke-width="2" opacity="0.56"/>
+  <path d="M 1100 232 C 1064 206, 1006 212, 964 234" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="962" cy="244" r="68" fill="url(#og-lamp-glow)"/>
+  <path d="M 936 238 C 944 226, 978 226, 990 238 L 982 244 L 942 244 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+  <ellipse cx="962" cy="244" rx="16" ry="7" fill="#fffbeb"/>
+
+  <!-- Left editorial typography -->
+  <circle cx="88" cy="112" r="6" fill="#fbbf24"/>
+  <text x="108" y="118" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="2.2">RED TUTTLE, TENNESSEE · UNDER PAPA'S STREETLIGHT</text>
+
+  <text x="82" y="226" fill="#f6f0e4" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="64" font-weight="800" letter-spacing="-1.6">Michael Drake Stapleton</text>
+  <text x="82" y="286" fill="#fbbf24" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="33" font-weight="700" letter-spacing="-0.5">My Adventure from Red Tuttle to the Moon and Back.</text>
+  <text x="82" y="344" fill="#d5cbb8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22">3M Product Engineer · Open Compilers · Direct GPU Systems · Formal Lean 4 Proofs</text>
+
+  <!-- Four quiet proof pills -->
+  <rect x="82" y="408" width="166" height="82" rx="10" fill="#111622" stroke="#2c3549" stroke-width="1.5"/>
+  <text x="100" y="438" fill="#a69c8a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">COLD-BOOT SEED</text>
+  <text x="100" y="472" fill="#f6f0e4" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="800">383 B</text>
+
+  <rect x="264" y="408" width="194" height="82" rx="10" fill="#111622" stroke="#2c3549" stroke-width="1.5"/>
+  <text x="282" y="438" fill="#a69c8a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">GB10 SM121 VFIO</text>
+  <text x="282" y="472" fill="#f5b041" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="800">998.52 TF</text>
+
+  <rect x="474" y="408" width="168" height="82" rx="10" fill="#111622" stroke="#2c3549" stroke-width="1.5"/>
+  <text x="492" y="438" fill="#a69c8a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">OWL LIBRARY</text>
+  <text x="492" y="472" fill="#6ec69b" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="800">577 DOIs</text>
+
+  <rect x="658" y="408" width="174" height="82" rx="10" fill="#111622" stroke="#2c3549" stroke-width="1.5"/>
+  <text x="676" y="438" fill="#a69c8a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">PROOF FLOOR</text>
+  <text x="676" y="472" fill="#f6f0e4" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="800">0 sorry</text>
+
+  <text x="82" y="566" fill="#a69c8a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="1.2">DRAKESTAPLETON.COM · ZERO LOGIN · ZERO COOKIES · ZERO TRACKERS</text>
 </svg>

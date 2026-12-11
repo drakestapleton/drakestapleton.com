@@ -72,11 +72,11 @@ pub fn render_scholar_page() -> Markup {
     html! {
         div class="wrap portrait-wrap aegis-page scholar-page" {
             header class="page-intro aegis-hero" {
-                p class="kicker" { "SCHOLAR · ACADEMIC WORK & OPEN MANUSCRIPTS" }
+                p class="kicker" { "SCHOLAR · PUBLISHED SCIENCE & OPEN MANUSCRIPTS" }
                 h1 { "Theories, thoughts, and published science." }
                 div class="portrait-deck" {
                     p {
-                        "The peer-reviewed record first: a master's thesis and a semiconductor nanorod paper from Western Kentucky University. Below that, the unpublished Omega Framework manuscript and systems research hubs."
+                        "The peer-reviewed record first: my master's thesis and semiconductor nanorod paper from Western Kentucky University. Below that, my unpublished Omega Framework manuscript and systems research hubs."
                     }
                 }
             }
@@ -169,13 +169,13 @@ pub fn render_scholar_page() -> Markup {
                 p class="portrait-index" { "Epistemic Discipline" }
                 h2 id="scholar-honesty-heading" { "Keep peer-reviewed proof separate from open exploration." }
                 p {
-                    "Published nanomaterials papers carry peer review and archived laboratory data. Working manuscripts such as The Omega Framework are shared openly so readers can inspect the derivations, check the error budgets, and challenge open gaps without inflated claims."
+                    "Published nanomaterials papers carry peer review and archived laboratory data. Working manuscripts such as The Omega Framework are shared openly so you can inspect the derivations, check the error budgets, and poke at open gaps without inflated claims."
                 }
                 div class="aegis-actions" {
                     span { "WKU Thesis 2101" }
                     span { "PMID 30931213" }
                     span { "12-Chapter Omega Browser" }
-                    span { "Zero Unverified Authority" }
+                    span { "Zero Fake Authority" }
                 }
             }
         }
@@ -291,7 +291,7 @@ pub fn render_omega_page() -> Markup {
                     "This is an unpublished manuscript, not a peer-reviewed paper. It has not been submitted to a journal or posted to a preprint server. The manuscript's own analysis reports null statistical significance against current gravitational-wave and cosmological data and explicitly flags open problems: dimensional inconsistencies in select predictions, tension with cosmic microwave background bounds, and an observer connection not yet derived from first principles."
                 }
                 p style="margin-top: 16px; color: var(--ink-secondary);" {
-                    "It is published openly here so readers can inspect the algebraic construction, verify the error analysis, and critique the gaps directly."
+                    "I share it openly here so anyone can inspect the algebraic construction, verify the error analysis, and poke directly at the gaps."
                 }
                 div class="aegis-actions" {
                     a href="/scholar" style="color: var(--accent-cyan); text-decoration: underline; font-weight: 700;" { "<- Back to Scholar Index" }

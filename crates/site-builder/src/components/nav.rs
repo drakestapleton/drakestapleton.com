@@ -38,7 +38,7 @@ pub fn render_nav(current_route: &str) -> Markup {
             div class="site-nav-inner" {
                 a href="/" class="brand" {
                     span class="brand-name" { "Michael Drake Stapleton" }
-                    span class="brand-line" { "Engineer · AienOS · Interplane" }
+                    span class="brand-line" { "Red Tuttle · Moon & Back" }
                 }
                 nav class="links" aria-label="Primary" {
                     @for (path, label, exact) in PRIMARY_LINKS {

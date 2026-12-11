@@ -8,22 +8,22 @@ pub fn render_evidence_page() -> Markup {
     html! {
         div class="wrap portrait-wrap evidence-page" {
             header class="path-header evidence-header" {
-                p class="kicker" { "Canonical Trust Hub / Systems Verification Record" }
+                p class="kicker" { "EVIDENCE HUB · RECEIPTS, TELEMETRY & VERIFIED CLAIMS" }
                 h1 { "Evidence, telemetry, and verified claims." }
                 p class="portrait-deck" {
-                    "Every technical, architectural, and performance assertion across this site binds directly to physical silicon telemetry, public git source code, cryptographic receipts, or structured forensic audit logs."
+                    "I never ask anyone to take an engineering claim on faith. Every technical, architectural, and performance assertion across this site binds directly to physical silicon telemetry, public git source code, cryptographic receipts, or structured forensic audit logs."
                 }
             }
 
             section class="silicon-receipt-banner" aria-labelledby="silicon-heading" {
-                h2 id="silicon-heading" style="color: #f8fafc; margin: 0 0 8px; font: 600 20px/1.3 var(--sans);" {
+                h2 id="silicon-heading" style="color: var(--ink-primary); margin: 0 0 8px; font: 600 20px/1.3 var(--sans);" {
                     "Physical Silicon Receipt: NVIDIA DGX Spark Grace Blackwell GB10"
                 }
                 p {
                     "Run ID: "
                     code { "gb10_canonical_1789907893_4d762" }
                     " | Platform: GB10 (sm_121, 128 GB Unified LPDDR5X, NVLink-C2C 900 GB/s) | Status: "
-                    strong style="color: #fbbf24;" { "REGENERATING" }
+                    strong style="color: var(--accent-amber-bright, #fbbf24);" { "REGENERATING" }
                 }
                 div class="silicon-metrics-grid" {
                     div class="silicon-metric-item" {
@@ -63,14 +63,14 @@ pub fn render_evidence_page() -> Markup {
             }
 
             section class="silicon-receipt-banner" aria-labelledby="wave2-heading" style="margin-top: 24px;" {
-                h2 id="wave2-heading" style="color: #f8fafc; margin: 0 0 8px; font: 600 20px/1.3 var(--sans);" {
+                h2 id="wave2-heading" style="color: var(--ink-primary); margin: 0 0 8px; font: 600 20px/1.3 var(--sans);" {
                     "Wave 2 Planetary DroidNet x 4-Rung Flywheel Closure Receipt (2026-12-10)"
                 }
                 p {
                     "OMSC01 Capsule SHA-256: "
                     code { "c0187942f96038ed541d4b144642e5b8f51e4c2654bc27e3d7c3b9017839ee2d" }
                     " (3-node bit-exact MacBook == Spark == Pi 5, 1-bit tamper rc=61) | Status: "
-                    strong style="color: #34d399;" { "VERIFIED (GB10 VFIO XID_DELTA=0, NVIDIA_MODS=0; Unattached ASIC/FPGA/MI300X = NOT_RUN)" }
+                    strong style="color: var(--accent-phosphor, #6ec69b);" { "VERIFIED (GB10 VFIO XID_DELTA=0, NVIDIA_MODS=0; Unattached ASIC/FPGA/MI300X = NOT_RUN)" }
                 }
                 div class="silicon-metrics-grid" {
                     div class="silicon-metric-item" {
@@ -336,7 +336,7 @@ pub fn render_evidence_page() -> Markup {
                 p class="portrait-index" { "Systems Record" }
                 h2 { "Built, operated, and measured directly on hardware." }
                 p {
-                    "Technical accountability means keeping verified receipts, active regenerations, and partial archive gaps plainly separated."
+                    "Honest engineering means keeping verified receipts, active regenerations, and partial archive gaps plainly separated, and never pretending a check ran when it did not."
                 }
                 div class="portrait-actions" {
                     a class="portrait-link" href="/software" { "Inspect the Software Practice" }

@@ -344,60 +344,60 @@ fn render_first_run_svg() -> Markup {
 
 fn render_command_tree_svg() -> Markup {
     let boxes: &[(u32, u32, u32, u32, &str, &str, &str)] = &[
-        (445, 22, 290, 62, "Drake Stapleton", "purpose · limits · final approval", "#38bdf8"),
-        (420, 126, 340, 68, "L1 · Conductor", "scope · sequence · authority · synthesis", "#818cf8"),
-        (55, 242, 250, 62, "L2 · Architecture", "design and implementation steward", "#38bdf8"),
-        (325, 242, 250, 62, "L2 · Independent Review", "challenge · verify · approve", "#34d399"),
-        (595, 242, 250, 62, "L2 · Evidence", "tests · hashes · sources · verdict", "#34d399"),
-        (865, 242, 250, 62, "L2 · Operations", "provider state · cost · teardown", "#f59e0b"),
-        (55, 382, 240, 66, "L3 · Build Cells", "focused edits · unit tests", "#38bdf8"),
-        (330, 382, 240, 66, "L3 · Review Cells", "threats · mismatch · falsifiers", "#34d399"),
-        (610, 382, 240, 66, "L3 · Proof Cells", "manifests · receipts · readback", "#34d399"),
-        (885, 382, 240, 66, "L3 · Provider Cells", "inventory · lifecycle · cleanup", "#f59e0b"),
+        (445, 22, 290, 62, "Michael Drake Stapleton", "purpose · limits · final approval", "#f5b041"),
+        (420, 126, 340, 68, "L1 · Conductor", "scope · sequence · authority · synthesis", "#e08b4f"),
+        (55, 242, 250, 62, "L2 · Architecture", "design and implementation steward", "#f5b041"),
+        (325, 242, 250, 62, "L2 · Independent Review", "challenge · verify · approve", "#6ec69b"),
+        (595, 242, 250, 62, "L2 · Evidence", "tests · hashes · sources · verdict", "#6ec69b"),
+        (865, 242, 250, 62, "L2 · Operations", "provider state · cost · teardown", "#fbbf24"),
+        (55, 382, 240, 66, "L3 · Build Cells", "focused edits · unit tests", "#f5b041"),
+        (330, 382, 240, 66, "L3 · Review Cells", "threats · mismatch · falsifiers", "#6ec69b"),
+        (610, 382, 240, 66, "L3 · Proof Cells", "manifests · receipts · readback", "#6ec69b"),
+        (885, 382, 240, 66, "L3 · Provider Cells", "inventory · lifecycle · cleanup", "#fbbf24"),
     ];
 
     html! {
         svg
             viewBox="0 0 1180 518"
             role="img"
-            aria-label="Atlas Symphony L1, L2, and L3 command tree showing Drake Stapleton human authority, L1 Conductor, four L2 stewards, and four L3 execution cell groups"
+            aria-label="Atlas Symphony L1, L2, and L3 command tree showing Michael Drake Stapleton human authority, L1 Conductor, four L2 stewards, and four L3 execution cell groups"
             style="max-width: 100%; height: auto; display: block;"
         {
             defs {
                 marker id="cmd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" {
-                    path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8" {}
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#f5b041" {}
                 }
                 marker id="cmd-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" {
-                    path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399" {}
+                    path d="M 0 0 L 10 5 L 0 10 z" fill="#6ec69b" {}
                 }
             }
-            text class="svg-diagram-accent" x="24" y="54" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1.5" { "HUMAN" }
-            text class="svg-diagram-accent" x="24" y="164" fill="#818cf8" font-size="11" font-weight="700" letter-spacing="1.5" { "L1" }
-            text class="svg-diagram-accent" x="24" y="276" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1.5" { "L2" }
-            text class="svg-diagram-accent" x="24" y="418" fill="#34d399" font-size="11" font-weight="700" letter-spacing="1.5" { "L3" }
+            text class="svg-diagram-accent" x="24" y="54" fill="#f5b041" font-size="11" font-weight="700" letter-spacing="1.5" { "HUMAN" }
+            text class="svg-diagram-accent" x="24" y="164" fill="#e08b4f" font-size="11" font-weight="700" letter-spacing="1.5" { "L1" }
+            text class="svg-diagram-accent" x="24" y="276" fill="#f5b041" font-size="11" font-weight="700" letter-spacing="1.5" { "L2" }
+            text class="svg-diagram-accent" x="24" y="418" fill="#6ec69b" font-size="11" font-weight="700" letter-spacing="1.5" { "L3" }
 
-            line x1="590" y1="84" x2="590" y2="126" stroke="#38bdf8" stroke-width="2" marker-end="url(#cmd-arrow)" {}
-            line x1="590" y1="194" x2="590" y2="232" stroke="#38bdf8" stroke-width="2" marker-end="url(#cmd-arrow)" {}
-            path d="M 590 212 H 180 V 242 M 590 212 H 450 V 242 M 590 212 H 720 V 242 M 590 212 H 990 V 242" fill="none" stroke="#38bdf8" stroke-width="1.8" {}
-            line x1="175" y1="304" x2="175" y2="382" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#cmd-arrow)" {}
-            line x1="450" y1="304" x2="450" y2="382" stroke="#34d399" stroke-width="1.8" marker-end="url(#cmd-review)" {}
-            line x1="730" y1="304" x2="730" y2="382" stroke="#34d399" stroke-width="1.8" marker-end="url(#cmd-review)" {}
-            line x1="1005" y1="304" x2="1005" y2="382" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#cmd-arrow)" {}
+            line x1="590" y1="84" x2="590" y2="126" stroke="#f5b041" stroke-width="2" marker-end="url(#cmd-arrow)" {}
+            line x1="590" y1="194" x2="590" y2="232" stroke="#f5b041" stroke-width="2" marker-end="url(#cmd-arrow)" {}
+            path d="M 590 212 H 180 V 242 M 590 212 H 450 V 242 M 590 212 H 720 V 242 M 590 212 H 990 V 242" fill="none" stroke="#f5b041" stroke-width="1.8" {}
+            line x1="175" y1="304" x2="175" y2="382" stroke="#f5b041" stroke-width="1.8" marker-end="url(#cmd-arrow)" {}
+            line x1="450" y1="304" x2="450" y2="382" stroke="#6ec69b" stroke-width="1.8" marker-end="url(#cmd-review)" {}
+            line x1="730" y1="304" x2="730" y2="382" stroke="#6ec69b" stroke-width="1.8" marker-end="url(#cmd-review)" {}
+            line x1="1005" y1="304" x2="1005" y2="382" stroke="#f5b041" stroke-width="1.8" marker-end="url(#cmd-arrow)" {}
 
-            path d="M 450 304 C 450 336 720 336 720 304" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#cmd-review)" {}
-            text class="svg-diagram-accent" x="585" y="348" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" { "INDEPENDENT REVIEW CLEARS IMPLEMENTATION" }
+            path d="M 450 304 C 450 336 720 336 720 304" fill="none" stroke="#6ec69b" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#cmd-review)" {}
+            text class="svg-diagram-accent" x="585" y="348" text-anchor="middle" fill="#6ec69b" font-size="11" font-weight="700" { "INDEPENDENT REVIEW CLEARS IMPLEMENTATION" }
 
             @for (x, y, w, h, title, sub, accent) in boxes {
                 g {
-                    rect x=(x) y=(y) width=(w) height=(h) rx="6" fill="#111722" stroke=(accent) stroke-width="1.8" {}
+                    rect x=(x) y=(y) width=(w) height=(h) rx="6" fill="#171d2c" stroke=(accent) stroke-width="1.8" {}
                     rect x=(x) y=(y) width="6" height=(h) rx="2" fill=(accent) {}
-                    text x=(x + w / 2 + 3) y=(y + 24) text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="700" { (title) }
-                    text x=(x + w / 2 + 3) y=(y + 44) text-anchor="middle" fill="#94a3b8" font-size="11" { (sub) }
+                    text x=(x + w / 2 + 3) y=(y + 24) text-anchor="middle" fill="#f6f0e4" font-size="14" font-weight="700" { (title) }
+                    text x=(x + w / 2 + 3) y=(y + 44) text-anchor="middle" fill="#d5cbb8" font-size="11" { (sub) }
                 }
             }
 
-            path d="M 175 448 V 480 H 1005 V 448" fill="none" stroke="#38bdf8" stroke-width="1.6" {}
-            text class="svg-diagram-note" x="590" y="502" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700" { "L3 RECEIPTS -> L2 VERDICTS -> L1 SYNTHESIS -> HUMAN GO WHEN REQUIRED" }
+            path d="M 175 448 V 480 H 1005 V 448" fill="none" stroke="#f5b041" stroke-width="1.6" {}
+            text class="svg-diagram-note" x="590" y="502" text-anchor="middle" fill="#d5cbb8" font-size="12" font-weight="700" { "L3 RECEIPTS -> L2 VERDICTS -> L1 SYNTHESIS -> HUMAN GO WHEN REQUIRED" }
         }
     }
 }
@@ -424,23 +424,23 @@ fn render_cycle_overview_svg() -> Markup {
         {
             @for (idx, phase) in SYMPHONY_PHASES.iter().enumerate() {
                 @let x = 12 + (idx as u32) * 198;
-                @let accent = if idx % 2 == 0 { "#38bdf8" } else { "#818cf8" };
+                @let accent = if idx % 2 == 0 { "#f5b041" } else { "#e08b4f" };
                 @let (line1, line2) = cycle_scope_lines(phase.id, phase.scope);
                 g {
-                    rect x=(x) y="24" width="182" height="140" rx="6" fill="#111722" stroke=(accent) stroke-width="1.8" {}
+                    rect x=(x) y="24" width="182" height="140" rx="6" fill="#171d2c" stroke=(accent) stroke-width="1.8" {}
                     rect x=(x) y="24" width="182" height="6" fill=(accent) {}
                     text x=(x + 14) y="56" fill=(accent) font-size="11" font-weight="700" letter-spacing="1.4" { (phase.step) }
-                    text x=(x + 14) y="84" fill="#f1f5f9" font-size="16" font-weight="700" { (phase.title) }
-                    text x=(x + 14) y="110" fill="#94a3b8" font-size="11" { (line1) }
+                    text x=(x + 14) y="84" fill="#f6f0e4" font-size="16" font-weight="700" { (phase.title) }
+                    text x=(x + 14) y="110" fill="#d5cbb8" font-size="11" { (line1) }
                     @if !line2.is_empty() {
-                        text x=(x + 14) y="128" fill="#94a3b8" font-size="11" { (line2) }
+                        text x=(x + 14) y="128" fill="#d5cbb8" font-size="11" { (line2) }
                     }
                 }
                 @if idx < SYMPHONY_PHASES.len() - 1 {
-                    line x1=(x + 182) y1="94" x2=(x + 198) y2="94" stroke="#38bdf8" stroke-width="2" {}
+                    line x1=(x + 182) y1="94" x2=(x + 198) y2="94" stroke="#f5b041" stroke-width="2" {}
                 }
             }
-            text class="svg-diagram-note" x="600" y="192" text-anchor="middle" fill="#94a3b8" font-size="12" {
+            text class="svg-diagram-note" x="600" y="192" text-anchor="middle" fill="#d5cbb8" font-size="12" {
                 "Each gate preserves evidence and returns the verified state to the next focused attempt."
             }
         }
@@ -579,7 +579,7 @@ fn render_overview_page() -> Markup {
 
             h2 class="sec" { "Cite This Record" }
             div class="citebox" {
-                "Stapleton, Drake. "
+                "Stapleton, Michael Drake. "
                 i { "Atlas Symphony" }
                 ". First run 30 July 2026 (Sovereign Forge live-ops). "
                 a href="/symphony" { "https://www.drakestapleton.com/symphony" }
@@ -596,7 +596,7 @@ fn render_first_page() -> Markup {
             p class="kicker" { "FIRST NAMED INSTANCE · SOVEREIGN FORGE LIVE-OPS · 30 JULY 2026" }
             h1 { "The First Documented Run" }
             p class="lede" {
-                "I wrote the invocation, named the orchestrator Atlas, and authorized the run on July 30, 2026. Drake Stapleton is the inventor and final approver; Codex, Claude, and Grok served as runtime, cataloger, and live observer."
+                "I wrote the invocation, named the orchestrator Atlas, and authorized the run on July 30, 2026. Michael Drake Stapleton is the inventor and final approver; Codex, Claude, and Grok served as runtime, cataloger, and live observer."
             }
 
             h2 class="sec" { "The Public Invocation" }

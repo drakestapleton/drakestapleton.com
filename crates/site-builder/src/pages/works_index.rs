@@ -20,10 +20,10 @@ pub fn render_works_index(works: &[WorkFrontmatter]) -> Markup {
     html! {
         div class="works-index-page container" style="max-width: var(--page); margin: 0 auto; padding: clamp(48px, 6vw, 96px) var(--gutter);" {
             header class="section-header" {
-                p class="eyebrow" { "PUBLICATIONS & ARCHITECTURAL MANUSCRIPTS" }
+                p class="eyebrow" { "PUBLICATIONS & SYSTEM RECORDS" }
                 h1 { "Works & Evidence Records" }
                 p class="section-desc" {
-                    "Original architectural papers, verified engineering benchmarks, and documented operational systems ordered canonically."
+                    "My architectural dossiers, verified engineering benchmarks, and documented production systems, ordered from early foundations to current work."
                 }
             }
 

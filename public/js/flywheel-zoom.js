@@ -4,23 +4,24 @@
   var DESKTOP_WORLD_W = 1140;
   var DESKTOP_WORLD_H = 540;
   var MOBILE_WORLD_W = 392;
-  var MOBILE_WORLD_H = 668;
+  var MOBILE_WORLD_H = 760;
 
   var PALETTE = {
-    bgBase: '#0b0e14',
-    bgSurface: '#121620',
-    bgCard: '#171d2a',
-    bgElevated: '#1e2738',
-    borderSubtle: '#263044',
-    borderStrong: '#34425c',
-    inkPrimary: '#f5f1ea',
-    inkSecondary: '#cbd5e1',
-    inkMuted: '#94a3b8',
-    cyan: '#38bdf8',
-    cyanBright: '#22d3ee',
-    phosphor: '#34d399',
-    amber: '#f59e0b',
-    indigo: '#818cf8'
+    bgBase: '#0a0d14',
+    bgSurface: '#111622',
+    bgCard: '#171d2c',
+    bgElevated: '#1f283d',
+    borderSubtle: '#2a3449',
+    borderStrong: '#3f4e6b',
+    inkPrimary: '#f6f0e4',
+    inkSecondary: '#d5cbb8',
+    inkMuted: '#a69c8a',
+    cyan: '#5cc8f8',
+    cyanBright: '#7dd3fc',
+    phosphor: '#4ade9c',
+    amber: '#f5b041',
+    amberWarm: '#fbbf24',
+    indigo: '#a5a6f6'
   };
 
   var RUNGS = [
@@ -46,6 +47,7 @@
       title: 'Verified Proof & Training Loop (OMSC01 -> OLLMSP01/02)',
       shortTitle: 'Verifiable-Reward RSI Loop',
       subSummary: '633 .omp · 102 promotes · 21 neg_ctrl',
+      mobileFocusSummary: '102 promotes · drift=0 · 7/7 W^X',
       desc: 'Live 48-SM GB10 VFIO closed-loop RSI (EXP-RSI-001 -> EXP-RSI-002) converged with 102 promotes, 12/12 streaming leak audits (collisions=0), strict Gen-2 improvement, and 7/7 GCP x86_64 Wormhole W^X parity.',
       metrics: [
         { label: 'GB10 RSI LOOP', val: '102 promotes · drift=0' },
@@ -54,8 +56,8 @@
       ],
       desktopCam: { zoom: 2.1, panX: -325, panY: -120 },
       desktopBox: { x: -505, y: -215, w: 340, h: 162 },
-      mobileCam: { zoom: 1.48, panX: 0, panY: -242 },
-      mobileBox: { x: -176, y: -312, w: 352, h: 112 },
+      mobileCam: { zoom: 1.05, panX: 0, panY: -82 },
+      mobileBox: { x: -174, y: -290, w: 348, h: 112 },
       accent: PALETTE.cyan
     },
     {
@@ -66,6 +68,7 @@
       title: 'Trustless Capsule Bounty Collider (OMBN01 v2)',
       shortTitle: 'Capsule Bounty Collider',
       subSummary: '7 GCP + Pi 5 · 16/16 receipts · rc=61',
+      mobileFocusSummary: '7 GCP + Pi 5 · 16/16 · rc=61 / 409',
       desc: 'All 7 GCP x86_64 regions + Pi 5 settled 16/16 Ed25519 receipts with 8/8 bit-exact Goldilocks OMZG01 FRI STARK fold (1-bit tamper -> rc=61, replay -> 409) and 2-region partition heal. MI300X silicon: NOT_RUN.',
       metrics: [
         { label: 'GLOBAL MESH', val: '7 GCP + Pi 5 · 16/16' },
@@ -74,8 +77,8 @@
       ],
       desktopCam: { zoom: 2.1, panX: 325, panY: -120 },
       desktopBox: { x: 165, y: -215, w: 340, h: 162 },
-      mobileCam: { zoom: 1.48, panX: 0, panY: -118 },
-      mobileBox: { x: -176, y: -186, w: 352, h: 112 },
+      mobileCam: { zoom: 1.05, panX: 0, panY: -40 },
+      mobileBox: { x: -174, y: -162, w: 348, h: 112 },
       accent: PALETTE.phosphor
     },
     {
@@ -86,6 +89,7 @@
       title: 'Bare-Metal GPU & Reflex Control (OMAP01)',
       shortTitle: 'Cyber-Physical Reflex Appliance',
       subSummary: '5.5 us p50 · 9,506 doorbells · XID=0',
+      mobileFocusSummary: '9,506 ok · 494 blocked · XID=0',
       desc: 'Ingested 10,000 live authenticated OMTN01/OMBG01 frames across 5 continents + LAN into Spark 48-SM GB10 VFIO with inline Aegis INV-1..9: 9,506 doorbells, 494 hostile frames blocked, 5.5 us p50, 0 misses > 100 us.',
       metrics: [
         { label: 'LIVE WIRE FRAMES', val: '9,506 ok · 494 blocked' },
@@ -94,8 +98,8 @@
       ],
       desktopCam: { zoom: 2.1, panX: 325, panY: 120 },
       desktopBox: { x: 165, y: 53, w: 340, h: 162 },
-      mobileCam: { zoom: 1.48, panX: 0, panY: 124 },
-      mobileBox: { x: -176, y: 74, w: 352, h: 112 },
+      mobileCam: { zoom: 1.05, panX: 0, panY: 56 },
+      mobileBox: { x: -174, y: 100, w: 348, h: 112 },
       accent: PALETTE.amber
     },
     {
@@ -106,6 +110,7 @@
       title: 'Seed-Crystal Boot & Silicon Co-Design (ORESSD01)',
       shortTitle: 'Seed-Crystal Silicon Co-Design',
       subSummary: '383 B seed · 233.86 MHz ECP5 · INV-9',
+      mobileFocusSummary: '383 B seed · 233.86 MHz · 0 leaks',
       desc: '383 B ORESSD01 cold-boot (stage1 == stage2), Yosys 2,026-cell gate-level SAT + Verilator equivalence (illegal_grants=0), and open Lattice ECP5-85F bitstream (233.86 MHz). Physical FPGA USB flash & tape-out: NOT_RUN.',
       metrics: [
         { label: 'BOOTSTRAP SEED', val: '383 B · stage1==stage2' },
@@ -114,14 +119,14 @@
       ],
       desktopCam: { zoom: 2.1, panX: -325, panY: 120 },
       desktopBox: { x: -505, y: 53, w: 340, h: 162 },
-      mobileCam: { zoom: 1.48, panX: 0, panY: 244 },
-      mobileBox: { x: -176, y: 200, w: 352, h: 112 },
+      mobileCam: { zoom: 1.05, panX: 0, panY: 92 },
+      mobileBox: { x: -174, y: 228, w: 348, h: 112 },
       accent: PALETTE.indigo
     }
   ];
 
   var DESKTOP_DIE_BOX = { x: -136, y: -96, w: 272, h: 192 };
-  var MOBILE_DIE_BOX = { x: -176, y: -60, w: 352, h: 120 };
+  var MOBILE_DIE_BOX = { x: -174, y: -34, w: 348, h: 118 };
 
   var DIE_INFO = {
     tag: 'CENTER SILICON · DGX SPARK GB10',
@@ -283,12 +288,12 @@
     }
 
     function isZoomedIn() {
-      return state.targetZoom > 1.12;
+      return state.activeRung !== 0 || state.dieFocused || state.targetZoom > 1.03;
     }
 
     function clampPan(px, py) {
       if (state.isMobile) {
-        return { x: clamp(px, -110, 110), y: clamp(py, -260, 260) };
+        return { x: clamp(px, -32, 32), y: clamp(py, -140, 140) };
       }
       return { x: clamp(px, -460, 460), y: clamp(py, -230, 230) };
     }
@@ -309,7 +314,7 @@
       var w = Math.max(280, Math.round(rect.width));
       var mobileNow = w < 720;
       var h = mobileNow
-        ? Math.min(680, Math.max(580, Math.round(w * 1.66)))
+        ? Math.min(736, Math.max(640, Math.round(w * 1.96)))
         : Math.min(540, Math.max(440, Math.round(w * 0.48)));
       var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
 
@@ -323,9 +328,9 @@
           state.targetPanX = cam.panX;
           state.targetPanY = cam.panY;
         } else if (state.dieFocused) {
-          state.targetZoom = mobileNow ? 1.55 : 2.35;
+          state.targetZoom = mobileNow ? 1.05 : 2.35;
           state.targetPanX = 0;
-          state.targetPanY = 0;
+          state.targetPanY = mobileNow ? 18 : 0;
         }
       }
 
@@ -381,9 +386,13 @@
       var zoomed = isZoomedIn();
       canvas.classList.toggle('is-zoomed', zoomed);
       if (zoomReadout) {
-        zoomReadout.textContent = zoomed
-          ? state.zoom.toFixed(2) + 'x · CLICK TO ZOOM OUT'
-          : '1.00x · CLICK TO ZOOM IN';
+        if (state.isMobile) {
+          zoomReadout.textContent = zoomed ? 'TAP TO ZOOM OUT' : 'TAP TO INSPECT';
+        } else {
+          zoomReadout.textContent = zoomed
+            ? state.zoom.toFixed(2) + 'x · CLICK TO ZOOM OUT'
+            : '1.00x · CLICK TO ZOOM IN';
+        }
       }
       if (lodBadge) {
         if (!zoomed) {
@@ -443,9 +452,9 @@
     function focusDie(shouldAnnounce) {
       state.activeRung = 0;
       state.dieFocused = true;
-      state.targetZoom = state.isMobile ? 1.55 : 2.35;
+      state.targetZoom = state.isMobile ? 1.05 : 2.35;
       state.targetPanX = 0;
-      state.targetPanY = 0;
+      state.targetPanY = state.isMobile ? 18 : 0;
       flywheelCards.forEach(function (card) {
         card.classList.remove('is-focused');
       });
@@ -494,17 +503,19 @@
       ctx.fillStyle = PALETTE.bgBase;
       ctx.fillRect(-ws.w, -ws.h, ws.w * 2, ws.h * 2);
 
-      var grad = ctx.createRadialGradient(0, 0, 20, 0, 0, state.isMobile ? 310 : 450);
-      grad.addColorStop(0, 'rgba(245, 158, 11, 0.09)');
-      grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.045)');
-      grad.addColorStop(1, 'rgba(11, 14, 20, 0)');
+      // Warm Twilight Workshop ambient lantern glow over deep slate-blue bench
+      var grad = ctx.createRadialGradient(0, -18, 18, 0, 0, state.isMobile ? 330 : 480);
+      grad.addColorStop(0, 'rgba(251, 191, 36, 0.12)');
+      grad.addColorStop(0.32, 'rgba(245, 158, 11, 0.075)');
+      grad.addColorStop(0.65, 'rgba(56, 189, 248, 0.045)');
+      grad.addColorStop(1, 'rgba(12, 18, 30, 0)');
       ctx.fillStyle = grad;
-      ctx.fillRect(-ws.w * 0.6, -ws.h * 0.6, ws.w * 1.2, ws.h * 1.2);
+      ctx.fillRect(-ws.w * 0.65, -ws.h * 0.65, ws.w * 1.3, ws.h * 1.3);
 
       var step = state.isMobile ? 32 : 40;
       var gxMax = Math.ceil(ws.w * 0.65);
       var gyMax = Math.ceil(ws.h * 0.65);
-      ctx.strokeStyle = 'rgba(38, 48, 68, 0.42)';
+      ctx.strokeStyle = 'rgba(42, 56, 82, 0.42)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (var gx = -gxMax; gx <= gxMax; gx += step) {
@@ -518,7 +529,7 @@
       ctx.stroke();
 
       if (lod2 > 0.05) {
-        ctx.strokeStyle = 'rgba(56, 189, 248, ' + (0.07 * lod2).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(251, 191, 36, ' + (0.065 * lod2).toFixed(3) + ')';
         ctx.lineWidth = 0.6;
         ctx.beginPath();
         for (var fx = -gxMax; fx <= gxMax; fx += 12) {
@@ -536,6 +547,20 @@
         ctx.strokeStyle = PALETTE.borderStrong;
         ctx.lineWidth = 1.4;
         drawChamferRect(ctx, -545, -245, 1090, 490, 18);
+        ctx.stroke();
+
+        // Warm amber workshop bench corner ticks
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-527, -245);
+        ctx.lineTo(-495, -245);
+        ctx.moveTo(495, -245);
+        ctx.lineTo(527, -245);
+        ctx.moveTo(-527, 245);
+        ctx.lineTo(-495, 245);
+        ctx.moveTo(495, 245);
+        ctx.lineTo(527, 245);
         ctx.stroke();
       }
     }
@@ -621,13 +646,13 @@
 
     function drawMobileBuses(ctx, t) {
       var verticalSegs = [
-        { pts: [[0, -200], [0, -186]], color: PALETTE.cyan, phase: 0.0 },
-        { pts: [[0, -74], [0, -60]], color: PALETTE.phosphor, phase: 0.25 },
-        { pts: [[0, 60], [0, 74]], color: PALETTE.amber, phase: 0.5 },
-        { pts: [[0, 186], [0, 200]], color: PALETTE.indigo, phase: 0.75 }
+        { pts: [[0, -178], [0, -162]], color: PALETTE.cyan, phase: 0.0 },
+        { pts: [[0, -50], [0, -34]], color: PALETTE.phosphor, phase: 0.25 },
+        { pts: [[0, 84], [0, 100]], color: PALETTE.amber, phase: 0.5 },
+        { pts: [[0, 212], [0, 228]], color: PALETTE.indigo, phase: 0.75 }
       ];
-      // Outer return rail on right edge from Rung 4 back to Rung 1
-      var returnRail = [[176, 256], [188, 256], [188, -256], [176, -256]];
+      // Outer return rail on right edge from Rung 4 back to Rung 1 (stays well inside 392w even at 1.05x)
+      var returnRail = [[174, 284], [183, 284], [183, -234], [174, -234]];
 
       verticalSegs.forEach(function (seg) {
         ctx.save();
@@ -646,7 +671,7 @@
       });
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.52)';
       ctx.lineWidth = 1.6;
       ctx.setLineDash([5, 4]);
       ctx.lineDashOffset = -t * 24;
@@ -658,7 +683,7 @@
       ctx.stroke();
       ctx.setLineDash([]);
       var rp = pointOnPolyline(returnRail, t * 0.22);
-      ctx.fillStyle = PALETTE.cyanBright;
+      ctx.fillStyle = PALETTE.amberWarm;
       ctx.beginPath();
       ctx.arc(rp[0], rp[1], 3.5, 0, Math.PI * 2);
       ctx.fill();
@@ -672,26 +697,40 @@
       var w = b.w;
       var h = b.h;
       var active = state.dieFocused || state.hoverDie;
+      var dimmed = isZoomedIn() && !state.dieFocused;
+      var baseAlpha = dimmed ? (state.isMobile ? 0.42 : 0.62) : 1;
 
       ctx.save();
+      ctx.globalAlpha = baseAlpha;
       if (active) {
-        ctx.shadowColor = PALETTE.cyan;
-        ctx.shadowBlur = state.dieFocused ? 18 : 10;
+        ctx.shadowColor = state.dieFocused ? PALETTE.amberWarm : PALETTE.cyan;
+        ctx.shadowBlur = state.dieFocused ? 20 : 12;
       }
       ctx.fillStyle = state.dieFocused ? PALETTE.bgElevated : PALETTE.bgSurface;
-      ctx.strokeStyle = PALETTE.cyan;
+      ctx.strokeStyle = state.dieFocused ? PALETTE.amberWarm : PALETTE.cyan;
       ctx.lineWidth = state.dieFocused ? 2.4 : 1.7;
       drawChamferRect(ctx, x, y, w, h, 12);
       ctx.fill();
       ctx.stroke();
       ctx.shadowBlur = 0;
 
-      ctx.fillStyle = PALETTE.cyan;
-      ctx.font = state.isMobile
-        ? '700 11px ui-monospace, SFMono-Regular, Menlo, monospace'
-        : '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('DGX SPARK GB10 · BLACKWELL SM121', 0, y + (state.isMobile ? 22 : 19));
+      if (state.isMobile) {
+        ctx.fillStyle = state.dieFocused ? PALETTE.amberWarm : PALETTE.cyan;
+        ctx.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('DGX SPARK GB10 · SM121', x + 16, y + 22, w - 102);
+
+        ctx.fillStyle = state.dieFocused ? PALETTE.amberWarm : PALETTE.inkSecondary;
+        ctx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(state.dieFocused ? 'ZOOM OUT' : 'TAP', x + w - 16, y + 22);
+        ctx.textAlign = 'center';
+      } else {
+        ctx.fillStyle = state.dieFocused ? PALETTE.amberWarm : PALETTE.cyan;
+        ctx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('DGX SPARK GB10 · BLACKWELL SM121', 0, y + 19, w - 24);
+      }
 
       var cols = state.isMobile ? 6 : 4;
       var rows = state.isMobile ? 2 : 3;
@@ -708,19 +747,23 @@
           var pulse = 0.5 + 0.5 * Math.sin(t * 2.4 + r * 0.9 + c * 1.1);
           ctx.fillStyle = PALETTE.bgCard;
           ctx.strokeStyle =
-            pulse > 0.72 ? 'rgba(52, 211, 153, 0.75)' : 'rgba(56, 189, 248, 0.35)';
+            pulse > 0.78
+              ? 'rgba(251, 191, 36, 0.75)'
+              : pulse > 0.55
+                ? 'rgba(52, 211, 153, 0.65)'
+                : 'rgba(56, 189, 248, 0.35)';
           ctx.lineWidth = 1;
           drawRoundedRect(ctx, tx, ty, tileW, tileH, 3);
           ctx.fill();
           ctx.stroke();
 
           if (lod3 > 0.05) {
-            ctx.fillStyle = 'rgba(241, 245, 249, ' + (0.8 * lod3).toFixed(3) + ')';
+            ctx.fillStyle = 'rgba(246, 241, 231, ' + (0.85 * lod3).toFixed(3) + ')';
             ctx.font = '600 6px ui-monospace, SFMono-Regular, Menlo, monospace';
             ctx.textAlign = 'center';
             ctx.fillText('SM' + (r * cols + c), tx + tileW * 0.5, ty + tileH * 0.62);
           } else if (lod2 > 0.1 || state.isMobile) {
-            ctx.fillStyle = 'rgba(176, 190, 208, 0.65)';
+            ctx.fillStyle = 'rgba(216, 210, 198, 0.72)';
             ctx.font = '600 7px ui-monospace, SFMono-Regular, Menlo, monospace';
             ctx.textAlign = 'center';
             ctx.fillText('TC-' + (r * cols + c), tx + tileW * 0.5, ty + tileH * 0.62);
@@ -729,7 +772,7 @@
       }
 
       ctx.fillStyle = PALETTE.bgBase;
-      ctx.strokeStyle = PALETTE.borderSubtle;
+      ctx.strokeStyle = state.dieFocused ? PALETTE.amber : PALETTE.borderSubtle;
       ctx.lineWidth = 1;
       drawRoundedRect(ctx, x + 14, y + h - 30, w - 28, 22, 4);
       ctx.fill();
@@ -737,10 +780,10 @@
 
       ctx.fillStyle = PALETTE.phosphor;
       ctx.font = state.isMobile
-        ? '700 10px ui-monospace, SFMono-Regular, Menlo, monospace'
+        ? '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace'
         : '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('991.23 TF OMMA · 941.17 TF NVFP4 · XID=0', 0, y + h - 15.5);
+      ctx.fillText('991.23 TF OMMA · 941.17 TF NVFP4 · XID=0', 0, y + h - 15.5, w - 40);
       ctx.restore();
     }
 
@@ -748,10 +791,13 @@
       var b = rungBox(rung);
       var isSelected = state.activeRung === rung.id;
       var isHovered = state.hoverRung === rung.id;
+      var dimmed = isZoomedIn() && !isSelected;
+      var baseAlpha = dimmed ? (state.isMobile ? 0.42 : 0.62) : 1;
 
       ctx.save();
+      ctx.globalAlpha = baseAlpha;
       if (isSelected || isHovered) {
-        ctx.shadowColor = rung.accent;
+        ctx.shadowColor = isSelected ? PALETTE.amberWarm : rung.accent;
         ctx.shadowBlur = isSelected ? 18 : 10;
       }
 
@@ -768,43 +814,54 @@
 
       var ledPulse = 0.65 + 0.35 * Math.sin(t * 3 + rung.id);
       ctx.fillStyle = rung.id === 3 ? PALETTE.amber : PALETTE.phosphor;
-      ctx.globalAlpha = ledPulse;
+      ctx.globalAlpha = baseAlpha * ledPulse;
       ctx.beginPath();
-      ctx.arc(b.x + b.w - 18, b.y + 20, 4.2, 0, Math.PI * 2);
+      ctx.arc(b.x + b.w - 16, b.y + 20, 4, 0, Math.PI * 2);
       ctx.fill();
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = baseAlpha;
 
       ctx.fillStyle = rung.accent;
       ctx.font = state.isMobile
-        ? '700 11px ui-monospace, SFMono-Regular, Menlo, monospace'
+        ? '700 10px ui-monospace, SFMono-Regular, Menlo, monospace'
         : '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('RUNG 0' + rung.id + ' · ' + rung.tag.split('·')[1].trim(), b.x + 16, b.y + 24);
+      ctx.fillText(
+        'RUNG 0' + rung.id + ' · ' + rung.tag.split('·')[1].trim(),
+        b.x + 16,
+        b.y + 24,
+        state.isMobile ? b.w - 104 : b.w - 44
+      );
 
       ctx.fillStyle = PALETTE.inkPrimary;
       ctx.font = state.isMobile
-        ? '700 16px Inter, ui-sans-serif, system-ui, sans-serif'
+        ? '700 15.5px Inter, ui-sans-serif, system-ui, sans-serif'
         : '700 14.5px Inter, ui-sans-serif, system-ui, sans-serif';
-      ctx.fillText(rung.shortTitle, b.x + 16, b.y + (state.isMobile ? 48 : 45));
+      ctx.fillText(rung.shortTitle, b.x + 16, b.y + (state.isMobile ? 47 : 45), b.w - 32);
 
       if (state.isMobile) {
-        // Large, high-legibility mobile readout pill
+        // Right-aligned action hint in header row (well clear of tag & LED dot)
+        ctx.fillStyle = isSelected ? PALETTE.amberWarm : rung.accent;
+        ctx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(isSelected ? 'ZOOM OUT' : 'TAP', b.x + b.w - 28, b.y + 24);
+        ctx.textAlign = 'left';
+
+        // Full-width, high-legibility mobile readout pill (zero text collision)
         ctx.fillStyle = PALETTE.bgBase;
-        ctx.strokeStyle = PALETTE.borderSubtle;
+        ctx.strokeStyle = isSelected ? rung.accent : PALETTE.borderSubtle;
         ctx.lineWidth = 1;
-        drawRoundedRect(ctx, b.x + 14, b.y + 60, b.w - 28, 38, 6);
+        drawRoundedRect(ctx, b.x + 14, b.y + 59, b.w - 28, 39, 6);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = PALETTE.inkSecondary;
-        ctx.font = '600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.fillText(rung.subSummary, b.x + 24, b.y + 83);
-
-        ctx.fillStyle = rung.accent;
-        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText(isSelected ? 'TAP TO ZOOM OUT' : 'TAP TO ZOOM IN', b.x + b.w - 22, b.y + 83);
-        ctx.textAlign = 'left';
+        ctx.fillStyle = isSelected ? PALETTE.inkPrimary : PALETTE.inkSecondary;
+        ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(
+          isSelected ? rung.mobileFocusSummary : rung.subSummary,
+          b.x + 24,
+          b.y + 82,
+          b.w - 48
+        );
         ctx.restore();
         return;
       }
@@ -823,7 +880,7 @@
 
       ctx.fillStyle = PALETTE.inkSecondary;
       ctx.font = '600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.fillText(rung.subSummary, subX + 10, subY + 18);
+      ctx.fillText(rung.subSummary, subX + 10, subY + 18, subW - 20);
 
       var labels = [
         rung.metrics[0].val,
@@ -844,26 +901,26 @@
 
         ctx.fillStyle = PALETTE.inkMuted;
         ctx.font = '700 7px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.fillText(rung.metrics[i].label.slice(0, 14), bx + 6, by + 14);
+        ctx.fillText(rung.metrics[i].label.slice(0, 14), bx + 6, by + 14, bw - 12);
         ctx.fillStyle = PALETTE.inkPrimary;
         ctx.font = '600 7.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.fillText(labels[i].slice(0, 15), bx + 6, by + 29);
+        ctx.fillText(labels[i].slice(0, 15), bx + 6, by + 29, bw - 12);
 
         if (lod3 > 0.05) {
-          ctx.fillStyle = rung.accent;
-          ctx.globalAlpha = 0.85 * lod3;
+          ctx.fillStyle = PALETTE.amberWarm;
+          ctx.globalAlpha = baseAlpha * 0.88 * lod3;
           ctx.font = '600 6px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText('CLICK TO ZOOM OUT', bx + 6, by + bh - 6);
-          ctx.globalAlpha = 1;
+          ctx.fillText('CLICK TO ZOOM OUT', bx + 6, by + bh - 6, bw - 12);
+          ctx.globalAlpha = baseAlpha;
         }
       }
 
       if (lod2 > 0.1) {
         var pulseX = subX + 8 + ((t * 44) % (subW - 24));
-        ctx.fillStyle = rung.accent;
-        ctx.globalAlpha = 0.65 * lod2;
+        ctx.fillStyle = PALETTE.amberWarm;
+        ctx.globalAlpha = baseAlpha * 0.7 * lod2;
         ctx.fillRect(pulseX, by + bh - 2, 16, 2);
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = baseAlpha;
       }
 
       ctx.restore();
@@ -968,7 +1025,8 @@
       if (state.dragging) {
         var dx = ev.clientX - state.dragStartX;
         var dy = ev.clientY - state.dragStartY;
-        if (Math.hypot(dx, dy) > 6) {
+        var threshold = ev.pointerType === 'touch' ? 10 : 6;
+        if (Math.hypot(dx, dy) > threshold) {
           state.dragMoved = true;
         }
         if (isZoomedIn() && state.dragMoved) {
@@ -995,10 +1053,7 @@
       }
     });
 
-    function endDrag(ev) {
-      if (!state.dragging) {
-        return;
-      }
+    function releaseDragState(ev) {
       state.dragging = false;
       canvas.classList.remove('is-dragging');
       if (canvas.releasePointerCapture && ev && typeof ev.pointerId === 'number') {
@@ -1008,7 +1063,15 @@
           }
         } catch (_) {}
       }
-      if (!state.dragMoved) {
+    }
+
+    function endDrag(ev) {
+      if (!state.dragging) {
+        return;
+      }
+      var wasMoved = state.dragMoved;
+      releaseDragState(ev);
+      if (!wasMoved) {
         // Pure 1-click toggle: if already zoomed in, click anywhere zooms back out.
         if (isZoomedIn()) {
           resetToOverview(true);
@@ -1026,8 +1089,16 @@
       }
     }
 
+    function cancelDrag(ev) {
+      if (!state.dragging) {
+        return;
+      }
+      state.dragMoved = true;
+      releaseDragState(ev);
+    }
+
     canvas.addEventListener('pointerup', endDrag);
-    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('pointercancel', cancelDrag);
     canvas.addEventListener('pointerleave', function () {
       if (state.hoverRung !== -1 || state.hoverDie) {
         state.hoverRung = -1;

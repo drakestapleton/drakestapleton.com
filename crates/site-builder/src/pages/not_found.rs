@@ -4,16 +4,16 @@ pub fn render_not_found_page() -> Markup {
     html! {
         div class="not-found-page container reading-width" style="padding: clamp(48px, 6vw, 96px) var(--gutter);" {
             header class="section-header" {
-                p class="eyebrow" { "404 NOT FOUND" }
+                p class="eyebrow" { "404 · OFF THE ROAD" }
                 h1 { "Page Directory" }
                 p class="section-desc" {
-                    "The requested path does not exist. Choose a verified route from the directory below."
+                    "That path does not exist here. Pick any verified road from the directory below to get back under the streetlight."
                 }
             }
             nav class="not-found-links" aria-label="Site directory" {
                 ul class="links-list" {
-                    li { a href="/" { "Identity (Home)" } }
-                    li { a href="/path" { "AI Architect Career Path" } }
+                    li { a href="/" { "Home: From Red Tuttle to the Moon and Back" } }
+                    li { a href="/path" { "Career & Life Path (Red Tuttle to 3M Product Engineer)" } }
                     li { a href="/what-i-learned" { "What I Learned" } }
                     li { a href="/dad" { "My Dad Was My Rock (Russell Ballentine Memorial)" } }
                     li { a href="/scholar" { "Scholar: Academic Work and Theories" } }
@@ -29,7 +29,7 @@ pub fn render_not_found_page() -> Markup {
                     li { a href="/research" { "LLM Inference Research" } }
                     li { a href="/aien" { "AIEN Sovereign Cognitive Architecture" } }
                     li { a href="/aegis" { "AEGIS Defensive Extension" } }
-                    li { a href="/interest" { "Start a Conversation" } }
+                    li { a href="/interest" { "Say Hello / Start a Conversation" } }
                 }
             }
         }

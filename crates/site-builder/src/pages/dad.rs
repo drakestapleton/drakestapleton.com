@@ -39,7 +39,7 @@ const CHAPTERS: &[TributeChapter] = &[
         body: &[
             "A rock holds steady through every storm. That was my dad. He has been gone since 2019, and I still feel him with me, steady as ever, through every new door.",
             "I carry his lessons into everything I build. I miss him, I am grateful for every lesson he put into me, and I still want to make him proud.",
-            "Every time I love someone, my dad flows through me: what he taught me, what he instilled in me, what he showed me.",
+            "Every time I love someone, my dad flows through me: what he taught me, what he instilled in me, what he showed me. In our family we say love you to the moon and back, and that promise still runs straight from Red Tuttle to every room I walk into.",
         ],
     },
 ];
@@ -51,7 +51,7 @@ pub fn render_dad() -> Markup {
                 p class="kicker" { "IN LOVING MEMORY · RUSSELL BALLENTINE" }
                 h1 { "My dad was my rock." }
                 div class="portrait-deck" {
-                    p { "Mom is my everything. My family is my everything. My dad was my rock." }
+                    p { "Mom is my everything. My family is my everything. My dad was my rock. Love you to the moon and back, Dad." }
                 }
             }
 

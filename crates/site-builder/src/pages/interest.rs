@@ -4,10 +4,10 @@ pub fn render_interest_page() -> Markup {
     html! {
         div class="container reading-width interest-page" style="padding: clamp(48px, 6vw, 96px) var(--gutter);" {
             header class="section-header" {
-                p class="eyebrow" { "COMMUNICATION AND INQUIRY" }
-                h1 { "Start a Conversation" }
+                p class="eyebrow" { "SAY HELLO · DIRECT LINE" }
+                h1 { "Say Hello / Start a Conversation" }
                 p class="section-desc" {
-                    "Leave Drake Stapleton a note regarding systems architecture, inference research, or verified engineering collaboration."
+                    "Write directly to Michael Drake Stapleton about chemistry, manufacturing, local AI architecture, or simply to trade notes on what you are building."
                 }
             }
 
@@ -25,7 +25,7 @@ pub fn render_interest_page() -> Markup {
 
             div class="prose" style="margin-bottom: 32px;" {
                 p {
-                    "I welcome conversations with operators, architects, and builders working on physical engineering, compiled runtimes, hardware-bound security, or accountable AI orchestration."
+                    "I am always glad to hear from operators, engineers, scientists, and curious builders working on physical manufacturing, compiled runtimes, hardware-bound security, or accountable AI systems. Nothing is for sale here and there are no mailing lists, just a real person reading his own mail."
                 }
                 p {
                     "Direct channels (zero trackers, zero third-party relays): "
@@ -80,7 +80,7 @@ pub fn render_interest_page() -> Markup {
                 label class="interest-consent" for="interest-consent" {
                     input type="checkbox" id="interest-consent" name="consent" value="accepted" required="";
                     span {
-                        "I understand this message is delivered directly to Drake Stapleton for personal reply and involves zero site analytics or ad trackers."
+                        "I understand this message opens directly for Michael Drake Stapleton for a personal reply and involves zero site analytics or ad trackers."
                     }
                 }
 
