@@ -394,57 +394,69 @@ fn render_prove_it_and_teardown() -> Markup {
 pub fn render_home_page() -> Markup {
     html! {
         div class="home-page" {
-            // Live Silicon Instrument Telemetry Bar
-            (render_telemetry_bar())
-
-            // Hero Section: Silicon Instrument Panel
-            section class="hero-section" aria-labelledby="hero-heading" {
+            // Hero Section: Human Roots First, Verified Engineering Underneath
+            section class="hero-section hero-human" aria-labelledby="hero-heading" {
                 div class="hero-inner" {
-                    p class="eyebrow" {
-                        span class="eyebrow-dot" aria-hidden="true" {}
-                        "OPEN ENGINEERING · LOCAL AI SOFTWARE · HARDWARE PROOF"
-                    }
-                    h1 id="hero-heading" class="hero-title" {
-                        "Michael Drake Stapleton"
-                        span class="hero-title-accent" {
-                            "From 383 Bytes to Post-CUDA Supercomputing: Zero C, Zero Python, Zero NVIDIA Driver."
+                    div class="hero-human-grid" {
+                        div class="hero-human-copy" {
+                            p class="eyebrow hero-eyebrow-warm" {
+                                span class="eyebrow-dot is-warm" aria-hidden="true" {}
+                                "TENNESSEE FARM ROOTS · 3M PRODUCT ENGINEER · SPRINGFIELD, MISSOURI"
+                            }
+                            h1 id="hero-heading" class="hero-title" {
+                                "Michael Drake Stapleton"
+                                span class="hero-title-accent is-warm" {
+                                    "A farm kid who learned chemistry, built $1M+ plant savings at 3M, and writes open AI systems from scratch."
+                                }
+                            }
+                            p class="hero-lead" {
+                                "I grew up in a humble farm home in Tennessee, worked the Taco Bell line, studied nanomaterials at Western Kentucky University, formulated 303 Graphene at Gold Eagle, and work today as a Product Engineer at 3M. Outside of work, I build open-source compilers, direct GPU tools, and formal proofs starting from a 383-byte seed so people can own and verify their own machines."
+                            }
+                            blockquote class="hero-human-quote" {
+                                (render_his_words("Heart gets a person in the door. Proof earns their respect.", false))
+                            }
+
+                            div class="hero-actions" {
+                                a href="/path" class="btn btn-primary is-warm" { "My Story & Career Path" }
+                                a href="#flywheel" class="btn btn-secondary" { "Interactive System Map" }
+                                a href="#prove-it" class="btn btn-secondary" { "Verify in 60 Seconds" }
+                                a href="/interest" class="btn btn-secondary" { "Say Hello" }
+                            }
+
+                            div class="zero-ask-strip" role="note" aria-label="Zero-ask pledge" {
+                                span {
+                                    strong { "Nothing for sale: " }
+                                    "No login, no email wall, no waitlist, no cookies, and no trackers."
+                                }
+                                span class="zero-ask-pill" { "CHECK DEVTOOLS -> NETWORK" }
+                            }
+
+                            div class="hero-cross-links" aria-label="Unified platform links" {
+                                span { "Other open sites:" }
+                                a href="https://www.aienos.com/" target="_blank" rel="noopener noreferrer" { "AienOS (aienos.com)" }
+                                span aria-hidden="true" { "·" }
+                                a href="https://interplane.io/" target="_blank" rel="noopener noreferrer" { "Interplane (interplane.io)" }
+                                span aria-hidden="true" { "·" }
+                                a href="https://hopbot.org/" target="_blank" rel="noopener noreferrer" { "HopBot (hopbot.org)" }
+                                span aria-hidden="true" { "·" }
+                                a href="/llms.txt" { "llms.txt" }
+                            }
+                        }
+
+                        figure class="hero-portrait-card" {
+                            img
+                                src="/images/drake-and-mom-graduation.jpg"
+                                alt="Michael Drake Stapleton and his mother celebrating his Western Kentucky University graduation in May 2016"
+                                loading="eager";
+                            figcaption {
+                                strong { "Roots before silicon." }
+                                " May 2016 at Western Kentucky University with Mom, my hero, who went back in her forties to earn her GED. Everything I build starts with family, honest measurement, and respect for the people closest to the work."
+                            }
                         }
                     }
-                    p class="hero-subtitle" {
-                        "3M Product Engineer · Chemist · Sovereign Silicon & Formal Systems Builder · Tennessee to Springfield, Missouri"
-                    }
-                    p class="hero-lead" {
-                        "One self-hosted system smaller than two tweets cold-boots its own compiler, mechanically proves its compiled bytecode in Lean 4 (0 gaps, 94/94 binary mutants killed), drives NVIDIA Blackwell GPUs without vendor Python/C++ stacks, beats NVIDIA CUB and ties cuBLAS on live B200 silicon, synthesizes its own 233.86 MHz FPGA hardware netlist, breaks a standing academic math table record (LABS N=324, E=6794 < 6830), and runs unattended across 5 continents. Verify all four layers on your own machine in under 60 seconds below."
-                    }
 
-                    div class="zero-ask-strip" role="note" aria-label="Zero-ask pledge" {
-                        span {
-                            strong { "Zero-ask pledge: " }
-                            "Nothing for sale. No login, no email wall, no waitlist, no cookies, no telemetry, and no trackers."
-                        }
-                        span class="zero-ask-pill" { "VERIFY IN DEVTOOLS -> NETWORK" }
-                    }
-
-                    div class="hero-actions" {
-                        a href="#prove-it" class="btn btn-primary" { "Prove It in 60 Seconds" }
-                        a href="/evidence" class="btn btn-secondary" { "Check the Proof & Test Records" }
-                        a href="/works" class="btn btn-secondary" { "Explore Works" }
-                        a href="/research" class="btn btn-secondary" { "Read Inference Research" }
-                    }
-
-                    div class="hero-cross-links" aria-label="Unified platform links" {
-                        span { "Unified surfaces:" }
-                        a href="https://www.aienos.com/" target="_blank" rel="noopener noreferrer" { "AienOS (aienos.com)" }
-                        span aria-hidden="true" { "·" }
-                        a href="https://interplane.io/" target="_blank" rel="noopener noreferrer" { "Interplane (interplane.io)" }
-                        span aria-hidden="true" { "·" }
-                        a href="https://interplane.io/explore" target="_blank" rel="noopener noreferrer" { "Interplane Forge" }
-                        span aria-hidden="true" { "·" }
-                        a href="/llms.txt" { "llms.txt" }
-                    }
-
-                    // 4-Tile Live Silicon & Epistemic Telemetry Strip
-                    div class="sip-telemetry-grid" aria-label="Silicon and epistemic telemetry summary" {
+                    // 4-Tile Verified Proof Summary Strip
+                    div class="sip-telemetry-grid" aria-label="Verified engineering proof summary" {
                         article class="sip-metric-card" {
                             p class="sip-metric-kicker" { "VERIFIED RESEARCH & PROOFS" }
                             p class="sip-metric-value tabular-nums" {
@@ -500,6 +512,9 @@ pub fn render_home_page() -> Markup {
                 }
             }
 
+            // Live Silicon Instrument Telemetry Bar right above technical proof sections
+            (render_telemetry_bar())
+
             // Section 1b: 60-Second Proof, Live 72h Soak Counter & Visual Teardown Charts
             (render_prove_it_and_teardown())
 
@@ -517,90 +532,14 @@ pub fn render_home_page() -> Markup {
                         }
                     }
 
-                    // Interactive Zoomable 4-Rung Silicon Instrument Stage
+                    // Interactive Zoomable 4-Rung Silicon Instrument Stage (click/tap to zoom in & out)
                     div class="fwz-stage" id="flywheel-stage" {
-                        div
-                            class="fwz-toolbar"
-                            role="toolbar"
-                            focusgroup="toolbar wrap"
-                            aria-label="Silicon Instrument Stage controls"
-                            aria-controls="fwz-canvas"
-                        {
-                            div class="fwz-toolbar-group" role="group" aria-label="Zoom and telemetry controls" {
-                                button
-                                    type="button"
-                                    class="fwz-btn fwz-icon-btn"
-                                    data-fwz-action="zoom-out"
-                                    aria-label="Zoom out"
-                                    title="Zoom out (-)"
-                                { "-" }
-                                span
-                                    class="fwz-zoom-readout tabular-nums"
-                                    id="fwz-zoom-readout"
-                                    aria-label="Zoom scale"
-                                { "1.00x" }
-                                button
-                                    type="button"
-                                    class="fwz-btn fwz-icon-btn"
-                                    data-fwz-action="zoom-in"
-                                    aria-label="Zoom in"
-                                    title="Zoom in (+)"
-                                { "+" }
-                                button
-                                    type="button"
-                                    class="fwz-btn"
-                                    data-fwz-action="reset"
-                                    title="Reset view (0)"
-                                { "Reset" }
-                                button
-                                    type="button"
-                                    class="fwz-btn fwz-motion-btn"
-                                    data-fwz-action="motion-toggle"
-                                    aria-pressed="true"
-                                    title="Toggle live telemetry pulse animation"
-                                { "Live Bus" }
-                            }
-                            span class="fwz-sep" role="separator" aria-orientation="vertical" {}
-                            div class="fwz-toolbar-group fwz-rung-group" role="group" aria-label="Flywheel rung quick focus" {
-                                button
-                                    type="button"
-                                    class="fwz-btn fwz-rung-btn"
-                                    data-fwz-rung="0"
-                                    aria-pressed="true"
-                                { "Bench" }
-                                button
-                                    type="button"
-                                    class="fwz-btn fwz-rung-btn is-rung-1"
-                                    data-fwz-rung="1"
-                                    aria-pressed="false"
-                                { "Rung 01" }
-                                button
-                                    type="button"
-                                    class="fwz-btn fwz-rung-btn is-rung-2"
-                                    data-fwz-rung="2"
-                                    aria-pressed="false"
-                                { "Rung 02" }
-                                button
-                                    type="button"
-                                    class="fwz-btn fwz-rung-btn is-rung-3"
-                                    data-fwz-rung="3"
-                                    aria-pressed="false"
-                                { "Rung 03" }
-                                button
-                                    type="button"
-                                    class="fwz-btn fwz-rung-btn is-rung-4"
-                                    data-fwz-rung="4"
-                                    aria-pressed="false"
-                                { "Rung 04" }
-                            }
-                        }
-
                         div
                             class="fwz-viewport"
                             id="fwz-viewport"
                             tabindex="0"
                             role="region"
-                            aria-label="Zoomable Blackwell SM121 and DGX Spark GB10 4-Rung Silicon Instrument Stage. Use mouse wheel or plus/minus to zoom, drag or arrow keys to pan, and keys 1 through 4 to focus rungs."
+                            aria-label="Interactive Blackwell SM121 and DGX Spark GB10 4-Rung Silicon Instrument Stage. Click or tap any rung or the center chip to zoom in, and click or tap again to zoom back out."
                         {
                             canvas
                                 id="fwz-canvas"
@@ -612,11 +551,11 @@ pub fn render_home_page() -> Markup {
                                 "Interactive Silicon Instrument Stage requires JavaScript. See the static vector schematic and 4-rung breakdown below."
                             }
                             div class="fwz-overlay-top" aria-hidden="true" {
-                                span class="fwz-lod-badge" id="fwz-lod-badge" { "L1 · BENCH TOPOLOGY" }
-                                span class="fwz-coords-readout tabular-nums" id="fwz-coords-readout" { "X:0 Y:0 · GB10 SM121" }
+                                span class="fwz-lod-badge" id="fwz-lod-badge" { "BENCH OVERVIEW" }
+                                span class="fwz-coords-readout tabular-nums" id="fwz-zoom-readout" { "1.00x · TAP TO ZOOM" }
                             }
                             div class="fwz-overlay-hint" aria-hidden="true" {
-                                "SCROLL TO ZOOM (0.75x..3.50x) · DRAG TO PAN · CLICK RUNG OR PRESS 1..4"
+                                "TAP OR CLICK ANY RUNG OR CHIP TO ZOOM IN · CLICK AGAIN TO ZOOM OUT"
                             }
                         }
 

@@ -546,7 +546,37 @@
     }
   }
 
+  function initNavDropdown() {
+    var menus = Array.prototype.slice.call(
+      document.querySelectorAll('details.nav-more')
+    );
+    if (!menus.length) {
+      return;
+    }
+    document.addEventListener('click', function (ev) {
+      menus.forEach(function (menu) {
+        if (menu.open && !menu.contains(ev.target)) {
+          menu.open = false;
+        }
+      });
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        menus.forEach(function (menu) {
+          if (menu.open) {
+            menu.open = false;
+            var trigger = menu.querySelector('summary');
+            if (trigger) {
+              trigger.focus();
+            }
+          }
+        });
+      }
+    });
+  }
+
   function initAll() {
+    initNavDropdown();
     initTimelineSwitcher();
     initEvidenceClaims();
     initOmegaChapters();
