@@ -33,8 +33,14 @@ check_sha_file() {
 clone_with_fallback() {
   repo="$1"
   dest="$2"
-  git clone --depth 1 "https://interplane.io/drakestapleton/${repo}.git" "$dest" >/dev/null 2>&1 \
-    || git clone --depth 1 "https://github.com/drakestapleton/${repo}.git" "$dest" >/dev/null 2>&1
+  # Try Interplane first (pure-OM-2 Dumb HTTP; no --depth 1), with fast GitHub fallback
+  if command -v timeout >/dev/null 2>&1; then
+    timeout 20 git clone "https://interplane.io/drakestapleton/${repo}.git" "$dest" >/dev/null 2>&1 \
+      || { rm -rf "$dest"; git clone --depth 1 "https://github.com/drakestapleton/${repo}.git" "$dest" >/dev/null 2>&1; }
+  else
+    git clone "https://interplane.io/drakestapleton/${repo}.git" "$dest" >/dev/null 2>&1 \
+      || { rm -rf "$dest"; git clone --depth 1 "https://github.com/drakestapleton/${repo}.git" "$dest" >/dev/null 2>&1; }
+  fi
 }
 
 elapsed_s() {
