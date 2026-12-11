@@ -5,7 +5,6 @@ const PRIMARY_LINKS: &[(&str, &str, bool)] = &[
     ("/path", "Career", true),
     ("/works", "Works", false),
     ("/evidence", "Evidence", true),
-    ("/interest", "Contact", true),
 ];
 
 const MORE_LINKS: &[(&str, &str, &str, bool)] = &[
@@ -19,6 +18,12 @@ const MORE_LINKS: &[(&str, &str, &str, bool)] = &[
     ("/symphony", "Symphony", "Multi-model orchestration", false),
     ("/what-i-learned", "What I Learned", "Production ground truth", true),
     ("/dad", "Dad Memorial", "Russell Ballentine", true),
+];
+
+const OTHER_WEBSITES: &[(&str, &str, &str)] = &[
+    ("https://www.aienos.com/", "aienos.com", "AienOS, Pure Omega & Sovereign AI"),
+    ("https://interplane.io/", "interplane.io", "Interplane Forge & Online Omega Compiler"),
+    ("https://hopbot.org/", "hopbot.org", "HopBot local-first autonomous droids"),
 ];
 
 fn route_matches(current_route: &str, path: &str, exact: bool) -> bool {
@@ -39,7 +44,7 @@ pub fn render_nav(current_route: &str) -> Markup {
             div class="site-nav-inner" {
                 a href="/" class="brand" {
                     span class="brand-name" { "Drake Stapleton" }
-                    span class="brand-line" { "3M Engineer Since 2024 · Freedom Fighter · Open Systems" }
+                    span class="brand-line" { "Engineer · Freedom Fighter · Open Systems" }
                 }
                 nav class="links" aria-label="Primary" {
                     @for (path, label, exact) in PRIMARY_LINKS {
@@ -51,6 +56,9 @@ pub fn render_nav(current_route: &str) -> Markup {
                         {
                             (label)
                         }
+                    }
+                    a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" {
+                        "Twitter"
                     }
                     details class=(if more_active { "nav-more is-active" } else { "nav-more" }) {
                         summary class="nav-more-trigger" aria-label="More pages" {
@@ -67,6 +75,20 @@ pub fn render_nav(current_route: &str) -> Markup {
                                     aria-current=[if is_active { Some("page") } else { None }]
                                 {
                                     span class="nav-more-title" { (label) }
+                                    span class="nav-more-desc" { (desc) }
+                                }
+                            }
+                            div class="nav-more-divider" role="separator" {}
+                            p class="nav-more-section-label" { "Other Websites" }
+                            @for (url, label, desc) in OTHER_WEBSITES {
+                                a
+                                    href=(url)
+                                    role="menuitem"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="nav-more-item is-external"
+                                {
+                                    span class="nav-more-title" { (label) " ->" }
                                     span class="nav-more-desc" { (desc) }
                                 }
                             }

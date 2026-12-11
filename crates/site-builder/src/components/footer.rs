@@ -13,12 +13,12 @@ pub fn render_footer() -> Markup {
                         (render_his_words("My own words, spoken aloud.", false))
                         " Everything else was drafted with AI tools under my direction and kept only with my approval."
                     }
-                    div class="site-footer-surfaces" aria-label="Unified Silicon Instrument Surfaces" {
+                    div class="site-footer-surfaces" aria-label="My Other Websites" {
+                        span class="footer-websites-label" { "My Other Websites:" }
                         a href="https://www.aienos.com/" target="_blank" rel="noopener noreferrer" { "aienos.com" }
                         a href="https://interplane.io/" target="_blank" rel="noopener noreferrer" { "interplane.io" }
                         a href="https://hopbot.org/" target="_blank" rel="noopener noreferrer" { "hopbot.org" }
-                        a href="https://interplane.io/explore" target="_blank" rel="noopener noreferrer" { "Interplane Forge" }
-                        a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" { "X @drakestapleton" }
+                        a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" { "x.com/drakestapleton" }
                         a href="/llms.txt" { "llms.txt" }
                     }
                 }
@@ -31,7 +31,7 @@ pub fn render_footer() -> Markup {
                     a href="/evidence" { "Evidence" }
                     a href="/atlas" { "Atlas" }
                     a href="/aegis" { "AEGIS" }
-                    a href="/interest" { "Conversation" }
+                    a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" { "Twitter" }
                 }
             }
         }

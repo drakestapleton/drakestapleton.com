@@ -439,7 +439,7 @@ pub fn render_home_page() -> Markup {
                                 }
                             }
                             p class="hero-lead" {
-                                "I am a stubborn truth-seeker and a curious, slightly mischievous country kid from Red Tuttle Rd, a dark farmtown road in Tennessee, wired with autism and ADHD to ask the forbidden \"why?\" nobody else wants to ask and poke the box until it breaks. Allergic to fake authority and hidden walls, I dig until my shovel hits bedrock truth: \"love you to the moon and back\" is our family saying, and this open notebook shares the people who raised me, the work I do, and the machines I build from scratch."
+                                "I am a stubborn truth-seeker and a curious, slightly mischievous country kid from Red Tuttle Rd, a dark farmtown road in Tennessee, wired with autism and ADHD to ask the forbidden \"why?\" nobody else wants to ask and poke the box until it breaks. Allergic to fake authority and hidden walls, I dig until my shovel hits bedrock truth: \"love you to the moon and back\" is our family saying, and this open notebook shares the people who raised me, the work I do, and the machines I build."
                             }
 
                             div class="papa-light-card" {
@@ -467,7 +467,7 @@ pub fn render_home_page() -> Markup {
                                 a href="#wku" class="btn btn-secondary" { "Climb the Hill (WKU)" }
                                 a href="#flywheel" class="btn btn-secondary" { "Interactive System Map" }
                                 a href="#prove-it" class="btn btn-secondary" { "Verify in 60 Seconds" }
-                                a href="/interest" class="btn btn-secondary" { "Say Hello" }
+                                a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" { "Say Hello on Twitter" }
                             }
 
                             div class="zero-ask-strip" role="note" aria-label="Zero-ask pledge" {
@@ -1147,6 +1147,39 @@ pub fn render_home_page() -> Markup {
 
                 // 60-Second Proof, Live 72h Soak Counter & 3 Visual Teardown Charts
                 (render_prove_it_and_teardown())
+
+                // My Other Websites Strip (aienos.com, interplane.io, hopbot.org)
+                section class="other-websites-section" aria-labelledby="other-websites-heading" {
+                    div class="page-boundary" {
+                        div class="other-websites-header" {
+                            p class="eyebrow" {
+                                span class="eyebrow-dot" aria-hidden="true" {}
+                                "MY OTHER WEBSITES · LIVE OPEN SYSTEMS"
+                            }
+                            h2 id="other-websites-heading" { "Explore the rest of the live stack." }
+                        }
+                        div class="other-websites-grid" {
+                            a href="https://www.aienos.com/" target="_blank" rel="noopener noreferrer" class="other-site-card" {
+                                span class="other-site-tag" { "AIENOS.COM" }
+                                strong { "AienOS & Pure Omega" }
+                                p { "The pure-Omega operating stack, bare-silicon proofs, research papers, and Sovereign Intelligence releases." }
+                                span class="other-site-cta" { "Visit aienos.com ->" }
+                            }
+                            a href="https://interplane.io/" target="_blank" rel="noopener noreferrer" class="other-site-card" {
+                                span class="other-site-tag" { "INTERPLANE.IO" }
+                                strong { "Interplane Forge & Online Compiler" }
+                                p { "Self-hosted Git forge for all first-party repositories plus the live zero-install browser Omega compiler." }
+                                span class="other-site-cta" { "Visit interplane.io ->" }
+                            }
+                            a href="https://hopbot.org/" target="_blank" rel="noopener noreferrer" class="other-site-card" {
+                                span class="other-site-tag" { "HOPBOT.ORG" }
+                                strong { "HopBot Autonomous Droids" }
+                                p { "Local-first, proof-checked autonomous Omega droids and signed wire protocols built to run on hardware you own." }
+                                span class="other-site-cta" { "Visit hopbot.org ->" }
+                            }
+                        }
+                    }
+                }
 
                 // Verify It Yourself vs Explicit Honest Boundaries (OPEN / NOT_RUN)
                 section class="verify-limits-section" id="verify" aria-labelledby="verify-heading" {

@@ -756,8 +756,8 @@ fn showcase_build_verify_links_assets_and_contracts() {
 
     let interest_html = fs::read_to_string(temp.path.join("interest/index.html")).unwrap();
     assert!(
-        interest_html.contains("interest-received-banner"),
-        "/interest missing #interest-received-banner"
+        interest_html.contains("https://x.com/drakestapleton"),
+        "/interest missing direct Twitter link https://x.com/drakestapleton"
     );
 
     // 8. Assert /symphony, /symphony/first, /symphony/workflow, /symphony/map do not clone body copy.
