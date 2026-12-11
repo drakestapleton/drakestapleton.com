@@ -977,12 +977,15 @@ pub fn render_home_page() -> Markup {
                             "Two in the morning, real silicon in the basement, and proof you can run yourself."
                         }
                         p class="cinema-lead" {
-                            "After the plant shift ends, the same physical measurement discipline moves down to my basement workbench: booting an NVIDIA DGX Spark bare-metal over Ethernet beside my Raspberry Pi 5 and basement iMac, cold-booting a pure-Omega compiler from 408 bytes, driving Blackwell tensor cores with zero NVIDIA kernel driver, and checking 81,904+ Lean 4 theorems with zero skipped steps."
+                            "After the plant shift ends, the same physical measurement discipline moves down to my basement workbench: booting an NVIDIA DGX Spark bare-metal over Ethernet beside my Raspberry Pi 5 and basement iMac, cold-booting a pure-Omega compiler from 408 bytes, driving Blackwell tensor cores with zero NVIDIA kernel driver, and checking "
+                            span data-lib-stat="theorems-plus" { "81,904+ Lean 4 theorems" }
+                            " with zero skipped steps."
                         }
                         div class="cinema-pills" {
                             span class="cinema-pill is-amber" { "408-Byte Cold-Boot Compiler Seed" }
                             span class="cinema-pill" { "998.52 TFLOP/s GB10 VFIO · XID=0" }
-                            span class="cinema-pill" { "81,904+ Lean 4 Theorems · 0 sorry" }
+                            span class="cinema-pill" data-lib-stat="dois-through" { "577 DOIs (through Paper #583)" }
+                            span class="cinema-pill" data-lib-stat="theorems-pill" { "81,904+ Lean 4 Theorems · 0 sorry" }
                         }
                         div class="cinema-actions" {
                             a href="https://www.youtube.com/@interplane" target="_blank" rel="noopener noreferrer" class="btn btn-primary is-warm" { "Watch the Basement Lab on YouTube (@interplane) ->" }
@@ -1281,12 +1284,18 @@ pub fn render_home_page() -> Markup {
                         article class="sip-metric-card" {
                             p class="sip-metric-kicker" { "VERIFIED RESEARCH & PROOFS" }
                             p class="sip-metric-value tabular-nums" {
-                                "577"
+                                span data-lib-stat="dois-number" { "577" }
                                 span class="sip-metric-unit" { "DOIs" }
                             }
-                            p class="sip-metric-sub" { "577/577 Owl Library + LABS N=324 record" }
+                            p class="sip-metric-sub" {
+                                span data-lib-stat="dois-through" { "577 DOIs (through Paper #583)" }
+                                " · Owl Library + LABS N=324"
+                            }
                             p class="sip-metric-note" {
-                                "81,904+ Lean 4 theorems, 5,497+ broken-model checks, 94/94 binary mutants killed, and live Zenodo 10.5281/zenodo.25069959."
+                                span data-lib-stat="theorems-plus" { "81,904+ Lean 4 theorems" }
+                                ", "
+                                span data-lib-stat="controls-plus" { "5,497+ broken-model checks" }
+                                ", 94/94 binary mutants killed, and live Zenodo 10.5281/zenodo.25069959."
                             }
                         }
 
@@ -1456,9 +1465,19 @@ pub fn render_home_page() -> Markup {
                                     strong { "60,000 live wire ops" }
                                     " (120,000 frames, 0 drops, 40,000/40,000 negative controls rejected, up to 5,510 combined ops/sec) across physical Spark 10GbE <-> Pi 5 1GbE Ethernet (raw L2 0x88B5 + unprivileged UDP :8850); 2-host hardware ConnectX-7 RDMA / RoCEv2 NIC-bypass remains "
                                     strong { "BLOCKED_HARDWARE / NOT_RUN" }
-                                    " (zero QSFP112 cables or second RDMA peer physically attached); continuous-spacetime 4D SU(3) Yang-Mills mass-gap closure across "
-                                    code { "[1.1215, 15]" }
-                                    " remains "
+                                    " (zero QSFP112 cables or second RDMA peer physically attached); 4D SU(3) Yang-Mills Wave 10 ("
+                                    code { "yang" }
+                                    " commit "
+                                    code { "b297625c" }
+                                    ") tightened the open fixed-spacing analytic canyon to "
+                                    code { "[1.1320, 13]" }
+                                    " (UV 1-clique 15 -> 13, IR 4-link plaquette 1.1215 -> 1.1320, dual Lean 4 proofs 0 sorry / 0 native_decide + bit-exact MacBook == Spark pure-OM-2 interval certifiers), while physical "
+                                    code { "beta = 6.0" }
+                                    ", the remaining crossover canyon "
+                                    code { "(1.1320, 13)" }
+                                    ", and continuous-spacetime Clay Millennium closure ("
+                                    code { "a -> 0" }
+                                    ") remain "
                                     strong { "OPEN" }
                                     "."
                                 }

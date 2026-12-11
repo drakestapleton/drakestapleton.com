@@ -110,6 +110,66 @@ pub fn render_evidence_page() -> Markup {
                 }
             }
 
+            section class="silicon-receipt-banner" aria-labelledby="library-yang-heading" style="margin-top: 24px;" {
+                h2 id="library-yang-heading" style="color: var(--ink-primary); margin: 0 0 8px; font: 600 20px/1.3 var(--sans);" {
+                    "Owl Library of Liberty & 4D SU(3) Yang-Mills Wave 10 Receipt (2026-12-11)"
+                }
+                p {
+                    "Auto-synced from same-origin "
+                    code { "/library-stats.json" }
+                    " (zero manual header drift) plus "
+                    code { "yang" }
+                    " Wave 10 commit "
+                    code { "b297625c" }
+                    " (dual Lean 4 "
+                    code { "0 sorry" }
+                    " / "
+                    code { "0 native_decide" }
+                    " + bit-exact MacBook == Spark pure-OM-2 interval certifiers, "
+                    code { "CPU_ONLY" }
+                    ") | Status: "
+                    strong style="color: var(--accent-phosphor, #6ec69b);" { "VERIFIED (Physical beta = 6.0, Crossover (1.1320, 13), & Continuum a -> 0 = OPEN)" }
+                }
+                div class="silicon-metrics-grid" {
+                    div class="silicon-metric-item" {
+                        strong class="tabular-nums" data-lib-stat="dois-through" { "577 DOIs (through Paper #583)" }
+                        span { "Live Zenodo DOIs in the Owl Library of Liberty (auto-synced)" }
+                    }
+                    div class="silicon-metric-item" {
+                        strong class="tabular-nums" data-lib-stat="theorems-plus" { "81,904+ Lean 4 theorems" }
+                        span { "Verified Lean 4 theorems with 0 sorry and 0 native_decide" }
+                    }
+                    div class="silicon-metric-item" {
+                        strong class="tabular-nums" data-lib-stat="controls-plus" { "5,497+ broken-model checks" }
+                        span {
+                            "Mandatory negative controls across "
+                            span data-lib-stat="nodes-count" { "5 verification nodes" }
+                        }
+                    }
+                    div class="silicon-metric-item" {
+                        strong class="tabular-nums" { "[1.1320, 13] OPEN" }
+                        span { "4D SU(3) Yang-Mills Wave 10 canyon (UV 15 -> 13, IR 1.1215 -> 1.1320; beta = 6.0 & a -> 0 OPEN)" }
+                    }
+                }
+                div class="silicon-receipt-footer" {
+                    span {
+                        "Live Archive: "
+                        a href="https://interplane.io/library/" target="_blank" rel="noopener noreferrer" { "interplane.io/library/" }
+                    }
+                    span {
+                        "Auto-Synced JSON: "
+                        a href="/library-stats.json" { "/library-stats.json" }
+                        " (updated "
+                        span data-lib-stat="updated-utc" { "2026-12-11T10:51:22Z" }
+                        ")"
+                    }
+                    span {
+                        "Yang-Mills Wave 10 Receipt: "
+                        a href="https://github.com/drakestapleton/yang/blob/main/evidence/wave10_canyon/wave10_canyon_receipt.md" target="_blank" rel="noopener noreferrer" { "yang/evidence/wave10_canyon/wave10_canyon_receipt.md" }
+                    }
+                }
+            }
+
             section class="evidence-section" aria-labelledby="classes-title" {
                 p class="portrait-index" { "Evidentiary standard" }
                 h2 id="classes-title" { "The evidence hierarchy: six distinct classes." }

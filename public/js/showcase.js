@@ -1386,6 +1386,59 @@
     applyLightStep(0, false);
   }
 
+  function initLibraryStats() {
+    var nodes = document.querySelectorAll('[data-lib-stat]');
+    if (!nodes.length || typeof window.fetch !== 'function') {
+      return;
+    }
+
+    function fmtInt(v) {
+      var n = Number(v);
+      return Number.isFinite(n) ? n.toLocaleString('en-US') : null;
+    }
+
+    window
+      .fetch('/library-stats.json', { cache: 'no-store' })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (d) {
+        if (!d || typeof d !== 'object') {
+          return;
+        }
+        var dois = fmtInt(d.live_zenodo_dois);
+        var total = fmtInt(d.total_library_papers || d.live_zenodo_dois);
+        var latest = fmtInt(d.latest_paper_number);
+        var theorems = fmtInt(d.lean_theorems);
+        var controls = fmtInt(d.broken_model_controls);
+        var vnodes = fmtInt(d.verification_nodes);
+
+        nodes.forEach(function (el) {
+          var key = el.getAttribute('data-lib-stat');
+          if (key === 'dois-number' && dois) {
+            el.textContent = dois;
+          } else if (key === 'dois-through' && dois && latest) {
+            el.textContent = dois + ' DOIs (through Paper #' + latest + ')';
+          } else if (key === 'dois-ratio' && dois && total && latest) {
+            el.textContent = dois + '/' + total + ' Owl Library (through Paper #' + latest + ')';
+          } else if (key === 'latest-paper' && latest) {
+            el.textContent = 'Paper #' + latest;
+          } else if (key === 'theorems-plus' && theorems) {
+            el.textContent = theorems + '+ Lean 4 theorems';
+          } else if (key === 'theorems-pill' && theorems) {
+            el.textContent = theorems + '+ Lean 4 Theorems · 0 sorry';
+          } else if (key === 'controls-plus' && controls) {
+            el.textContent = controls + '+ broken-model checks';
+          } else if (key === 'nodes-count' && vnodes) {
+            el.textContent = vnodes + ' verification nodes';
+          } else if (key === 'updated-utc' && typeof d.updated_utc === 'string' && d.updated_utc) {
+            el.textContent = d.updated_utc;
+          }
+        });
+      })
+      .catch(function () {});
+  }
+
   function initAll() {
     initNavDropdown();
     initPapaStreetlight();
@@ -1397,6 +1450,7 @@
     initAtlasTurnPipeline();
     initCopyButtons();
     initInterestBanner();
+    initLibraryStats();
   }
 
   if (document.readyState === 'loading') {

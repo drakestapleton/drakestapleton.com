@@ -109,6 +109,13 @@ pub const CLAIMS: &[ClaimRecord] = &[
         repro_cmd: Some("cd aien-sovereign-core && cargo test --test test_tier1_feature_coverage test_f17_02_secrets_resolve_via_tpm_vault"), artifact_hash: None,
     },
     ClaimRecord {
+        id: "claim-yang-mills-wave10", short_claim: "4D SU(3) Yang-Mills Wave 10 Canyon Tightened to [1.1320, 13] (beta=6.0 & a -> 0 OPEN)",
+        full_wording: "In yang commit b297625c (CPU_ONLY), pure seeded OM-2 interval certifiers (bit-exact MacBook == Spark SHA-256) and dual Lean 4 proofs (0 sorry, 0 native_decide, -DwarningAsError=true, mandatory broken-model negative controls) tightened the fixed-spacing 4D SU(3) Yang-Mills analytic canyon from [1.1215, 15] to [1.1320, 13]: UV 1-clique lowered 15 -> 13 and IR 4-link plaquette pushed 1.1215 -> 1.1320. Physical beta = 6.0, the remaining crossover canyon (1.1320, 13), and the Clay Millennium continuum limit (a -> 0) remain strictly and honestly OPEN.",
+        category: "Hardware Evaluation", date_or_period: "2026-12-11", evidence_class: "PUBLIC REPRODUCTION", public_status: "PUBLIC",
+        source_url: "https://github.com/drakestapleton/yang/blob/main/evidence/wave10_canyon/wave10_canyon_receipt.md", verification_date: "2026-12-11", status: "VERIFIED",
+        repro_cmd: Some("cd yang && sh verify.sh"), artifact_hash: Some("sha256:01e3ae3a449bd6bcb4b2ecb3e7b06ef947f821bb7a445473fae454738fef7268"),
+    },
+    ClaimRecord {
         id: "claim-hardware-matrix", short_claim: "Evidence-Based Multi-Platform Support Matrix",
         full_wording: "AIEN documents explicit verification tiers rather than generic universal support. Physical runtime and benchmarks are verified on NVIDIA DGX Spark Grace Blackwell GB10 (Primary Reference). Apple Silicon macOS and generic Linux x86_64 are validated runtime targets with CI testing. AMD ROCm is architected with HIP bindings pending physical cluster validation.",
         category: "Hardware Evaluation", date_or_period: "2026-09-19", evidence_class: "PUBLIC SOURCE", public_status: "PUBLIC",

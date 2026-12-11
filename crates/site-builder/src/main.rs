@@ -379,7 +379,7 @@ fn verify_site(dist: &Path) {
         println!("  [OK] {} ({} bytes) -> {}", rel_path, content.len(), route);
     }
 
-    // Verify all 8 required root static files
+    // Verify all required root static files
     let required_root_files = [
         "CNAME",
         ".nojekyll",
@@ -391,6 +391,7 @@ fn verify_site(dist: &Path) {
         "robots.txt",
         "prove_it.sh",
         "live-soak.json",
+        "library-stats.json",
     ];
     for root_file in required_root_files {
         let root_path = dist.join(root_file);
