@@ -1,7 +1,6 @@
 use maud::{html, Markup};
 use crate::components::telemetry::render_telemetry_bar;
 use crate::components::voicemark::render_his_words;
-use crate::pages::wku::render_bell_tower_svg;
 
 fn render_flywheel_svg() -> Markup {
     html! {
@@ -467,7 +466,12 @@ pub fn render_home_page() -> Markup {
                                 a href="#wku" class="btn btn-secondary" { "Climb the Hill (WKU)" }
                                 a href="#flywheel" class="btn btn-secondary" { "Interactive System Map" }
                                 a href="#prove-it" class="btn btn-secondary" { "Verify in 60 Seconds" }
-                                a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" { "Say Hello on Twitter" }
+                                a href="https://x.com/drakestapleton" target="_blank" rel="me noopener noreferrer" class="btn btn-secondary btn-x-inline" aria-label="Reach me on X (@drakestapleton)" {
+                                    svg class="nav-x-mark" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {
+                                        path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" {}
+                                    }
+                                    "Reach me on X"
+                                }
                             }
 
                             div class="zero-ask-strip" role="note" aria-label="Zero-ask pledge" {
@@ -682,171 +686,354 @@ pub fn render_home_page() -> Markup {
             // ACT I: WESTERN KENTUCKY UNIVERSITY · CLIMBING THE HILL (2012 TO 2018)
             // =========================================================================
             section
-                class="act-wku-hill home-chapter"
+                class="act-wku-hill"
                 id="wku"
                 aria-labelledby="wku-heading"
             {
-                div class="page-boundary" {
-                    header class="wku-act-header" {
-                        div class="wku-act-copy" {
-                            p class="portrait-index" { "ACT I · WESTERN KENTUCKY UNIVERSITY · CLIMBING THE HILL (2012 TO 2018)" }
-                            h2 id="wku-heading" { "Climbing the Hill beneath the Bell Tower with Big Red spirit." }
-                            p {
-                                "Leaving Red Tuttle Rd to climb the Hill in Bowling Green turned farm-town grit into scientific rigor. Under the chimes of the Guthrie Bell Tower and the spirit of Big Red, I earned my B.S. in Chemistry and Biology with Honors (3.2 GPA) in 2016 and my M.S. in Chemistry in 2018 under Dr. Lawrence J. Hill, carrying Dad Russell Ballentine's surname on every degree and published paper."
-                            }
-                            div class="wku-act-meta" {
-                                span class="wku-act-pill is-crimson" { "B.S. Chemistry & Biology · Honors (2016)" }
-                                span class="wku-act-pill" { "M.S. Chemistry · Nanomaterials (2018)" }
-                                span class="wku-act-pill" { "Published as Michael Drake Ballentine" }
-                            }
-                        }
-                        div class="wku-act-emblem" aria-hidden="true" {
-                            (render_bell_tower_svg())
-                            span class="wku-emblem-label" { "GUTHRIE BELL TOWER · ON THE HILL" }
-                        }
+                // Full-bleed WKU autumn hill, cherry blossoms, Guthrie Bell Tower & white squirrels stage
+                div class="act-cinema-stage is-wku" {
+                    img
+                        src="/images/wku-hill-campus.jpg"
+                        alt="Western Kentucky University Hill in golden autumn light with Cherry Hall, Guthrie Bell Tower, blooming pink cherry blossoms, crimson autumn trees, and two white squirrels"
+                        class="cinema-stage-bg"
+                        decoding="async";
+                    div class="cinema-stage-scrim is-wku" aria-hidden="true" {}
+                    div class="wku-petals-layer" aria-hidden="true" {
+                        span class="wku-petal p1" {}
+                        span class="wku-petal p2" {}
+                        span class="wku-petal p3" {}
+                        span class="wku-leaf l1" {}
+                        span class="wku-petal p4" {}
+                        span class="wku-leaf l2" {}
+                        span class="wku-petal p5" {}
+                        span class="wku-leaf l3" {}
                     }
-
-                    div class="wku-photo-triptych" {
-                        figure class="wku-keepsake-card is-lead" {
-                            img
-                                src="/images/wku-grad-dad-mom-2016.jpg"
-                                alt="Dad Russell Ballentine, Michael Drake in his WKU cap, gown, and Honors stole holding the red WKU Class of 2016 banner, and Mom outside E.A. Diddle Arena"
-                                decoding="async";
-                            figcaption {
-                                "May 14, 2016 outside E.A. Diddle Arena: Dad, me holding the red WKU Class of 2016 banner, and Mom."
+                    div class="cinema-stage-inner" {
+                        div class="cinema-stage-copy" {
+                            p class="cinema-eyebrow is-wku" {
+                                span class="eyebrow-dot is-crimson" aria-hidden="true" {}
+                                "ACT I · WESTERN KENTUCKY UNIVERSITY · CLIMBING THE HILL (2012 TO 2018)"
                             }
-                        }
-                        figure class="wku-keepsake-card is-portrait" {
-                            img
-                                src="/images/drake-and-mom-graduation.jpg"
-                                alt="Michael Drake Stapleton and his mother celebrating his Western Kentucky University Honors graduation in May 2016"
-                                decoding="async";
-                            figcaption {
-                                "May 2016: holding my Western Kentucky University Honors College diploma beside Mom."
+                            h2 id="wku-heading" class="cinema-title" {
+                                "Climbing the Hill beneath the Bell Tower."
                             }
-                        }
-                        figure class="wku-keepsake-card" {
-                            img
-                                src="/images/wku-grad-granny-brother-2016.jpg"
-                                alt="Michael Drake in his WKU graduation gown and Honors medal beside his brother and Granny holding the crimson WKU Class of 2016 banner"
-                                decoding="async";
-                            figcaption {
-                                "May 14, 2016 on the Hill: my brother, me in WKU regalia, and Granny holding the crimson Class of 2016 banner."
+                            p class="cinema-lead" {
+                                "Leaving Red Tuttle Rd to climb the Hill in Bowling Green turned farm-town grit into scientific rigor. Walking past white squirrels on the limestone steps, blooming cherry blossoms, and golden autumn trees under the chimes of the Guthrie Bell Tower with Big Red spirit, I earned my Honors B.S. in Chemistry and Biology (2016) and my M.S. in Chemistry (2018) under Dr. Lawrence J. Hill, carrying Dad Russell Ballentine's surname on every degree and published paper."
+                            }
+                            div class="cinema-pills" {
+                                span class="cinema-pill is-crimson" { "B.S. Chemistry & Biology · Honors (2016)" }
+                                span class="cinema-pill" { "M.S. Chemistry · Nanomaterials (2018)" }
+                                span class="cinema-pill" { "Michael Drake Ballentine" }
+                            }
+                            div class="cinema-actions" {
+                                a href="/wku" class="btn btn-primary is-crimson" { "Explore the WKU Chapter ->" }
+                                a href="#work" class="btn btn-secondary" { "Continue to Act II: Industry" }
                             }
                         }
                     }
+                }
 
-                    div class="nanomaterials-dossier wku-dossier" {
-                        p class="chapter-tag" { "WKU Master's Research · Inorganic Chemistry & Nanomaterials (2016 to 2018)" }
-                        h3 {
-                            "Precision at the nanoscale: semiconductor quantum dots, ionic liquids, and catalytic heterostructures."
-                        }
-                        p class="nanomaterials-intro" {
-                            "Between 2016 and 2018, I conducted graduate inorganic chemistry research under Dr. Lawrence J. Hill at Western Kentucky University, authoring my master's thesis and publishing under my legal name at the time, Michael Drake Ballentine. Standing beside the data at the ACS National Meeting gave me clarity: the physics of surfaces remains universal across every scale."
-                        }
-                        div class="nanomaterials-grid" {
-                            article class="nanomaterials-card" {
-                                h4 { "01 / CdSe@CdS Dot-in-Rod Heterostructures" }
-                                p {
-                                    "Synthesized cadmium selenide quantum dot core seeds via colloidal hot-injection organometallic pyrolysis and grew anisotropic wurtzite cadmium sulfide nanorods around the cores for staggered quasi-type-II charge separation."
+                // Authentic WKU keepsakes + verified nanomaterials research below the campus hero
+                div class="wku-campus-body" {
+                    div class="page-boundary" {
+                        div class="wku-photo-triptych" {
+                            figure class="wku-keepsake-card is-lead" {
+                                img
+                                    src="/images/wku-grad-dad-mom-2016.jpg"
+                                    alt="Dad Russell Ballentine, Michael Drake in his WKU cap, gown, and Honors stole holding the red WKU Class of 2016 banner, and Mom outside E.A. Diddle Arena"
+                                    decoding="async";
+                                figcaption {
+                                    "May 14, 2016 outside E.A. Diddle Arena: Dad, me holding the red WKU Class of 2016 banner, and Mom."
                                 }
                             }
-                            article class="nanomaterials-card" {
-                                h4 { "02 / [BMIM]Tf2N Ionic Liquid Matrix" }
-                                p {
-                                    "Replaced conventional high-boiling coordinating solvents with room-temperature ionic liquid acting simultaneously as solvent, electrostatic stabilizer, and mild reducing agent for platinum(II) acetylacetonate."
+                            figure class="wku-keepsake-card is-portrait" {
+                                img
+                                    src="/images/drake-and-mom-graduation.jpg"
+                                    alt="Michael Drake Stapleton and his mother celebrating his Western Kentucky University Honors graduation in May 2016"
+                                    decoding="async";
+                                figcaption {
+                                    "May 2016: holding my Western Kentucky University Honors College diploma beside Mom."
                                 }
                             }
-                            article class="nanomaterials-card" {
-                                h4 { "03 / Site-Selective Platinum Deposition" }
-                                p {
-                                    "Deposited metallic platinum catalytic nanoparticles onto nanorod tips, verified via TEM and PXRD, with photoluminescence quenching confirming rapid interfacial electron transfer."
-                                }
-                            }
-                            article class="nanomaterials-card" {
-                                h4 { "04 / Quiet Rooms & Deep Focus" }
-                                p {
-                                    "Diagnosed with autism and ADHD in graduate school and supported with quiet rooms and time to think deeply, I defended my thesis and carried experimental proof discipline straight into industry."
+                            figure class="wku-keepsake-card" {
+                                img
+                                    src="/images/wku-grad-granny-brother-2016.jpg"
+                                    alt="Michael Drake in his WKU graduation gown and Honors medal beside his brother and Granny holding the crimson WKU Class of 2016 banner"
+                                    decoding="async";
+                                figcaption {
+                                    "May 14, 2016 on the Hill: my brother, me in WKU regalia, and Granny holding the crimson Class of 2016 banner."
                                 }
                             }
                         }
-                        div class="nanomaterials-bridge" {
-                            "Climbing the Hill taught me that physical reality does not negotiate with guesswork. It rewards exact measurement."
-                        }
-                        div class="nanomaterials-links" {
-                            a href="/wku" class="wku-primary-cta" {
-                                "Explore the WKU Chapter ->"
+
+                        div class="nanomaterials-dossier wku-dossier" {
+                            p class="chapter-tag" { "WKU Master's Research · Inorganic Chemistry & Nanomaterials (2016 to 2018)" }
+                            h3 {
+                                "Precision at the nanoscale: semiconductor quantum dots, ionic liquids, and catalytic heterostructures."
                             }
-                            a href="https://digitalcommons.wku.edu/theses/2101/" target="_blank" rel="noopener noreferrer" {
-                                "Read 2018 Master's Thesis (TopSCHOLAR) ->"
+                            p class="nanomaterials-intro" {
+                                "Between 2016 and 2018, I conducted graduate inorganic chemistry research under Dr. Lawrence J. Hill at Western Kentucky University, authoring my master's thesis and publishing under my legal name at the time, Michael Drake Ballentine. Standing beside the data at the ACS National Meeting gave me clarity: the physics of surfaces remains universal across every scale."
                             }
-                            a href="https://pubmed.ncbi.nlm.nih.gov/30931213/" target="_blank" rel="noopener noreferrer" {
-                                "Read 2019 Beilstein Paper (PMID 30931213) ->"
+                            div class="nanomaterials-grid" {
+                                article class="nanomaterials-card" {
+                                    h4 { "01 / CdSe@CdS Dot-in-Rod Heterostructures" }
+                                    p {
+                                        "Synthesized cadmium selenide quantum dot core seeds via colloidal hot-injection organometallic pyrolysis and grew anisotropic wurtzite cadmium sulfide nanorods around the cores for staggered quasi-type-II charge separation."
+                                    }
+                                }
+                                article class="nanomaterials-card" {
+                                    h4 { "02 / [BMIM]Tf2N Ionic Liquid Matrix" }
+                                    p {
+                                        "Replaced conventional high-boiling coordinating solvents with room-temperature ionic liquid acting simultaneously as solvent, electrostatic stabilizer, and mild reducing agent for platinum(II) acetylacetonate."
+                                    }
+                                }
+                                article class="nanomaterials-card" {
+                                    h4 { "03 / Site-Selective Platinum Deposition" }
+                                    p {
+                                        "Deposited metallic platinum catalytic nanoparticles onto nanorod tips, verified via TEM and PXRD, with photoluminescence quenching confirming rapid interfacial electron transfer."
+                                    }
+                                }
+                                article class="nanomaterials-card" {
+                                    h4 { "04 / Quiet Rooms & Deep Focus" }
+                                    p {
+                                        "Diagnosed with autism and ADHD in graduate school and supported with quiet rooms and time to think deeply, I defended my thesis and carried experimental proof discipline straight into industry."
+                                    }
+                                }
                             }
-                            a href="/scholar" { "Open Scholar Index ->" }
+                            div class="nanomaterials-bridge" {
+                                "Climbing the Hill taught me that physical reality does not negotiate with guesswork. It rewards exact measurement."
+                            }
+                            div class="nanomaterials-links" {
+                                a href="/wku" class="wku-primary-cta" {
+                                    "Explore the WKU Chapter ->"
+                                }
+                                a href="https://digitalcommons.wku.edu/theses/2101/" target="_blank" rel="noopener noreferrer" {
+                                    "Read 2018 Master's Thesis (TopSCHOLAR) ->"
+                                }
+                                a href="https://pubmed.ncbi.nlm.nih.gov/30931213/" target="_blank" rel="noopener noreferrer" {
+                                    "Read 2019 Beilstein Paper (PMID 30931213) ->"
+                                }
+                                a href="/scholar" { "Open Scholar Index ->" }
+                            }
                         }
                     }
                 }
             }
 
             // =========================================================================
-            // ACT II: INDUSTRY · 3M ENGINEER SINCE 2024 (Distinct Industrial Bench Band)
+            // ACT II: INDUSTRY · FULL INDUSTRIAL ENGINEERING CAREER (2016 TO PRESENT)
             // =========================================================================
             section
-                class="act-afternoon-bench home-chapter work-chapter"
+                class="act-afternoon-bench work-chapter"
                 id="work"
                 aria-labelledby="work-heading"
             {
-                div class="page-boundary" {
-                    header class="section-lead" {
-                        p class="portrait-index" { "ACT II · INDUSTRY · 3M ENGINEER SINCE 2024" }
-                        div {
-                            h2 id="work-heading" { "From laboratory benches to high-volume manufacturing lines." }
-                            p {
-                                "The farm taught me to respect the person closest to the work. Taco Bell taught me to serve a crew. WKU turned that discipline into chemistry. Soudal and Gold Eagle taught me to earn operator trust on real production lines. As a 3M Engineer since 2024, that whole ladder produced $1 million in documented cost savings through PPU improvements."
+                // Full-bleed golden-afternoon industrial laboratory & manufacturing line stage
+                div class="act-cinema-stage is-industry" {
+                    img
+                        src="/images/industry-bench.jpg"
+                        alt="Late afternoon sunlight pouring through tall factory windows onto amber laboratory flasks, specialty industrial adhesive tape rolls, stainless calipers, engineering notebook, and manufacturing line"
+                        class="cinema-stage-bg"
+                        decoding="async";
+                    div class="cinema-stage-scrim is-industry" aria-hidden="true" {}
+                    div class="cinema-stage-inner" {
+                        div class="cinema-stage-copy" {
+                            p class="cinema-eyebrow is-industry" {
+                                span class="eyebrow-dot is-warm" aria-hidden="true" {}
+                                "ACT II · INDUSTRY · FORMULATION CHEMISTRY TO PLANT-FLOOR ENGINEERING"
+                            }
+                            h2 id="work-heading" class="cinema-title" {
+                                "I improve both the product and the process that makes it."
+                            }
+                            p class="cinema-lead" {
+                                "My industrial career spans four demanding shops: coatings sample discipline at Valspar, international silicone R&D with Soudal in Turnhout, Belgium, commercializing 303 Graphene and commanding HAZMAT response at Gold Eagle in Chicago, and serving as a 3M Engineer since 2024 in Springfield, Missouri. Every rung carried operator trust straight into measurable, multi-million-dollar results."
+                            }
+                            div class="cinema-pills" aria-label="Verified industrial milestones" {
+                                span class="cinema-pill is-amber" { "$2.2M+ Documented Industrial Savings" }
+                                span class="cinema-pill" { "Turnhout, Belgium International R&D" }
+                                span class="cinema-pill" { "HAZMAT Incident Commander" }
+                                span class="cinema-pill" { "303 Graphene TV Commercial & 6 Science Videos" }
+                            }
+                            div class="cinema-actions" {
+                                a href="/path" class="btn btn-primary is-warm" { "Walk the Full Career Ladder ->" }
+                                a href="#midnight-stage" class="btn btn-secondary" { "Continue to Act III: Sovereign Intelligence" }
                             }
                         }
                     }
+                }
 
-                    div class="work-record" {
-                        article {
-                            strong { "2016 · Valspar Internship" }
-                            span { "Coatings chemistry, color matching, and sample discipline translating laboratory work to industrial standards" }
+                // Complete 4-Rung Industrial Career Showcase
+                div class="industry-body" {
+                    div class="page-boundary" {
+                        div class="industry-impact-strip" aria-label="Verified industrial impact totals" {
+                            div class="industry-stat" {
+                                span class="industry-stat-k" { "GOLD EAGLE CO. · FORMULATION & SOURCING" }
+                                strong { "$1.2M" }
+                                p { "Documented COVID-era alternate raw-material sourcing savings while commercializing 303 Graphene & Ceramic (SiO2) lines and serving as HAZMAT Incident Commander." }
+                            }
+                            div class="industry-stat" {
+                                span class="industry-stat-k" { "3M ENGINEER SINCE 2024 · PPU SAVINGS" }
+                                strong { "$1.0M" }
+                                p { "Documented PPU cost savings earned through manufacturing change control, workflow mapping, line balancing, standard work, and direct operator partnership." }
+                            }
                         }
-                        article {
-                            strong { "2018 to 2020 · Soudal" }
-                            span { "R&D Chemist: silicone formulation, UL certification, scale-up, and operator partnership on industrial production lines" }
+
+                        div class="industry-rung-grid" aria-label="Four-stage industrial engineering career" {
+                            article class="industry-rung-card" {
+                                div class="industry-rung-head" {
+                                    span class="industry-rung-num" { "01 · 2016" }
+                                    span class="industry-rung-loc" { "VALSPAR · LAB INTERNSHIP" }
+                                }
+                                h3 { "Valspar Coatings Laboratory Internship" }
+                                p {
+                                    "Connected farm work ethic directly to industrial coatings chemistry, color matching, and bench sample discipline. "
+                                    (render_his_words("I was the eager little lab rat, making samples and trying to get every detail right.", false))
+                                }
+                                p class="industry-rung-takeaway" {
+                                    strong { "Built: " }
+                                    "Repeatable bench formulation rigor and zero shortcuts on color and test panels."
+                                }
+                            }
+
+                            article class="industry-rung-card" {
+                                div class="industry-rung-head" {
+                                    span class="industry-rung-num" { "02 · JUL 2018 TO MAY 2020" }
+                                    span class="industry-rung-loc" { "SOUDAL · TURNHOUT, BELGIUM HQ" }
+                                }
+                                h3 { "R&D Chemist, Soudal (International Silicone R&D)" }
+                                p {
+                                    "Formulated and scaled industrial silicone products, supported quality systems and UL certification, and collaborated directly with Soudal's headquarters in Turnhout, Belgium. Learned beside the line that plant operators catch process drift long before lab metrics show it."
+                                }
+                                p class="industry-rung-takeaway" {
+                                    strong { "Built: " }
+                                    "A formula only works when production operators can run it reliably at plant scale."
+                                }
+                            }
+
+                            article class="industry-rung-card is-featured" {
+                                div class="industry-rung-head" {
+                                    span class="industry-rung-num" { "03 · MAY 2020 TO MAR 2024" }
+                                    span class="industry-rung-loc" { "GOLD EAGLE CO. · CHICAGO" }
+                                }
+                                h3 { "R&D Chemist, 303 Graphene & HAZMAT Incident Commander" }
+                                p {
+                                    "Developed and commercialized the 303 Graphene and Ceramic (SiO2) product lines, qualified alternate raw materials during COVID supply-chain disruption for roughly $1.2 million in documented sourcing savings, served as HAZMAT Incident Commander, and became one of the chemists trusted to explain product chemistry publicly on camera across a 2022 national TV commercial and 6 YouTube science videos."
+                                }
+                                div class="industry-card-links" {
+                                    a href="https://www.youtube.com/watch?v=lReSVK2uXGc" target="_blank" rel="noopener noreferrer" {
+                                        "Watch 2022 303 Graphene TV Commercial ->"
+                                    }
+                                    a href="https://www.goldeagle.com/303-graphene/" target="_blank" rel="noopener noreferrer" {
+                                        "See 303 Graphene Product Line ->"
+                                    }
+                                    a href="/path#graphene-media-title" {
+                                        "Watch all 6 videos on /path ->"
+                                    }
+                                }
+                            }
+
+                            article class="industry-rung-card is-current" {
+                                div class="industry-rung-head" {
+                                    span class="industry-rung-num" { "04 · SINCE 2024" }
+                                    span class="industry-rung-loc" { "3M · SPRINGFIELD, MISSOURI" }
+                                }
+                                h3 { "3M Engineer since 2024 (Current Role)" }
+                                p {
+                                    "Led PPU manufacturing improvements through change control, workflow mapping, line balancing, standard work, and direct operator partnership to deliver $1,000,000 in documented PPU cost savings. Now uniting both sides of my industrial background in one seat: improving product chemistry and specifications alongside manufacturing reliability and operator ergonomics."
+                                }
+                                p class="industry-rung-takeaway" {
+                                    strong { "Built: " }
+                                    "Combined formulation chemistry and high-volume process control inside one engineering desk."
+                                }
+                            }
                         }
-                        article {
-                            strong { "2020 to 2024 · Gold Eagle Co." }
-                            span { "Commercialized the 303 Graphene line, delivered roughly $1.2 million in documented sourcing savings, explained the chemistry on camera, and served as HAZMAT Incident Commander" }
-                        }
-                        article {
-                            strong { "3M Engineer since 2024" }
-                            span { "Delivered $1 million in documented PPU cost savings through manufacturing change control, line balancing, standard work, and direct operator partnership, unifying product and process engineering" }
+
+                        div class="industry-mentor-bridge" {
+                            blockquote {
+                                "\"Remember, Michael: at the end of the day, when you clock out and go home, it's just tacos.\""
+                                cite { "Gina, my Taco Bell shift-leader mentor, still keeping industrial pressure in perspective" }
+                            }
+                            a class="text-link" href="/path" { "Read the full 8-stage career ladder, Six Sigma 4th attempt & all 6 chemistry videos on /path ->" }
                         }
                     }
-
-                    div class="industry-impact-strip" aria-label="Verified industrial impact" {
-                        div class="industry-stat" {
-                            span class="industry-stat-k" { "GOLD EAGLE · FORMULATION & SOURCING" }
-                            strong { "$1.2M" }
-                            p { "Documented raw-material sourcing savings while commercializing 303 Graphene and serving as HAZMAT Incident Commander." }
-                        }
-                        div class="industry-stat" {
-                            span class="industry-stat-k" { "3M ENGINEER SINCE 2024 · PPU SAVINGS" }
-                            strong { "$1.0M" }
-                            p { "Documented PPU cost improvements earned through workflow mapping, standard work, and direct collaboration on the production floor." }
-                        }
-                    }
-
-                    a class="text-link" href="/path" { "Walk the full career ladder from Red Tuttle Rd through WKU to 3M ->" }
                 }
             }
 
             // =========================================================================
-            // ACT III: SOVEREIGN INTELLIGENCE (Interactive Map + Midnight in the Basement)
+            // ACT III: SOVEREIGN INTELLIGENCE · MIDNIGHT IN THE BASEMENT
             // =========================================================================
+            section
+                class="midnight-basement-hero"
+                id="midnight-stage"
+                aria-labelledby="midnight-hero-heading"
+            {
+                div class="page-boundary midnight-hero-grid" {
+                    div class="midnight-hero-copy" {
+                        p class="cinema-eyebrow is-midnight" {
+                            span class="eyebrow-dot is-warm" aria-hidden="true" {}
+                            "ACT III · SOVEREIGN INTELLIGENCE · MIDNIGHT IN THE BASEMENT"
+                        }
+                        h2 id="midnight-hero-heading" class="cinema-title" {
+                            "Two in the morning, real silicon in the basement, and proof you can run yourself."
+                        }
+                        p class="cinema-lead" {
+                            "After the plant shift ends, the same physical measurement discipline moves down to my basement workbench: booting an NVIDIA DGX Spark bare-metal over Ethernet beside my Raspberry Pi 5 and basement iMac, cold-booting a pure-Omega compiler from 408 bytes, driving Blackwell tensor cores with zero NVIDIA kernel driver, and checking 81,904+ Lean 4 theorems with zero skipped steps."
+                        }
+                        div class="cinema-pills" {
+                            span class="cinema-pill is-amber" { "408-Byte Cold-Boot Compiler Seed" }
+                            span class="cinema-pill" { "998.52 TFLOP/s GB10 VFIO · XID=0" }
+                            span class="cinema-pill" { "81,904+ Lean 4 Theorems · 0 sorry" }
+                        }
+                        div class="cinema-actions" {
+                            a href="https://www.youtube.com/@interplane" target="_blank" rel="noopener noreferrer" class="btn btn-primary is-warm" { "Watch the Basement Lab on YouTube (@interplane) ->" }
+                            a href="#flywheel" class="btn btn-secondary" { "Open Interactive System Map" }
+                            a href="#prove-it" class="btn btn-secondary" { "Verify in 60 Seconds" }
+                        }
+                    }
+
+                    div class="basement-video-grid" aria-label="Real basement lab frames from @interplane on YouTube" {
+                        a
+                            href="https://www.youtube.com/shorts/8ANTkBwUVjs"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="basement-video-card"
+                        {
+                            figure {
+                                div class="basement-video-thumb" {
+                                    img
+                                        src="/images/basement-allen-imac.jpg"
+                                        alt="Real iMac and keyboard on Michael Drake Stapleton's basement desk running the glowing ALLEN galaxy interface from @interplane on YouTube"
+                                        decoding="async";
+                                    span class="basement-video-pill" { "WATCH ON @INTERPLANE ->" }
+                                }
+                                figcaption {
+                                    "From @interplane: ALLEN's persistent galaxy interface running live on my basement iMac."
+                                }
+                            }
+                        }
+                        a
+                            href="https://www.youtube.com/shorts/g6v5ZdcYyNM"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="basement-video-card"
+                        {
+                            figure {
+                                div class="basement-video-thumb" {
+                                    img
+                                        src="/images/basement-dgx-spark.jpg"
+                                        alt="Real NVIDIA DGX Spark bare-metal boot on Michael Drake Stapleton's basement monitor showing smbios NVIDIA DGX Spark from @interplane on YouTube"
+                                        decoding="async";
+                                    span class="basement-video-pill" { "WATCH ON @INTERPLANE ->" }
+                                }
+                                figcaption {
+                                    "From @interplane: bare-metal DGX Spark boot in the basement lab."
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             section
                 class="act-twilight-map flywheel-section"
                 id="flywheel"
@@ -1220,12 +1407,34 @@ pub fn render_home_page() -> Markup {
                                     ")."
                                 }
                                 li {
-                                    strong { "Historical GB10 benchmark receipt: " }
-                                    "Earlier TinyLlama-1.1B continuous-batching telemetry ("
+                                    strong { "GB10 TinyLlama-1.1B benchmark receipt (VERIFIED 2026-12-11): " }
+                                    "Earlier withdrawn receipt "
                                     code { "gb10_canonical_1789907893_4d762" }
-                                    ": 553.14 tok/s, 2.06 microsecond fork, 500.0x reduction) remains "
-                                    strong { "REGENERATING" }
-                                    " under the stricter September 23, 2026 reproducibility bar."
+                                    " is superseded by "
+                                    code { "gb10_canonical_vfio_20261211" }
+                                    " ("
+                                    code { "benchmarks-mv" }
+                                    " commit "
+                                    code { "c8dd81ad" }
+                                    ", 100% pure seeded OM-2 over Zero-"
+                                    code { "nvidia.ko" }
+                                    " VFIO, verbatim TinyLlama-1.1B-Chat-v1.0 BF16 weights SHA-256 "
+                                    code { "6e6001da..." }
+                                    ", "
+                                    code { "FULL_WORKLOAD_GPU_PASS" }
+                                    ", "
+                                    code { "XID_DELTA=0" }
+                                    ", CPU FP32 parity "
+                                    code { "top1=3681" }
+                                    " + "
+                                    code { "lm_head" }
+                                    " corruption negative control PASS): "
+                                    strong { "750.94 tok/s" }
+                                    " at C=64 (1.36x over historical 553.14 tok/s), "
+                                    strong { "3.696 us" }
+                                    " p50 fork, "
+                                    strong { "500.0x" }
+                                    " KV memory reduction (704 MiB vs 352,000 MiB), and live 32K paged-KV GPU decode (65.43 tok/s across 16 branches)."
                                 }
                                 li {
                                     strong { "Workstation archive boundary: " }
@@ -1236,12 +1445,18 @@ pub fn render_home_page() -> Markup {
                                     " until the complete official ChatGPT account export is archived."
                                 }
                                 li {
-                                    strong { "Open physical & math gaps: " }
-                                    "Multi-host RDMA fabric for "
+                                    strong { "Physical Ethernet verified & open physical / math gaps: " }
+                                    "Pure seeded OM-2 "
                                     code { "telepathy.om" }
-                                    " remains "
-                                    strong { "NOT_RUN" }
-                                    "; continuous-spacetime 4D SU(3) Yang-Mills mass-gap closure across "
+                                    " ("
+                                    code { "omega-telepathy" }
+                                    " commit "
+                                    code { "55dcfdb" }
+                                    ") verified "
+                                    strong { "60,000 live wire ops" }
+                                    " (120,000 frames, 0 drops, 40,000/40,000 negative controls rejected, up to 5,510 combined ops/sec) across physical Spark 10GbE <-> Pi 5 1GbE Ethernet (raw L2 0x88B5 + unprivileged UDP :8850); 2-host hardware ConnectX-7 RDMA / RoCEv2 NIC-bypass remains "
+                                    strong { "BLOCKED_HARDWARE / NOT_RUN" }
+                                    " (zero QSFP112 cables or second RDMA peer physically attached); continuous-spacetime 4D SU(3) Yang-Mills mass-gap closure across "
                                     code { "[1.1215, 15]" }
                                     " remains "
                                     strong { "OPEN" }
@@ -1340,32 +1555,32 @@ pub fn render_home_page() -> Markup {
                     }
                 }
 
-                // Historical GB10 Receipt & Workstation Audit Banner
+                // Verified GB10 VFIO Receipt & Workstation Audit Banner
                 section class="proof-section" aria-labelledby="proof-heading" {
                     div class="container" {
                         div class="proof-box" {
                             div class="proof-header" {
-                                span class="badge is-amber" { "HISTORICAL GB10 RECEIPT (REGENERATING) & WORKSTATION LEDGER (PARTIAL)" }
-                                h2 id="proof-heading" { "Workstation & Historical Inference Telemetry" }
+                                span class="badge is-verified" { "VERIFIED GB10 VFIO RECEIPT (2026-12-11) & WORKSTATION LEDGER (PARTIAL)" }
+                                h2 id="proof-heading" { "Verified GB10 Inference & Workstation Telemetry" }
                                 p class="section-desc" {
-                                    "Recorded on NVIDIA DGX Spark GB10 (receipt gb10_canonical_1789907893_4d762, currently REGENERATING under the stricter September 23, 2026 reproducibility bar) alongside my SHA-deduped workstation audit."
+                                    "Superseded historical receipt gb10_canonical_1789907893_4d762 with gb10_canonical_vfio_20261211 (benchmarks-mv commit c8dd81ad, pure seeded OM-2 over Zero-nvidia.ko VFIO, TinyLlama-1.1B-Chat-v1.0 BF16 SHA-256 6e6001da..., FULL_WORKLOAD_GPU_PASS, XID_DELTA=0, CPU FP32 parity top1=3681 + lm_head negative control PASS) alongside my SHA-deduped workstation audit."
                                 }
                             }
                             div class="proof-stats grid stats-grid" {
-                                div class="stat-card is-amber" {
-                                    p class="stat-value tabular-nums" { "553.14" }
-                                    p class="stat-unit" { "tok/s · REGENERATING" }
-                                    p class="stat-label" { "TinyLlama-1.1B continuous batching on GB10" }
+                                div class="stat-card" {
+                                    p class="stat-value tabular-nums" { "750.94" }
+                                    p class="stat-unit" { "tok/s · VERIFIED (C=64)" }
+                                    p class="stat-label" { "TinyLlama-1.1B BF16 pure OM-2 VFIO continuous batching (1.36x over 553.14)" }
                                 }
-                                div class="stat-card is-amber" {
-                                    p class="stat-value tabular-nums" { "2.06" }
-                                    p class="stat-unit" { "microseconds p50 fork · REGENERATING" }
-                                    p class="stat-label" { "Zero-copy KV fork sequence admission" }
+                                div class="stat-card" {
+                                    p class="stat-value tabular-nums" { "3.696" }
+                                    p class="stat-unit" { "microseconds p50 fork · VERIFIED" }
+                                    p class="stat-label" { "32K shared-prefix paged-KV fork + live 65.43 tok/s 16-branch GPU decode" }
                                 }
-                                div class="stat-card is-amber" {
+                                div class="stat-card" {
                                     p class="stat-value tabular-nums" { "500.0x" }
-                                    p class="stat-unit" { "memory reduction · REGENERATING" }
-                                    p class="stat-label" { "Pre-forked prefix cache sharing vs full prefill" }
+                                    p class="stat-unit" { "memory reduction · VERIFIED" }
+                                    p class="stat-label" { "704 MiB physical paged BF16 KV pool vs 352,000 MiB naive replication" }
                                 }
                                 div class="stat-card" {
                                     p class="stat-value tabular-nums" { "4,701" }

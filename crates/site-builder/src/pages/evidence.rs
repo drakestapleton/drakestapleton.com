@@ -17,48 +17,52 @@ pub fn render_evidence_page() -> Markup {
 
             section class="silicon-receipt-banner" aria-labelledby="silicon-heading" {
                 h2 id="silicon-heading" style="color: var(--ink-primary); margin: 0 0 8px; font: 600 20px/1.3 var(--sans);" {
-                    "Physical Silicon Receipt: NVIDIA DGX Spark Grace Blackwell GB10"
+                    "Physical Silicon Receipt: NVIDIA DGX Spark Grace Blackwell GB10 (2026-12-11)"
                 }
                 p {
                     "Run ID: "
+                    code { "gb10_canonical_vfio_20261211" }
+                    " (supersedes historical "
                     code { "gb10_canonical_1789907893_4d762" }
-                    " | Platform: GB10 (sm_121, 128 GB Unified LPDDR5X, NVLink-C2C 900 GB/s) | Status: "
-                    strong style="color: var(--accent-amber-bright, #fbbf24);" { "REGENERATING" }
+                    ", commit "
+                    code { "c8dd81ad" }
+                    ") | Platform: GB10 (sm_121, 100% Pure Seeded OM-2 over Zero-nvidia.ko VFIO) | Status: "
+                    strong style="color: var(--accent-phosphor, #6ec69b);" { "VERIFIED (FULL_WORKLOAD_GPU_PASS, XID_DELTA=0)" }
                 }
                 div class="silicon-metrics-grid" {
                     div class="silicon-metric-item" {
-                        strong class="tabular-nums" { "553.14 tok/s" }
-                        span { "Peak Continuous Batching (TinyLlama-1.1B at C=16)" }
+                        strong class="tabular-nums" { "750.94 tok/s" }
+                        span { "Peak Continuous Batching (TinyLlama-1.1B BF16 at C=64, 1.36x over 553.14)" }
                     }
                     div class="silicon-metric-item" {
-                        strong class="tabular-nums" { "2.06 microseconds" }
+                        strong class="tabular-nums" { "3.696 microseconds" }
                         span { "Median Fork Latency (500 branches, 32,768-token prefix)" }
                     }
                     div class="silicon-metric-item" {
                         strong class="tabular-nums" { "500.0x" }
-                        span { "Physical Memory Reduction (704.00 MB vs 352,000 MB naive)" }
+                        span { "Physical Memory Reduction (704.00 MiB vs 352,000 MiB naive)" }
                     }
                     div class="silicon-metric-item" {
-                        strong class="tabular-nums" { "13.04 microseconds" }
-                        span { "Cold Fork to First Token (0 CPU Fallback)" }
+                        strong class="tabular-nums" { "65.43 tok/s" }
+                        span { "Live 32K Paged-KV GPU Decode Across 16 Forked Branches (0 CPU Fallback)" }
                     }
                 }
                 div class="silicon-receipt-footer" {
                     span {
-                        "Verification Rule: "
-                        strong { "REGENERATING (stricter Sep 23, 2026 reproducibility bar)" }
+                        "Parity & Negative Control: "
+                        strong { "CPU FP32 top1=3681 PASS + lm_head corruption negative control PASS" }
                     }
                     span {
-                        "Execution Mode: "
-                        strong { "Zero CPU Fallback (Pure sm_121 Kernels)" }
+                        "Weights SHA-256: "
+                        strong { "TinyLlama-1.1B-Chat-v1.0 BF16 (6e6001da...)" }
                     }
                     span {
-                        "Integrity Policy: "
-                        strong { "Benchmarks marked REGENERATING remain under active bundle re-verification before final promotion." }
+                        "Physical Ethernet Audit (omega-telepathy 55dcfdb): "
+                        strong { "60,000 live wire ops Spark 10GbE <-> Pi 5 1GbE (0 drops, 5,510 ops/s); 2-host ConnectX-7 RDMA = BLOCKED_HARDWARE / NOT_RUN." }
                     }
                 }
                 div class="claim-reproduce-box" {
-                    "$ cd benchmarks && cargo run --release --bin bench_canonical_suite"
+                    "$ cd benchmarks/artifacts/gb10_canonical_vfio_20261211 && sha256sum -c SHA256SUMS"
                 }
             }
 
@@ -131,16 +135,24 @@ pub fn render_evidence_page() -> Markup {
                 }
 
                 div class="evidence-notice" role="note" {
-                    strong { "Verification Honesty Note (REGENERATING vs VERIFIED): " }
-                    "Under the September 23, 2026 evidence standard, benchmark claims tied to "
+                    strong { "Verification Honesty Note (VERIFIED vs REGENERATING vs BLOCKED_HARDWARE): " }
+                    "Historical GB10 TinyLlama-1.1B receipt "
                     code { "gb10_canonical_1789907893_4d762" }
-                    " and related throughput suites are marked "
-                    strong { "REGENERATING" }
-                    " while their frozen reproduction bundles undergo deterministic parity re-verification. Source-verified architecture checks and frozen audit evaluations remain "
+                    " has been superseded and promoted to "
                     strong { "VERIFIED" }
-                    " or "
-                    strong { "DOCUMENTED" }
-                    "."
+                    " via "
+                    code { "gb10_canonical_vfio_20261211" }
+                    " ("
+                    code { "benchmarks-mv" }
+                    " commit "
+                    code { "c8dd81ad" }
+                    ", 750.94 tok/s at C=64, 3.696 us p50 fork, 500.0x KV reduction, CPU FP32 parity + negative control PASS, XID_DELTA=0). Auxiliary Rust gateway/embedding suites not yet re-bundled remain "
+                    strong { "REGENERATING" }
+                    ", and 2-host ConnectX-7 RDMA NIC-bypass for "
+                    code { "telepathy.om" }
+                    " remains "
+                    strong { "BLOCKED_HARDWARE / NOT_RUN" }
+                    " (while physical Spark 10GbE <-> Pi 5 1GbE Ethernet verified 60,000 live wire ops at 0 drops)."
                 }
 
                 div class="claim-filters" role="group" aria-label="Filter claims by category" {

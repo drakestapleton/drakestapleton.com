@@ -15,7 +15,7 @@ The highlights on the page are 134 million blocks per second KV allocation, 2.06
 
 The question on the page: how much of modern inference latency, memory pressure, and energy consumption belongs to forward tensor mathematics, and how much is an artifact of the software orchestration stack?
 
-The measurements below are the figures printed on the research page. The evidence hub dates the canonical Grace Blackwell receipt `gb10_canonical_1789907893_4d762` to 20 September 2026, inside the September 2026 telemetry window labeled on the AIEN page.
+The measurements below preserve the historical September 2026 figures printed on the research page (`gb10_canonical_1789907893_4d762`, withdrawn under the stricter September 23, 2026 reproducibility bar). On December 11, 2026, that receipt was superseded and promoted to **VERIFIED** via `gb10_canonical_vfio_20261211` (`benchmarks-mv` commit `c8dd81ad`, 100% pure seeded OM-2 over Zero-`nvidia.ko` VFIO, verbatim `TinyLlama-1.1B-Chat-v1.0` BF16 weights SHA-256 `6e6001da...`, `FULL_WORKLOAD_GPU_PASS`, `XID_DELTA=0`, CPU FP32 parity `top1=3681` PASS + `lm_head` corruption negative control PASS): **750.94 tok/s** at `C=64` (1.36x over historical 553.14 tok/s), **3.696 us** p50 fork, **500.0x** KV memory reduction (704 MiB vs 352,000 MiB), and live 32K paged-KV GPU decode (65.43 tok/s across 16 branches).
 
 ## Abstract
 

@@ -29,7 +29,7 @@ pub fn render_not_found_page() -> Markup {
                     li { a href="/research" { "LLM Inference Research" } }
                     li { a href="/aien" { "AIEN Sovereign Cognitive Architecture" } }
                     li { a href="/aegis" { "AEGIS Defensive Extension" } }
-                    li { a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" { "Twitter (@drakestapleton)" } }
+                    li { a href="https://x.com/drakestapleton" target="_blank" rel="me noopener noreferrer" { "Reach me on X (@drakestapleton)" } }
                 }
             }
         }

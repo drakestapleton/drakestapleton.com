@@ -31,7 +31,7 @@ pub fn render_footer() -> Markup {
                     a href="/evidence" { "Evidence" }
                     a href="/atlas" { "Atlas" }
                     a href="/aegis" { "AEGIS" }
-                    a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" { "Twitter" }
+                    a href="https://x.com/drakestapleton" target="_blank" rel="me noopener noreferrer" { "X (@drakestapleton)" }
                 }
             }
         }

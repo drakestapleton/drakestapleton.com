@@ -123,8 +123,12 @@ const SITEMAP_ROUTES: [&str; 29] = [
     "/works/research",
 ];
 
-const REQUIRED_REFERENCED_ASSETS: [&str; 27] = [
+const REQUIRED_REFERENCED_ASSETS: [&str; 31] = [
     "/images/red-tuttle-rd.jpg",
+    "/images/wku-hill-campus.jpg",
+    "/images/industry-bench.jpg",
+    "/images/basement-allen-imac.jpg",
+    "/images/basement-dgx-spark.jpg",
     "/images/drake-and-mom-graduation.jpg",
     "/images/mom-graduation-ceremony.jpg",
     "/images/granny-and-papa.jpg",

@@ -44,7 +44,7 @@ pub fn render_nav(current_route: &str) -> Markup {
             div class="site-nav-inner" {
                 a href="/" class="brand" {
                     span class="brand-name" { "Drake Stapleton" }
-                    span class="brand-line" { "Engineer · Freedom Fighter · Open Systems" }
+                    span class="brand-line" { "Engineer & Freedom Fighter" }
                 }
                 nav class="links" aria-label="Primary" {
                     @for (path, label, exact) in PRIMARY_LINKS {
@@ -56,9 +56,6 @@ pub fn render_nav(current_route: &str) -> Markup {
                         {
                             (label)
                         }
-                    }
-                    a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" {
-                        "Twitter"
                     }
                     details class=(if more_active { "nav-more is-active" } else { "nav-more" }) {
                         summary class="nav-more-trigger" aria-label="More pages" {
@@ -92,6 +89,18 @@ pub fn render_nav(current_route: &str) -> Markup {
                                     span class="nav-more-desc" { (desc) }
                                 }
                             }
+                        }
+                    }
+                    a
+                        href="https://x.com/drakestapleton"
+                        class="nav-x-badge"
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        aria-label="Contact me on X (@drakestapleton)"
+                        title="Contact me on X (@drakestapleton)"
+                    {
+                        svg class="nav-x-mark" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {
+                            path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" {}
                         }
                     }
                 }

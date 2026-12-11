@@ -4,10 +4,10 @@ pub fn render_interest_page() -> Markup {
     html! {
         div class="container reading-width interest-page" style="padding: clamp(48px, 6vw, 96px) var(--gutter);" {
             header class="section-header" {
-                p class="eyebrow" { "SAY HELLO · TWITTER / X" }
-                h1 { "Find me on Twitter." }
+                p class="eyebrow" { "REACH ME ON X · @DRAKESTAPLETON" }
+                h1 { "Reach me on X." }
                 p class="section-desc" {
-                    "No contact form, no login, no email list, and zero trackers. The fastest way to reach me about chemistry, manufacturing, open-source compilers, or local AI systems is right on Twitter."
+                    "No contact form, no login, no email list, and zero trackers. The fastest way to reach me about chemistry, manufacturing, open-source compilers, or local AI systems is right on X."
                 }
             }
 
@@ -17,8 +17,8 @@ pub fn render_interest_page() -> Markup {
                     "Message me or reply directly at @drakestapleton. Nothing is for sale here, just an open notebook and real engineering conversations."
                 }
                 div class="hero-actions" {
-                    a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" class="btn btn-primary is-warm" {
-                        "Open Twitter (@drakestapleton) ->"
+                    a href="https://x.com/drakestapleton" target="_blank" rel="me noopener noreferrer" class="btn btn-primary is-warm" {
+                        "Reach me on X (@drakestapleton) ->"
                     }
                     a href="/" class="btn btn-secondary" {
                         "Return to Home"

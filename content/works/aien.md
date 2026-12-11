@@ -90,7 +90,7 @@ The page records a physical hardware sweep of continuous batching on NVIDIA DGX 
 | C = 32 | 112.76 ms | 75.17 ms | 222.77 tok/s | 75.17 ms | 41.90 W | 96% | 166 |
 | C = 64 | 152.55 ms | 101.70 ms | 510.16 tok/s | 101.70 ms | 42.52 W | 96% | 416 |
 
-The evidence page names the canonical receipt Run ID `gb10_canonical_1789907893_4d762`.
+The evidence page notes that historical receipt `gb10_canonical_1789907893_4d762` (shown in the archived September 2026 table above) was superseded and promoted to **VERIFIED** on December 11, 2026 by `gb10_canonical_vfio_20261211` (`benchmarks-mv` commit `c8dd81ad`, 100% pure seeded OM-2 over Zero-`nvidia.ko` VFIO, verbatim `TinyLlama-1.1B-Chat-v1.0` BF16 weights SHA-256 `6e6001da...`, `FULL_WORKLOAD_GPU_PASS`, `XID_DELTA=0`, CPU FP32 parity `top1=3681` + `lm_head` negative control PASS): **750.94 tok/s** at `C=64` (1.36x over historical 553.14 tok/s), **3.696 us** p50 fork, **500.0x** KV memory reduction (704 MiB vs 352,000 MiB), and live 32K paged-KV GPU decode (65.43 tok/s across 16 branches).
 
 ## Multi-model breadth
 
