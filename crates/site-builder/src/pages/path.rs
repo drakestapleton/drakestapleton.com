@@ -140,9 +140,9 @@ pub fn render_path_page() -> Markup {
                             figure class="path-photo-card" {
                                 img
                                     src="/images/papa-red-grad-cap-2012.jpg"
-                                    alt="Papa in his denim overalls sitting on the porch smiling while wearing Michael Drake's red 2012 high school graduation cap"
+                                    alt="Papa sitting on the porch smiling while wearing Michael Drake's red 2012 high school graduation cap"
                                     decoding="async";
-                                figcaption { "May 2012: Papa in his overalls on the porch wearing my red graduation cap." }
+                                figcaption { "May 2012: Papa on the porch wearing my red graduation cap." }
                             }
                         }
                         p class="path-step-bridge" {

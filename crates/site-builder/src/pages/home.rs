@@ -535,6 +535,15 @@ pub fn render_home_page() -> Markup {
                                     p {
                                         "Everything I build traces back to her endurance. When skeptics doubted whether a country kid outside traditional software engineering could build native cognitive engines or bare-silicon proof systems, I turned that doubt into fuel."
                                     }
+                                    figure class="photo-card mom-story-fill" style="margin-top: 1.5rem;" {
+                                        img
+                                            src="/images/mom-ged-drake-cap-2016.jpg"
+                                            alt="Mom in her blue GED graduation gown smiling beside Michael Drake in a bow tie wearing her graduation cap in May 2016"
+                                            decoding="async";
+                                        figcaption {
+                                            "May 5, 2016 at Mom's GED graduation, nine days before my WKU graduation."
+                                        }
+                                    }
                                 }
                                 div class="mom-story-gallery" {
                                     figure class="photo-card primary" {
@@ -578,10 +587,10 @@ pub fn render_home_page() -> Markup {
                                 figure class="photo-card family-keepsake-card" {
                                     img
                                         src="/images/papa-red-grad-cap-2012.jpg"
-                                        alt="Papa in his denim overalls sitting on the porch wearing Michael Drake's red 2012 high school graduation cap"
+                                        alt="Papa sitting on the porch smiling while wearing Michael Drake's red 2012 high school graduation cap"
                                         decoding="async";
                                     figcaption {
-                                        "May 2012: Papa in his overalls on the porch wearing my red graduation cap."
+                                        "May 2012: Papa on the porch wearing my red graduation cap."
                                     }
                                 }
                                 figure class="photo-card family-keepsake-card" {
@@ -623,28 +632,19 @@ pub fn render_home_page() -> Markup {
                                 figure class="photo-card family-keepsake-card" {
                                     img
                                         src="/images/papa-porch-bunny-ears.jpg"
-                                        alt="Papa in his denim overalls sitting on the wooden porch steps playfully giving little Summer bunny ears"
+                                        alt="Papa sitting on the wooden porch steps playfully giving little Summer bunny ears"
                                         decoding="async";
                                     figcaption {
-                                        "Papa in his overalls on the porch steps, playfully giving little Summer bunny ears."
+                                        "Papa on the porch steps, playfully giving little Summer bunny ears."
                                     }
                                 }
                                 figure class="photo-card family-keepsake-card" {
                                     img
                                         src="/images/dog-red-grad-cap-papa-2012.jpg"
-                                        alt="Family brown dog happily wearing Michael Drake's red 2012 high school graduation cap on the porch while Papa watches from the bench in overalls"
+                                        alt="Family brown dog wearing Michael Drake's red 2012 high school graduation cap on the porch while Papa watches from the bench"
                                         decoding="async";
                                     figcaption {
-                                        "May 19, 2012: our dog stole my red graduation cap on the porch while Papa watched in his overalls."
-                                    }
-                                }
-                                figure class="photo-card family-keepsake-card" {
-                                    img
-                                        src="/images/mom-ged-drake-cap-2016.jpg"
-                                        alt="Mom in her blue GED graduation gown smiling beside Michael Drake in a bow tie playfully wearing her graduation cap in May 2016"
-                                        decoding="async";
-                                    figcaption {
-                                        "May 5, 2016 at Mom's GED graduation: Mom in her blue gown beside me playfully wearing her cap, nine days before my WKU graduation."
+                                        "May 19, 2012: our dog stole my red graduation cap on the porch while Papa watched."
                                     }
                                 }
                             }
@@ -706,10 +706,10 @@ pub fn render_home_page() -> Markup {
                                 figure class="photo-card hs-grad-card" {
                                     img
                                         src="/images/hs-red-robe-papa-granny-2012.jpg"
-                                        alt="Papa in his denim overalls, Michael Drake in his red 2012 high school graduation robe holding his diploma, and Granny on the green hill"
+                                        alt="Papa, Michael Drake in his red 2012 high school graduation robe holding his diploma, and Granny on the green hill"
                                         decoding="async";
                                     figcaption {
-                                        "May 19, 2012 on the hill behind the house: Papa in his overalls, me in my red robe, and Granny."
+                                        "May 19, 2012 on the hill behind the house: Papa, me in my red robe, and Granny."
                                     }
                                 }
                             }
