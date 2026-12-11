@@ -41,6 +41,7 @@ impl AppState {
             ("/path", "path/index.html"),
             ("/what-i-learned", "what-i-learned/index.html"),
             ("/dad", "dad/index.html"),
+            ("/wku", "wku/index.html"),
             ("/interest", "interest/index.html"),
             ("/software", "software/index.html"),
             ("/evidence", "evidence/index.html"),

@@ -1,6 +1,7 @@
 use maud::{html, Markup};
 use crate::components::telemetry::render_telemetry_bar;
 use crate::components::voicemark::render_his_words;
+use crate::pages::wku::render_bell_tower_svg;
 
 fn render_flywheel_svg() -> Markup {
     html! {
@@ -140,7 +141,7 @@ fn render_prove_it_and_teardown() -> Markup {
                 div class="section-header" {
                     p class="eyebrow" {
                         span class="eyebrow-dot" aria-hidden="true" {}
-                        "ACT IV · MIDNIGHT IN THE BASEMENT · VERIFY IT YOURSELF IN 60 SECONDS"
+                        "ACT III · MIDNIGHT IN THE BASEMENT · VERIFY IT YOURSELF IN 60 SECONDS"
                     }
                     h2 id="prove-it-heading" {
                         "From 383 Bytes to Post-CUDA Supercomputing: One Command, Four Proofs."
@@ -463,6 +464,7 @@ pub fn render_home_page() -> Markup {
 
                             div class="hero-actions" {
                                 a href="#golden-hour" class="btn btn-primary is-warm" { "Watch Dawn Break ->" }
+                                a href="#wku" class="btn btn-secondary" { "Climb the Hill (WKU)" }
                                 a href="#flywheel" class="btn btn-secondary" { "Interactive System Map" }
                                 a href="#prove-it" class="btn btn-secondary" { "Verify in 60 Seconds" }
                                 a href="/interest" class="btn btn-secondary" { "Say Hello" }
@@ -488,7 +490,7 @@ pub fn render_home_page() -> Markup {
             }
 
             // =========================================================================
-            // SUNRISE TRANSITION + ACT I: GOLDEN HOUR ON THE PORCH (Warm Linen Paper)
+            // ACT 0 (PART 2): GOLDEN HOUR ON THE PORCH · EARLY LIFE THROUGH 2012
             // =========================================================================
             section
                 class="act-golden-hour home-chapter"
@@ -497,11 +499,11 @@ pub fn render_home_page() -> Markup {
             {
                 div class="page-boundary" {
                     header class="section-lead" {
-                        p class="portrait-index" { "ACT I · GOLDEN HOUR ON THE PORCH" }
+                        p class="portrait-index" { "ACT 0 · EARLY LIFE & GOLDEN HOUR ON THE PORCH (THROUGH 2012)" }
                         div {
                             h2 id="life-heading" { "The people who lit the road before any silicon." }
                             p {
-                                "I survived a childhood that taught me to hide, and became a man who lives in the open. I started average, wanted excellence, and learned to outwork the distance between the two. Everything I build begins right here on this porch, with the family who taught me what real courage and honest work look like."
+                                "I survived a childhood that taught me to hide, and became a man who lives in the open. I started average, wanted excellence, and learned to outwork the distance between the two. Everything I build begins right here on this porch on Red Tuttle Rd, with the family who carried me from early childhood through high school graduation in 2012."
                             }
                         }
                     }
@@ -524,7 +526,7 @@ pub fn render_home_page() -> Markup {
                                         "\"When someone claims you are unable to do something, look them in the eye and say: Watch me.\""
                                     }
                                     p {
-                                        "Mom has been my warrior, my best friend, and my hero. She fought to bring my brother and me to safety, went back to high school in her forties, finished what life interrupted, and earned her GED. I watched her cross that stage, and she stood beside me when I crossed mine at Western Kentucky University in May 2016."
+                                        "Mom has been my warrior, my best friend, and my hero. She fought to bring my brother and me to safety, went back to high school in her forties, finished what life interrupted, and earned her GED. I watched her cross that stage, and she stood beside me at high school graduation in 2012 and again at Western Kentucky University in May 2016."
                                     }
                                     p {
                                         "Everything I build traces back to her endurance. When skeptics doubted whether a country kid outside traditional software engineering could build native cognitive engines or bare-silicon proof systems, I turned that doubt into fuel."
@@ -533,20 +535,20 @@ pub fn render_home_page() -> Markup {
                                 div class="mom-story-gallery" {
                                     figure class="photo-card primary" {
                                         img
-                                            src="/images/drake-and-mom-graduation.jpg"
-                                            alt="Michael Drake Stapleton and his mother celebrating his Western Kentucky University graduation together in May 2016"
+                                            src="/images/mom-graduation-ceremony.jpg"
+                                            alt="Michael Drake Stapleton's mother wearing her graduation gown at her GED ceremony"
                                             loading="eager";
                                         figcaption {
-                                            "May 2016: Celebrating my Western Kentucky University graduation with Mom beside me."
+                                            "Mom at her GED graduation, finishing what life interrupted."
                                         }
                                     }
                                     figure class="photo-card secondary" {
                                         img
-                                            src="/images/mom-graduation-ceremony.jpg"
-                                            alt="Michael Drake Stapleton's mother wearing her graduation gown at her GED ceremony"
+                                            src="/images/ballentine-family-2007.jpg"
+                                            alt="Mom, Dad Russell Ballentine, young Michael Drake, and his brother in front of the Christmas tree in November 2007"
                                             decoding="async";
                                         figcaption {
-                                            "Mom at her GED graduation, finishing what life interrupted."
+                                            "November 2007 by the Christmas tree, days before Ballentine Day (December 3, 2007)."
                                         }
                                     }
                                 }
@@ -571,6 +573,15 @@ pub fn render_home_page() -> Markup {
                                 }
                                 figure class="photo-card family-keepsake-card" {
                                     img
+                                        src="/images/papa-red-grad-cap-2012.jpg"
+                                        alt="Papa in his denim overalls sitting on the porch wearing Michael Drake's red 2012 high school graduation cap"
+                                        decoding="async";
+                                    figcaption {
+                                        "May 2012: Papa in his overalls on the porch wearing my red graduation cap."
+                                    }
+                                }
+                                figure class="photo-card family-keepsake-card" {
+                                    img
                                         src="/images/granny-and-boys-easter.jpg"
                                         alt="Granny, Michael Drake Stapleton in his WKU shirt, and his brother on the porch steps on Easter 2016"
                                         decoding="async";
@@ -585,6 +596,15 @@ pub fn render_home_page() -> Markup {
                                         decoding="async";
                                     figcaption {
                                         "Thanksgiving 2016 at home on Red Tuttle Rd with Mom and Summer."
+                                    }
+                                }
+                                figure class="photo-card family-keepsake-card" {
+                                    img
+                                        src="/images/family-monopoly-christmas-2016.jpg"
+                                        alt="Christmas morning Monopoly around the table with brother, Summer laughing, Michael Drake in his WKU Big Red shirt, and Dad Russell Ballentine"
+                                        decoding="async";
+                                    figcaption {
+                                        "Christmas 2016: Monopoly around the table with Dad, my brother, and Summer beside the tree."
                                     }
                                 }
                             }
@@ -613,7 +633,44 @@ pub fn render_home_page() -> Markup {
                             p {
                                 strong { "My dad was my rock. " }
                                 a href="/dad" class="dad-memorial-link" {
-                                    "Read the full memorial for Russell Ballentine ->"
+                                    "Read the full memorial & photos for Russell Ballentine ->"
+                                }
+                            }
+                        }
+
+                        article class="family-story hs-grad-story" {
+                            p class="chapter-tag" { "Class of 2012 · Closing Act 0 · Westmoreland High School" }
+                            h3 { "Red robe in the yard on Red Tuttle Rd, ready to climb the Hill." }
+                            p {
+                                "Football, honors classes, autism, and ADHD made every high school result hard-earned, finishing with a 3.92 GPA in May 2012. Standing in the green yard on Red Tuttle Rd in my red graduation robe with Mom, Dad, Summer, Granny, and Papa closed my early-life chapter and opened the road north to Western Kentucky University."
+                            }
+                            div class="hs-grad-triptych" {
+                                figure class="photo-card hs-grad-card is-portrait" {
+                                    img
+                                        src="/images/hs-red-robe-portrait-2012.jpg"
+                                        alt="Younger Michael Drake smiling in his red 2012 high school graduation cap and gown holding a sign reading THE GRAD"
+                                        decoding="async";
+                                    figcaption {
+                                        "Class of 2012: younger me in my red high school graduation cap and gown."
+                                    }
+                                }
+                                figure class="photo-card hs-grad-card" {
+                                    img
+                                        src="/images/hs-red-robe-family-2012.jpg"
+                                        alt="Michael Drake in his red 2012 Westmoreland High School graduation robe holding his diploma beside Dad Russell Ballentine holding Summer and Mom"
+                                        decoding="async";
+                                    figcaption {
+                                        "May 19, 2012 in the front yard: holding my Westmoreland High School diploma with Dad, Summer, and Mom."
+                                    }
+                                }
+                                figure class="photo-card hs-grad-card" {
+                                    img
+                                        src="/images/hs-red-robe-papa-granny-2012.jpg"
+                                        alt="Papa in his denim overalls, Michael Drake in his red 2012 high school graduation robe holding his diploma, and Granny on the green hill"
+                                        decoding="async";
+                                    figcaption {
+                                        "May 19, 2012 on the hill behind the house: Papa in his overalls, me in my red robe, and Granny."
+                                    }
                                 }
                             }
                         }
@@ -622,53 +679,65 @@ pub fn render_home_page() -> Markup {
             }
 
             // =========================================================================
-            // ACT II: AFTERNOON BENCH (Chemistry, Plant Floor & Current 3M Role)
+            // ACT I: WESTERN KENTUCKY UNIVERSITY · CLIMBING THE HILL (2012 TO 2018)
             // =========================================================================
             section
-                class="act-afternoon-bench home-chapter work-chapter"
-                id="work"
-                aria-labelledby="work-heading"
+                class="act-wku-hill home-chapter"
+                id="wku"
+                aria-labelledby="wku-heading"
             {
                 div class="page-boundary" {
-                    header class="section-lead" {
-                        p class="portrait-index" { "ACT II · AFTERNOON BENCH: CHEMISTRY & 3M FLOOR" }
-                        div {
-                            h2 id="work-heading" { "Every rung on the ladder built the next one." }
+                    header class="wku-act-header" {
+                        div class="wku-act-copy" {
+                            p class="portrait-index" { "ACT I · WESTERN KENTUCKY UNIVERSITY · CLIMBING THE HILL (2012 TO 2018)" }
+                            h2 id="wku-heading" { "Climbing the Hill beneath the Bell Tower with Big Red spirit." }
                             p {
-                                "The farm taught me to respect the person closest to the work. Taco Bell taught me to serve a crew. Valspar and graduate research turned that discipline into chemistry. Soudal and Gold Eagle taught me to earn operator trust on real production lines. At 3M, where I work today as a Product Engineer, that whole ladder produced $1 million in cost savings through PPU improvements."
+                                "Leaving Red Tuttle Rd to climb the Hill in Bowling Green turned farm-town grit into scientific rigor. Under the chimes of the Guthrie Bell Tower and the spirit of Big Red, I earned my B.S. in Chemistry and Biology with Honors (3.2 GPA) in 2016 and my M.S. in Chemistry in 2018 under Dr. Lawrence J. Hill, carrying Dad Russell Ballentine's surname on every degree and published paper."
+                            }
+                            div class="wku-act-meta" {
+                                span class="wku-act-pill is-crimson" { "B.S. Chemistry & Biology · Honors (2016)" }
+                                span class="wku-act-pill" { "M.S. Chemistry · Nanomaterials (2018)" }
+                                span class="wku-act-pill" { "Published as Michael Drake Ballentine" }
+                            }
+                        }
+                        div class="wku-act-emblem" aria-hidden="true" {
+                            (render_bell_tower_svg())
+                            span class="wku-emblem-label" { "GUTHRIE BELL TOWER · ON THE HILL" }
+                        }
+                    }
+
+                    div class="wku-photo-triptych" {
+                        figure class="wku-keepsake-card is-lead" {
+                            img
+                                src="/images/wku-grad-dad-mom-2016.jpg"
+                                alt="Dad Russell Ballentine, Michael Drake in his WKU cap, gown, and Honors stole holding the red WKU Class of 2016 banner, and Mom outside E.A. Diddle Arena"
+                                decoding="async";
+                            figcaption {
+                                "May 14, 2016 outside E.A. Diddle Arena: Dad, me holding the red WKU Class of 2016 banner, and Mom."
+                            }
+                        }
+                        figure class="wku-keepsake-card is-portrait" {
+                            img
+                                src="/images/drake-and-mom-graduation.jpg"
+                                alt="Michael Drake Stapleton and his mother celebrating his Western Kentucky University Honors graduation in May 2016"
+                                decoding="async";
+                            figcaption {
+                                "May 2016: holding my Western Kentucky University Honors College diploma beside Mom."
+                            }
+                        }
+                        figure class="wku-keepsake-card" {
+                            img
+                                src="/images/wku-grad-granny-brother-2016.jpg"
+                                alt="Michael Drake in his WKU graduation gown and Honors medal beside his brother and Granny holding the crimson WKU Class of 2016 banner"
+                                decoding="async";
+                            figcaption {
+                                "May 14, 2016 on the Hill: my brother, me in WKU regalia, and Granny holding the crimson Class of 2016 banner."
                             }
                         }
                     }
 
-                    div class="work-record" {
-                        article {
-                            strong { "2016 · WKU Honors" }
-                            span { "Honors graduate with a B.S. in Chemistry and Biology, Western Kentucky University (3.2 GPA)" }
-                        }
-                        article {
-                            strong { "2018 · M.S. Chemistry" }
-                            span { "Master's research in inorganic nanomaterials under Dr. Lawrence J. Hill at WKU, published in 2019" }
-                        }
-                        article {
-                            strong { "2018 to 2020 · Soudal" }
-                            span { "Silicone formulation, scale-up, and operator partnership on industrial production lines" }
-                        }
-                        article {
-                            strong { "2020 to 2024 · Gold Eagle" }
-                            span { "Commercialized the 303 Graphene line, delivered roughly $1.2 million in sourcing savings, and served as HAZMAT Incident Commander" }
-                        }
-                        article {
-                            strong { "2024 to Present · 3M" }
-                            span { "Manufacturing Engineer delivering $1 million in PPU cost savings, advancing to Product Engineer in February 2026" }
-                        }
-                        article {
-                            strong { "2025 onward · Independent Systems Builder" }
-                            span { "Self-funded sovereign AI engineering across 94 project trees, 4,701 commits, pure Omega, and Grace Blackwell silicon" }
-                        }
-                    }
-
-                    div class="nanomaterials-dossier" {
-                        p class="chapter-tag" { "Master's Research / Inorganic Chemistry & Nanomaterials (2016 to 2018)" }
+                    div class="nanomaterials-dossier wku-dossier" {
+                        p class="chapter-tag" { "WKU Master's Research · Inorganic Chemistry & Nanomaterials (2016 to 2018)" }
                         h3 {
                             "Precision at the nanoscale: semiconductor quantum dots, ionic liquids, and catalytic heterostructures."
                         }
@@ -695,32 +764,88 @@ pub fn render_home_page() -> Markup {
                                 }
                             }
                             article class="nanomaterials-card" {
-                                h4 { "04 / Solar Photocatalysis to Plant Scale" }
+                                h4 { "04 / Quiet Rooms & Deep Focus" }
                                 p {
-                                    "The same surface thermodynamics and interfacial discipline transferred directly to industrial silicones at Soudal, 303 Graphene dispersion at Gold Eagle, and roll-to-roll coating kinetics at 3M."
+                                    "Diagnosed with autism and ADHD in graduate school and supported with quiet rooms and time to think deeply, I defended my thesis and carried experimental proof discipline straight into industry."
                                 }
                             }
                         }
                         div class="nanomaterials-bridge" {
-                            "Whether orchestrating quantum confinement in a cadmium selenide core or eliminating software orchestration overhead on Grace Blackwell silicon, physical reality rewards exact measurement."
+                            "Climbing the Hill taught me that physical reality does not negotiate with guesswork. It rewards exact measurement."
                         }
                         div class="nanomaterials-links" {
+                            a href="/wku" class="wku-primary-cta" {
+                                "Explore the WKU Chapter ->"
+                            }
                             a href="https://digitalcommons.wku.edu/theses/2101/" target="_blank" rel="noopener noreferrer" {
-                                "Read 2018 Master's Thesis (digitalcommons.wku.edu/theses/2101/) ->"
+                                "Read 2018 Master's Thesis (TopSCHOLAR) ->"
                             }
                             a href="https://pubmed.ncbi.nlm.nih.gov/30931213/" target="_blank" rel="noopener noreferrer" {
-                                "Read 2019 Nanomaterials Paper (PMID 30931213) ->"
+                                "Read 2019 Beilstein Paper (PMID 30931213) ->"
                             }
-                            a href="/scholar" { "Open Scholar Index & Omega Manuscript ->" }
+                            a href="/scholar" { "Open Scholar Index ->" }
                         }
                     }
-
-                    a class="text-link" href="/path" { "Walk the full career ladder from Red Tuttle Rd to 3M Product Engineering" }
                 }
             }
 
             // =========================================================================
-            // ACT III: TWILIGHT WORKSHOP (Interactive 4-Rung Architecture Map)
+            // ACT II: INDUSTRY · 3M ENGINEER SINCE 2024 (Distinct Industrial Bench Band)
+            // =========================================================================
+            section
+                class="act-afternoon-bench home-chapter work-chapter"
+                id="work"
+                aria-labelledby="work-heading"
+            {
+                div class="page-boundary" {
+                    header class="section-lead" {
+                        p class="portrait-index" { "ACT II · INDUSTRY · 3M ENGINEER SINCE 2024" }
+                        div {
+                            h2 id="work-heading" { "From laboratory benches to high-volume manufacturing lines." }
+                            p {
+                                "The farm taught me to respect the person closest to the work. Taco Bell taught me to serve a crew. WKU turned that discipline into chemistry. Soudal and Gold Eagle taught me to earn operator trust on real production lines. As a 3M Engineer since 2024, that whole ladder produced $1 million in documented cost savings through PPU improvements."
+                            }
+                        }
+                    }
+
+                    div class="work-record" {
+                        article {
+                            strong { "2016 · Valspar Internship" }
+                            span { "Coatings chemistry, color matching, and sample discipline translating laboratory work to industrial standards" }
+                        }
+                        article {
+                            strong { "2018 to 2020 · Soudal" }
+                            span { "R&D Chemist: silicone formulation, UL certification, scale-up, and operator partnership on industrial production lines" }
+                        }
+                        article {
+                            strong { "2020 to 2024 · Gold Eagle Co." }
+                            span { "Commercialized the 303 Graphene line, delivered roughly $1.2 million in documented sourcing savings, explained the chemistry on camera, and served as HAZMAT Incident Commander" }
+                        }
+                        article {
+                            strong { "3M Engineer since 2024" }
+                            span { "Delivered $1 million in documented PPU cost savings through manufacturing change control, line balancing, standard work, and direct operator partnership, unifying product and process engineering" }
+                        }
+                    }
+
+                    div class="industry-impact-strip" aria-label="Verified industrial impact" {
+                        div class="industry-stat" {
+                            span class="industry-stat-k" { "GOLD EAGLE · FORMULATION & SOURCING" }
+                            strong { "$1.2M" }
+                            p { "Documented raw-material sourcing savings while commercializing 303 Graphene and serving as HAZMAT Incident Commander." }
+                        }
+                        div class="industry-stat" {
+                            span class="industry-stat-k" { "3M ENGINEER SINCE 2024 · PPU SAVINGS" }
+                            strong { "$1.0M" }
+                            p { "Documented PPU cost improvements earned through workflow mapping, standard work, and direct collaboration on the production floor." }
+                        }
+                    }
+
+                    a class="text-link" href="/path" { "Walk the full career ladder from Red Tuttle Rd through WKU to 3M ->" }
+                }
+            }
+
+            // =========================================================================
+            // ACT III: SOVEREIGN INTELLIGENCE (Interactive Map + Midnight in the Basement)
             // =========================================================================
             section
                 class="act-twilight-map flywheel-section"
@@ -731,7 +856,7 @@ pub fn render_home_page() -> Markup {
                     div class="section-header" {
                         p class="eyebrow" {
                             span class="eyebrow-dot" aria-hidden="true" {}
-                            "ACT III · TWILIGHT WORKSHOP · INTERACTIVE ARCHITECTURE MAP"
+                            "ACT III · SOVEREIGN INTELLIGENCE · INTERACTIVE ARCHITECTURE MAP"
                         }
                         h2 id="flywheel-heading" { "How software proofs, bounties, hardware control, and small boot seeds reinforce each other." }
                         p class="section-desc" {
@@ -957,7 +1082,7 @@ pub fn render_home_page() -> Markup {
             }
 
             // =========================================================================
-            // ACT IV: MIDNIGHT IN THE BASEMENT (Full Circle Under the Stars)
+            // ACT III (PART 2): MIDNIGHT IN THE BASEMENT (Full Circle Under the Stars)
             // =========================================================================
             div class="act-midnight-lab" id="midnight-basement" {
                 // Live Silicon Instrument Telemetry Bar

@@ -11,4 +11,5 @@ pub mod scholar;
 pub mod software;
 pub mod symphony;
 pub mod what_i_learned;
+pub mod wku;
 pub mod works_index;

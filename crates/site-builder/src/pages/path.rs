@@ -129,6 +129,22 @@ pub fn render_path_page() -> Markup {
                         p {
                             "Practical work mattered there, and every person doing it was visible. I learned that every useful task carries dignity, that the people carrying the work see what outsiders miss, and that trust begins when I am willing to work beside them."
                         }
+                        div class="path-photo-pair" {
+                            figure class="path-photo-card" {
+                                img
+                                    src="/images/hs-red-robe-family-2012.jpg"
+                                    alt="Michael Drake in his red 2012 Westmoreland High School graduation robe holding his diploma beside Dad holding Summer and Mom on the green lawn"
+                                    decoding="async";
+                                figcaption { "May 2012: red graduation robe and diploma in the yard along Red Tuttle Rd with Dad, Summer, and Mom." }
+                            }
+                            figure class="path-photo-card" {
+                                img
+                                    src="/images/papa-red-grad-cap-2012.jpg"
+                                    alt="Papa in his denim overalls sitting on the porch smiling while wearing Michael Drake's red 2012 high school graduation cap"
+                                    decoding="async";
+                                figcaption { "May 2012: Papa in his overalls on the porch wearing my red graduation cap." }
+                            }
+                        }
                         p class="path-step-bridge" {
                             strong { "What this step built" }
                             "Notice what people need, help before being asked, and carry every task I ask someone else to do."
@@ -175,7 +191,17 @@ pub fn render_path_page() -> Markup {
                         p {
                             "Using [BMIM]Tf2N room-temperature ionic liquid as solvent, ligand, and reducing agent, I deposited platinum nanoparticles onto semiconductor nanorod tips, characterized charge dynamics via TEM, PXRD, and photoluminescence quenching, and presented at the American Chemical Society (ACS) National Meeting while navigating autism and ADHD."
                         }
+                        figure class="path-photo-card is-single" {
+                            img
+                                src="/images/wku-grad-dad-mom-2016.jpg"
+                                alt="Dad Russell Ballentine, Michael Drake in his WKU cap, gown, and Honors stole holding the red WKU Class of 2016 banner, and Mom outside E.A. Diddle Arena"
+                                decoding="async";
+                            figcaption { "May 14, 2016 outside E.A. Diddle Arena: Dad, me holding the red WKU Class of 2016 banner, and Mom." }
+                        }
                         div class="path-chapter-links" {
+                            a href="/wku" {
+                                "Explore the WKU Chapter"
+                            }
                             a href="https://digitalcommons.wku.edu/theses/2101/" target="_blank" rel="noreferrer" {
                                 "Read 2018 M.S. Thesis (TopSCHOLAR)"
                             }
@@ -260,12 +286,12 @@ pub fn render_path_page() -> Markup {
                 article class="path-chapter" {
                     div class="path-rung-meta" {
                         span class="path-rung-number" aria-hidden="true" { "07" }
-                        p class="path-years" { "Feb 2026 - Present" }
+                        p class="path-years" { "3M Engineer · Since 2024" }
                     }
                     div class="path-chapter-copy" {
-                        h2 { "Product Engineer, 3M (Current Role)" }
+                        h2 { "3M Engineer since 2024 (Current Role)" }
                         p {
-                            "A February 13 offer moved me into my current role as a 3M Product Engineer, unifying both sides of my industrial background: improving product chemistry and specifications while simultaneously improving manufacturing reliability, PPU efficiency, and operator ergonomics."
+                            "I have been a 3M Engineer since 2024. After delivering $1,000,000 in documented PPU cost savings as a Manufacturing Engineer, a February 2026 role move unified both sides of my industrial background: improving product chemistry and specifications alongside manufacturing reliability, PPU efficiency, and operator ergonomics."
                         }
                         p class="path-step-bridge" {
                             strong { "What this step built" }
@@ -446,7 +472,8 @@ pub fn render_path_page() -> Markup {
                     "."
                 }
                 div class="portrait-actions" {
-                    a class="portrait-link" href="/what-i-learned" { "What I Learned" }
+                    a class="portrait-link" href="/wku" { "WKU · On the Hill" }
+                    a class="portrait-link quiet" href="/what-i-learned" { "What I Learned" }
                     a class="portrait-link quiet" href="/dad" { "Dad Memorial" }
                     a class="portrait-link quiet" href="/scholar" { "Scholar" }
                     a class="portrait-link quiet" href="/evidence" { "Evidence Hub" }

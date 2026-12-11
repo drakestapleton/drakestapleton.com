@@ -7,12 +7,13 @@ use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-const ALL_36_ROUTES: [(&str, &str); 36] = [
+const ALL_37_ROUTES: [(&str, &str); 37] = [
     ("/", "index.html"),
     ("/404", "404.html"),
     ("/path", "path/index.html"),
     ("/what-i-learned", "what-i-learned/index.html"),
     ("/dad", "dad/index.html"),
+    ("/wku", "wku/index.html"),
     ("/interest", "interest/index.html"),
     ("/software", "software/index.html"),
     ("/evidence", "evidence/index.html"),
@@ -112,7 +113,7 @@ struct HttpResponse {
 fn populate_temp_dist() -> TempFixtureDir {
     let dir = TempFixtureDir::new("site_server_routes_dist");
 
-    for (route, rel_path) in ALL_36_ROUTES {
+    for (route, rel_path) in ALL_37_ROUTES {
         let file_path = dir.path.join(rel_path);
         if let Some(parent) = file_path.parent() {
             fs::create_dir_all(parent).expect("failed to create route directory");
@@ -313,8 +314,8 @@ fn server_serves_all_routes_root_static_files_apis_and_404() {
         "unexpected /api/live/telemetry body: {telemetry_str}"
     );
 
-    // 3. All 36 HTML routes
-    for (route, _) in ALL_36_ROUTES {
+    // 3. All 37 HTML routes
+    for (route, _) in ALL_37_ROUTES {
         let resp = http_get(port, route);
         let body = String::from_utf8_lossy(&resp.body);
         if route == "/404" {

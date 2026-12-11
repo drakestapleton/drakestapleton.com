@@ -62,6 +62,67 @@ pub fn render_dad() -> Markup {
                 figcaption { "Russell Ballentine · Ballentine Day: December 3, 2007 · In memory since 2019" }
             }
 
+            section class="dad-keepsake-section" aria-labelledby="dad-photos-heading" {
+                p class="portrait-index" { "FAMILY KEEPSAKES · RUSSELL BALLENTINE" }
+                h2 id="dad-photos-heading" { "Steady through every season." }
+                div class="dad-keepsake-grid" {
+                    figure class="dad-keepsake-card is-portrait" {
+                        img
+                            src="/images/ballentine-family-2007.jpg"
+                            alt="Mom, Dad Russell Ballentine, young Michael Drake, and his brother by the Christmas tree in November 2007, days before Ballentine Day"
+                            loading="eager";
+                        figcaption {
+                            "November 2007 by the Christmas tree, days before Ballentine Day (December 3, 2007) when Dad officially adopted my brother and me."
+                        }
+                    }
+                    figure class="dad-keepsake-card" {
+                        img
+                            src="/images/dad-red-grad-cap-2012.jpg"
+                            alt="Dad Russell Ballentine wearing Michael Drake's red 2012 high school graduation cap smiling proudly in the green yard"
+                            decoding="async";
+                        figcaption {
+                            "May 2012: Dad wearing my red high school graduation cap in the yard along Red Tuttle Rd."
+                        }
+                    }
+                    figure class="dad-keepsake-card" {
+                        img
+                            src="/images/dad-and-drake.jpg"
+                            alt="Michael Drake in his WKU shirt laughing beside Dad Russell Ballentine wearing a Santa beard at Christmas 2012"
+                            decoding="async";
+                        figcaption {
+                            "December 2012: laughing with Dad in a Santa beard at Christmas, steady and full of humor."
+                        }
+                    }
+                    figure class="dad-keepsake-card" {
+                        img
+                            src="/images/dad-and-drake-grilling.jpg"
+                            alt="Michael Drake and Dad Russell Ballentine grilling steaks together on the back porch overlooking the green hill"
+                            decoding="async";
+                        figcaption {
+                            "Out on the back porch grilling together, overlooking the green hill and barn."
+                        }
+                    }
+                    figure class="dad-keepsake-card is-portrait" {
+                        img
+                            src="/images/wku-grad-dad-honors-2016.jpg"
+                            alt="Michael Drake holding his Western Kentucky University Honors College diploma beside Dad Russell Ballentine in May 2016"
+                            decoding="async";
+                        figcaption {
+                            "May 2016 at Western Kentucky University: standing beside Dad with my Honors diploma carrying his Ballentine surname."
+                        }
+                    }
+                    figure class="dad-keepsake-card" {
+                        img
+                            src="/images/family-monopoly-christmas-2016.jpg"
+                            alt="Christmas morning Monopoly around the table with brother, Summer laughing, Michael Drake in his WKU Big Red shirt, and Dad Russell Ballentine"
+                            decoding="async";
+                        figcaption {
+                            "Christmas 2016: Monopoly around the table with Dad, my brother, and Summer beside the tree."
+                        }
+                    }
+                }
+            }
+
             section class="lesson-list" aria-label="Remembering Dad" {
                 @for chapter in CHAPTERS {
                     article {

@@ -40,12 +40,13 @@ const WORK_ORDER: [&str; 10] = [
     "research",
 ];
 
-const HTML_ROUTES_AND_FILES: [(&str, &str); 36] = [
+const HTML_ROUTES_AND_FILES: [(&str, &str); 37] = [
     ("/", "index.html"),
     ("/404", "404.html"),
     ("/path", "path/index.html"),
     ("/what-i-learned", "what-i-learned/index.html"),
     ("/dad", "dad/index.html"),
+    ("/wku", "wku/index.html"),
     ("/interest", "interest/index.html"),
     ("/software", "software/index.html"),
     ("/evidence", "evidence/index.html"),
@@ -90,12 +91,13 @@ const ROOT_STATIC_FILES: [&str; 8] = [
     "robots.txt",
 ];
 
-const SITEMAP_ROUTES: [&str; 28] = [
+const SITEMAP_ROUTES: [&str; 29] = [
     "/",
     "/works",
     "/scholar",
     "/scholar/omega",
     "/dad",
+    "/wku",
     "/path",
     "/what-i-learned",
     "/software",
@@ -121,7 +123,7 @@ const SITEMAP_ROUTES: [&str; 28] = [
     "/works/research",
 ];
 
-const REQUIRED_REFERENCED_ASSETS: [&str; 15] = [
+const REQUIRED_REFERENCED_ASSETS: [&str; 27] = [
     "/images/red-tuttle-rd.jpg",
     "/images/drake-and-mom-graduation.jpg",
     "/images/mom-graduation-ceremony.jpg",
@@ -129,6 +131,18 @@ const REQUIRED_REFERENCED_ASSETS: [&str; 15] = [
     "/images/granny-and-boys-easter.jpg",
     "/images/red-tuttle-thanksgiving.jpg",
     "/images/dad-and-drake.jpg",
+    "/images/hs-red-robe-portrait-2012.jpg",
+    "/images/hs-red-robe-family-2012.jpg",
+    "/images/hs-red-robe-papa-granny-2012.jpg",
+    "/images/papa-red-grad-cap-2012.jpg",
+    "/images/dad-red-grad-cap-2012.jpg",
+    "/images/ballentine-family-2007.jpg",
+    "/images/family-monopoly-christmas-2016.jpg",
+    "/images/dad-and-drake-grilling.jpg",
+    "/images/wku-grad-dad-mom-2016.jpg",
+    "/images/wku-grad-granny-brother-2016.jpg",
+    "/images/wku-grad-dad-honors-2016.jpg",
+    "/images/wku-diddle-arena-2016.jpg",
     "/images/aien-avatar.mp4",
     "/images/aien-avatar-poster.webp",
     "/js/showcase.js",

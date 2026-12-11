@@ -21,6 +21,7 @@ use pages::scholar::{render_omega_page, render_scholar_page};
 use pages::software::render_software_page;
 use pages::symphony::render_symphony_page;
 use pages::what_i_learned::render_what_i_learned_page;
+use pages::wku::render_wku_page;
 use pages::works_index::render_works_index;
 
 #[derive(serde::Deserialize)]
@@ -136,6 +137,7 @@ fn build_pure_rust_site(dist: &Path) {
     render_and_write_page(dist, "/path", "path/index.html", &metadata, render_path_page);
     render_and_write_page(dist, "/what-i-learned", "what-i-learned/index.html", &metadata, render_what_i_learned_page);
     render_and_write_page(dist, "/dad", "dad/index.html", &metadata, render_dad);
+    render_and_write_page(dist, "/wku", "wku/index.html", &metadata, render_wku_page);
     render_and_write_page(dist, "/scholar", "scholar/index.html", &metadata, render_scholar_page);
     render_and_write_page(dist, "/scholar/omega", "scholar/omega/index.html", &metadata, render_omega_page);
     render_and_write_page(dist, "/interest", "interest/index.html", &metadata, render_interest_page);
@@ -153,6 +155,7 @@ fn build_pure_rust_site(dist: &Path) {
         ("/scholar".to_string(), "0.9"),
         ("/scholar/omega".to_string(), "0.9"),
         ("/dad".to_string(), "0.8"),
+        ("/wku".to_string(), "0.8"),
         ("/path".to_string(), "0.8"),
         ("/what-i-learned".to_string(), "0.7"),
         ("/software".to_string(), "0.8"),
@@ -282,6 +285,7 @@ fn verify_site(dist: &Path) {
         ("path/index.html", "/path"),
         ("what-i-learned/index.html", "/what-i-learned"),
         ("dad/index.html", "/dad"),
+        ("wku/index.html", "/wku"),
         ("interest/index.html", "/interest"),
         ("software/index.html", "/software"),
         ("evidence/index.html", "/evidence"),

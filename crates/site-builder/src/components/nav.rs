@@ -15,6 +15,7 @@ const MORE_LINKS: &[(&str, &str, &str, bool)] = &[
     ("/aien", "AIEN", "Local Grace Blackwell runtime", true),
     ("/research", "Research", "LLM inference architecture", true),
     ("/scholar", "Scholar", "WKU thesis, PubMed & Omega", false),
+    ("/wku", "WKU · On the Hill", "Climbing the Hill, Bell Tower & chemistry", true),
     ("/symphony", "Symphony", "Multi-model orchestration", false),
     ("/what-i-learned", "What I Learned", "Production ground truth", true),
     ("/dad", "Dad Memorial", "Russell Ballentine", true),
@@ -38,7 +39,7 @@ pub fn render_nav(current_route: &str) -> Markup {
             div class="site-nav-inner" {
                 a href="/" class="brand" {
                     span class="brand-name" { "Drake Stapleton" }
-                    span class="brand-line" { "3M Product Engineer · Freedom Fighter · Open Systems" }
+                    span class="brand-line" { "3M Engineer Since 2024 · Freedom Fighter · Open Systems" }
                 }
                 nav class="links" aria-label="Primary" {
                     @for (path, label, exact) in PRIMARY_LINKS {

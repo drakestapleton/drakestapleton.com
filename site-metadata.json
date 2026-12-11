@@ -1,7 +1,7 @@
 {
   "/": {
     "title": "Michael Drake Ballentine (Stapleton) | From Red Tuttle Rd to the Moon and Back",
-    "description": "My adventure from Red Tuttle Rd, a dark country farmtown road in Tennessee, to 3M Product Engineering, open-source compilers, direct GPU systems, and formal Lean 4 proofs."
+    "description": "My adventure from Red Tuttle Rd, a dark country farmtown road in Tennessee, to Western Kentucky University, 3M Engineer since 2024, open-source compilers, direct GPU systems, and formal Lean 4 proofs."
   },
   "/interest": {
     "title": "Start a Conversation | Drake Stapleton",
@@ -13,7 +13,7 @@
   },
   "/path": {
     "title": "AI Architect Career Path | Drake Stapleton",
-    "description": "Follow Michael Drake Stapleton's career from industrial chemist to current 3M Product Engineer and AI Architect through a documented personal record."
+    "description": "Follow Michael Drake Stapleton's career from Red Tuttle Rd and Western Kentucky University to industrial chemistry, 3M Engineer since 2024, and Sovereign Intelligence."
   },
   "/atlas": {
     "title": "Why Atlas Exists | Drake Stapleton",
@@ -70,6 +70,10 @@
   "/dad": {
     "title": "My Dad Was My Rock | Drake Stapleton",
     "description": "A memorial for Russell Ballentine: the man who chose two boys, taught them how to work, survive, and love, and became their rock."
+  },
+  "/wku": {
+    "title": "On the Hill · Western Kentucky University | Drake Stapleton",
+    "description": "Climbing the Hill at Western Kentucky University beneath the Guthrie Bell Tower with Big Red spirit: Honors B.S. (2016), M.S. Chemistry (2018), nanomaterials research, and Dad's Ballentine surname."
   },
   "/works": {
     "title": "Works | Drake Stapleton",
