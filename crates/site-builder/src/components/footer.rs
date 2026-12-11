@@ -6,7 +6,7 @@ pub fn render_footer() -> Markup {
         footer class="site-footer" {
             div class="site-footer-inner" {
                 div class="site-footer-identity" {
-                    p class="site-footer-name" { "M. Drake Stapleton" }
+                    p class="site-footer-name" { "Michael Drake Stapleton" }
                     p class="site-footer-line" { "Constitutional Lawmaker · AI Architect & Operator · Springfield, Missouri." }
                     p class="site-footer-line" { "Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers." }
                     p class="site-footer-line" {

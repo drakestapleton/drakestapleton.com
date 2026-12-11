@@ -400,13 +400,13 @@ pub fn render_home_page() -> Markup {
                         "OPEN ENGINEERING · LOCAL AI SOFTWARE · HARDWARE PROOF"
                     }
                     h1 id="hero-heading" class="hero-title" {
-                        "M. Drake Stapleton"
+                        "Michael Drake Stapleton"
                         span class="hero-title-accent" {
                             "From 383 Bytes to Post-CUDA Supercomputing: Zero C, Zero Python, Zero NVIDIA Driver."
                         }
                     }
                     p class="hero-subtitle" {
-                        "Former 3M Engineer · Chemist · Sovereign Silicon & Formal Systems Builder · Tennessee to Springfield, Missouri"
+                        "3M Product Engineer · Chemist · Sovereign Silicon & Formal Systems Builder · Tennessee to Springfield, Missouri"
                     }
                     p class="hero-lead" {
                         "One self-hosted system smaller than two tweets cold-boots its own compiler, mechanically proves its compiled bytecode in Lean 4 (0 gaps, 94/94 binary mutants killed), drives NVIDIA Blackwell GPUs without vendor Python/C++ stacks, beats NVIDIA CUB and ties cuBLAS on live B200 silicon, synthesizes its own 233.86 MHz FPGA hardware netlist, breaks a standing academic math table record (LABS N=324, E=6794 < 6830), and runs unattended across 5 continents. Verify all four layers on your own machine in under 60 seconds below."
@@ -1036,7 +1036,7 @@ pub fn render_home_page() -> Markup {
                             span { "Commercialized the 303 Graphene line, delivered roughly $1.2 million in sourcing savings, and served as HAZMAT Incident Commander" }
                         }
                         article {
-                            strong { "2024 to 2026 · 3M" }
+                            strong { "2024 to Present · 3M" }
                             span { "Manufacturing Engineer delivering $1 million in PPU cost savings, advancing to Product Engineer in February 2026" }
                         }
                         article {

@@ -19,7 +19,7 @@ pub fn render_nav(current_route: &str) -> Markup {
         header class="site-nav" {
             div class="site-nav-inner" {
                 a href="/" class="brand" {
-                    span class="brand-name" { "M. Drake Stapleton" }
+                    span class="brand-name" { "Michael Drake Stapleton" }
                     span class="brand-line" { "Constitutional Lawmaker · AienOS · Interplane" }
                 }
                 nav class="links" aria-label="Primary" {
