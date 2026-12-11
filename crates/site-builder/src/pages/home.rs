@@ -572,7 +572,7 @@ pub fn render_home_page() -> Markup {
                             p class="chapter-tag" { "Red Tuttle Rd · Love You to the Moon and Back" }
                             h3 { "The family who formed me." }
                             p {
-                                "Granny and Papa gave me land, roots, and a humble home on the farm along Red Tuttle Rd. Papa put a streetlight up on that dark country road out of his own pocket so his grandsons could walk safely at night, and \"love you to the moon and back\" became the words my family still lives by. My sister Victoria, my little brother, Granny, Devin, and Mom remain the anchor of my life. Software and engineering are not separate from that foundation: keep faith with the people, measure reality honestly, and leave something stronger behind."
+                                "Granny and Papa gave me land, roots, and a humble home on the farm along Red Tuttle Rd. Papa put a streetlight up on that dark country road out of his own pocket so his grandsons could walk safely at night, and \"love you to the moon and back\" became the words my family still lives by. My family is the anchor of my life. Software and engineering are not separate from that foundation: keep faith with the people, measure reality honestly, and leave something stronger behind."
                             }
                             div class="family-keepsake-grid" {
                                 figure class="photo-card family-keepsake-card" {
