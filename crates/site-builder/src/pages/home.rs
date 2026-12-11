@@ -750,7 +750,7 @@ pub fn render_home_page() -> Markup {
                                         img
                                             src="/images/mom-graduation-ceremony.jpg"
                                             alt="Michael Drake Stapleton's mother wearing her graduation gown at her GED ceremony"
-                                            loading="lazy";
+                                            decoding="async";
                                         figcaption {
                                             "Mom at her GED graduation, finishing what life interrupted."
                                         }
@@ -769,7 +769,7 @@ pub fn render_home_page() -> Markup {
                                 img
                                     src="/images/family-group-photo.jpg"
                                     alt="Family group photo showing Victoria, Granny holding Ruby the dachshund, Summer, Michael Drake Stapleton, Devin, and Drake's mother, with his brother kneeling in front"
-                                    loading="lazy";
+                                    decoding="async";
                                 figcaption {
                                     "Left to right: Victoria, Granny holding Ruby, Summer, me, Devin, and Mom, with my brother kneeling front and center. Dad and Papa are with me in spirit."
                                 }
@@ -892,7 +892,7 @@ pub fn render_home_page() -> Markup {
                         }
                     }
 
-                    a class="text-link" href="/path" { "Walk the full career ladder from Red Tuttle to 3M Product Engineering ->" }
+                    a class="text-link" href="/path" { "Walk the full career ladder from Red Tuttle to 3M Product Engineering" }
                 }
             }
 
