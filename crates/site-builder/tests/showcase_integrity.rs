@@ -531,6 +531,12 @@ fn showcase_build_verify_links_assets_and_contracts() {
             !html_lower.contains("will live here"),
             "forbidden 'will live here' marker in {route} ({rel_path})"
         );
+        for forbidden_title in ["lawmaker", "freedom fighter"] {
+            assert!(
+                !html_lower.contains(forbidden_title),
+                "forbidden stale title/role '{forbidden_title}' in {route} ({rel_path})"
+            );
+        }
 
         // Zero pre-built JS framework/library hooks or inline scripts.
         for forbidden_attr in [

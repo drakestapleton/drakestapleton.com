@@ -1,5 +1,5 @@
 # Michael Drake Stapleton
-> 3M Product Engineer, Constitutional Lawmaker, AI Architect & Operator. Building a Machine-Native Habitat and 4-Rung Closed-Loop Flywheel for deterministic AI self-play and physical control on bare Grace Blackwell silicon: OMSC01 -> OLLMSP01/02, OMBN01, OMAP01, and ORESSD01 < 4 KiB seed crystal. Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers.
+> Product Engineer, Chemist & Systems Builder (3M Product Engineer, Springfield, Missouri). Building open-source compilers, direct GPU tools, formal Lean 4 proofs, and the 4-Rung Closed-Loop Flywheel on Grace Blackwell silicon: OMSC01 -> OLLMSP01/02, OMBN01, OMAP01, and ORESSD01 < 4 KiB seed crystal. Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers.
 
 I document production orchestration, bare-silicon GPU systems, pure seeded Omega (`OM-2`), Lean 4 formal verification (`0 sorry`, `0 native_decide`, `-DwarningAsError=true`, mandatory `neg_ctrl_*` broken-model negative controls, `XID_DELTA=0` on live silicon, explicit `VERIFIED` vs `OPEN` / `NOT BUILT YET` / `REGENERATING` / `PARTIAL` boundaries), model training, academic research, and Atlas. Built as a pure Rust static site (`crates/site-builder`, Maud + pulldown-cmark) with an optional Rust Axum server (`crates/site-server`).
 
@@ -10,7 +10,7 @@ I document production orchestration, bare-silicon GPU systems, pure seeded Omega
 - [Personal Record](https://www.drakestapleton.com/): Michael Drake Stapleton identity, 4-Rung Flywheel overview, evidence hub, career ladder, and works
 
 ## Core Pages
-- [Home](https://www.drakestapleton.com/): Constitutional Lawmaker role, 4-Rung Closed-Loop Flywheel, VERIFIED vs OPEN boundaries, four core organs, and personal record
+- [Home](https://www.drakestapleton.com/): personal roots, 4-Rung Closed-Loop Flywheel, VERIFIED vs OPEN boundaries, four core organs, and career record
 - [Career path](https://www.drakestapleton.com/path): chemist to current 3M Product Engineer to AI Architect
 - [What I learned](https://www.drakestapleton.com/what-i-learned): lessons and production returns
 - [Dad memorial](https://www.drakestapleton.com/dad): Russell Ballentine memorial
