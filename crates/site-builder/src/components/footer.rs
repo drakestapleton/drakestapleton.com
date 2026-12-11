@@ -7,7 +7,7 @@ pub fn render_footer() -> Markup {
             div class="site-footer-inner" {
                 div class="site-footer-identity" {
                     p class="site-footer-name" { "Michael Drake Stapleton" }
-                    p class="site-footer-line" { "From Red Tuttle to the Moon and Back · 3M Product Engineer · Springfield, Missouri." }
+                    p class="site-footer-line" { "From Red Tuttle Rd to the Moon and Back · 3M Product Engineer · Springfield, Missouri." }
                     p class="site-footer-line" { "Zero-ask pledge: nothing for sale, no login, no email wall, no cookies, no trackers." }
                     p class="site-footer-line" {
                         (render_his_words("My own words, spoken aloud.", false))

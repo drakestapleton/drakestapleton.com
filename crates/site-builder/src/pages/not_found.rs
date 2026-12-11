@@ -12,8 +12,8 @@ pub fn render_not_found_page() -> Markup {
             }
             nav class="not-found-links" aria-label="Site directory" {
                 ul class="links-list" {
-                    li { a href="/" { "Home: From Red Tuttle to the Moon and Back" } }
-                    li { a href="/path" { "Career & Life Path (Red Tuttle to 3M Product Engineer)" } }
+                    li { a href="/" { "Home: From Red Tuttle Rd to the Moon and Back" } }
+                    li { a href="/path" { "Career & Life Path (Red Tuttle Rd to 3M Product Engineer)" } }
                     li { a href="/what-i-learned" { "What I Learned" } }
                     li { a href="/dad" { "My Dad Was My Rock (Russell Ballentine Memorial)" } }
                     li { a href="/scholar" { "Scholar: Academic Work and Theories" } }

@@ -599,11 +599,11 @@
     var defaultNote =
       noteEl && (noteEl.textContent || '').trim()
         ? noteEl.textContent.trim()
-        : 'Papa paid out of his own pocket to put a streetlight on Red Tuttle so his grandsons would be safe walking in the dark. Real care does not make speeches about safety. It turns a light on so you can see the road yourself.';
+        : 'Papa paid out of his own pocket to put a streetlight on Red Tuttle Rd so his grandsons would be safe walking in the dark. Real care does not make speeches about safety. It turns a light on so you can see the road yourself.';
 
     var reflections = [
       defaultNote,
-      'I have been poking the box since I was a farm kid on Red Tuttle. Tell me not to touch a switch and the first thing I want to know is what is wired behind the plate, why it hums, and whether it fails safe when somebody pulls it twice.',
+      'I have been poking the box since I was a farm kid on Red Tuttle Rd. Tell me not to touch a switch and the first thing I want to know is what is wired behind the plate, why it hums, and whether it fails safe when somebody pulls it twice.',
       'Autism and ADHD wired me with almost zero tolerance for fake authority. If a credential, a black box, or a polished pitch cannot survive a plain question and a live test, I would rather strip it down to bedrock and rebuild it in daylight.',
       'Love you to the moon and back is our family saying, and it is still the compass behind every system I build. Make the work honest enough that Granny, Papa, Mom, and Dad would be proud to stand beside it.'
     ];
@@ -651,7 +651,7 @@
                 ? 'Poke the Box Again'
                 : step === 2
                   ? 'Keep Pulling the Cord'
-                  : 'Back to Red Tuttle';
+                  : 'Back to Red Tuttle Rd';
         }
         if (countSpan) {
           countSpan.textContent = (step + 1) + ' / ' + reflections.length;
@@ -724,11 +724,20 @@
     }
 
     if (lampHit) {
-      if (!lampHit.hasAttribute('role')) {
-        lampHit.setAttribute('role', 'button');
-      }
-      if (!lampHit.hasAttribute('tabindex')) {
-        lampHit.setAttribute('tabindex', '0');
+      var isNativeButton = lampHit.tagName === 'BUTTON';
+      if (!isNativeButton) {
+        if (!lampHit.hasAttribute('role')) {
+          lampHit.setAttribute('role', 'button');
+        }
+        if (!lampHit.hasAttribute('tabindex')) {
+          lampHit.setAttribute('tabindex', '0');
+        }
+        lampHit.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            cycleStreetlight();
+          }
+        });
       }
       if (!lampHit.hasAttribute('aria-label')) {
         lampHit.setAttribute(
@@ -739,12 +748,6 @@
       lampHit.style.cursor = 'pointer';
       lampHit.addEventListener('click', function () {
         cycleStreetlight();
-      });
-      lampHit.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          cycleStreetlight();
-        }
       });
     }
 
@@ -784,13 +787,23 @@
       });
     }
 
-    // Full-bleed HiDPI Red Tuttle starry night, Moon, receding road & Papa's streetlight canvas
+    // Transparent living atmospheric overlay layered cleanly over /images/red-tuttle-rd.jpg (1344x756)
     var spawnBurstMotes = null;
     var requestSkyFrame = null;
 
     if (skyCanvas && skyCanvas.getContext) {
       var sctx = skyCanvas.getContext('2d');
       if (sctx) {
+        var IMG_W = 1344;
+        var IMG_H = 756;
+        var MOON_U = 0.681;
+        var MOON_V = 0.172;
+        var LAMP_U = 0.736;
+        var LAMP_V = 0.362;
+        var POOL_U = 0.692;
+        var POOL_V = 0.768;
+
+        var photoEl = section ? section.querySelector('.red-tuttle-photo') : null;
         var cw = 1280;
         var ch = 760;
         var dpr = 1;
@@ -799,7 +812,7 @@
         var simTime = 0;
         var lastTs = 0;
 
-        // Deterministic PRNG so the Tennessee night sky is serene & consistent across resizes
+        // Deterministic PRNG for serene star glints & fireflies
         var seed = 19930516;
         function rand() {
           seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -807,54 +820,48 @@
         }
 
         var starColors = [
-          [248, 243, 230], // lunar cream
-          [248, 243, 230],
-          [214, 231, 255], // pale blue-white
-          [251, 214, 152], // warm amber star
-          [244, 210, 196]  // faint rose-gold
+          [255, 250, 238], // lunar cream
+          [222, 236, 255], // pale blue-white
+          [253, 224, 166], // warm starlight amber
+          [248, 220, 206]  // soft rose-gold
         ];
 
-        var stars = [];
-        for (var si = 0; si < 240; si++) {
+        // Twinkling sky glints in normalized artwork coordinates (upper sky above treeline, clear of Moon disc)
+        var skyGlints = [];
+        for (var si = 0; si < 56; si++) {
+          var su = 0.03 + rand() * 0.94;
+          var sv = 0.03 + rand() * 0.42;
+          // Skip right over the full Moon disc so stars never glint on top of the Moon
+          if (Math.hypot((su - MOON_U) * 1.77, sv - MOON_V) < 0.075) {
+            sv = 0.04 + rand() * 0.16;
+            su = 0.05 + rand() * 0.48;
+          }
           var isHero = si < 10;
-          var inBand = si >= 10 && si < 110;
-          var sx = rand();
-          var sy;
-          if (inBand) {
-            // Concentrate along gentle diagonal Milky Way band
-            var bandCenter = 0.68 - sx * 0.56;
-            sy = bandCenter + (rand() - 0.5) * 0.24 + (rand() - 0.5) * 0.14;
-          } else {
-            sy = rand() * 0.78;
-          }
-          if (sy < 0.02 || sy > 0.78) {
-            sy = rand() * 0.72;
-          }
-          stars.push({
-            x: sx,
-            y: sy,
-            r: isHero ? 1.5 + rand() * 1.1 : 0.45 + rand() * 1.05,
-            baseAlpha: isHero ? 0.78 + rand() * 0.2 : 0.24 + rand() * 0.55,
-            speed: 0.45 + rand() * 1.05,
+          skyGlints.push({
+            u: su,
+            v: sv,
+            r: isHero ? 1.35 + rand() * 0.85 : 0.65 + rand() * 0.75,
+            baseAlpha: isHero ? 0.62 + rand() * 0.25 : 0.25 + rand() * 0.38,
+            speed: 0.55 + rand() * 1.15,
             phase: rand() * Math.PI * 2,
-            depth: isHero ? 1.0 : 0.35 + rand() * 0.65,
             color: starColors[Math.floor(rand() * starColors.length)],
             hero: isHero
           });
         }
 
-        // Fireflies & warm sodium dust motes near the grass & light cone
+        // Slow golden fireflies & warm motes drifting around Papa's streetlight cone, fence & Tennessee grass
         var fireflies = [];
-        for (var fi = 0; fi < 22; fi++) {
+        for (var fi = 0; fi < 18; fi++) {
+          var inCone = fi < 8;
           fireflies.push({
-            x: 0.42 + rand() * 0.54,
-            y: 0.54 + rand() * 0.42,
-            vx: (rand() - 0.5) * 0.008,
-            vy: -0.003 - rand() * 0.006,
-            r: 1.1 + rand() * 1.6,
+            u: inCone ? LAMP_U - 0.09 + rand() * 0.16 : 0.44 + rand() * 0.48,
+            v: inCone ? LAMP_V + 0.06 + rand() * 0.40 : 0.54 + rand() * 0.36,
+            vu: (rand() - 0.5) * 0.006,
+            vv: -0.0025 - rand() * 0.0045,
+            r: 1.15 + rand() * 1.45,
             phase: rand() * Math.PI * 2,
-            pulseSpeed: 0.9 + rand() * 1.3,
-            inCone: fi < 9
+            pulseSpeed: 0.85 + rand() * 1.25,
+            inCone: inCone
           });
         }
 
@@ -863,29 +870,82 @@
           if (prefersReducedMotion) {
             return;
           }
-          for (var bi = 0; bi < 6; bi++) {
-            var angle = Math.PI * 0.25 + rand() * Math.PI * 0.5;
+          for (var bi = 0; bi < 8; bi++) {
+            var angle = Math.PI * 0.2 + rand() * Math.PI * 0.6;
             burstMotes.push({
-              x: lightState.lampScreenX + (rand() - 0.5) * 26,
-              y: lightState.lampScreenY + 10 + rand() * 28,
-              vx: Math.cos(angle) * (8 + rand() * 18) * (rand() > 0.5 ? 1 : -1),
-              vy: 14 + rand() * 26,
+              x: lightState.lampScreenX + (rand() - 0.5) * 20,
+              y: lightState.lampScreenY + 6 + rand() * 24,
+              vx: Math.cos(angle) * (10 + rand() * 22) * (rand() > 0.5 ? 1 : -1),
+              vy: 14 + rand() * 28,
               life: 1.0,
-              r: 1.2 + rand() * 1.5
+              r: 1.2 + rand() * 1.6
             });
           }
         };
 
         var meteor = {
           active: false,
-          cooldown: 4.5,
-          x: 0,
-          y: 0,
-          vx: 0,
-          vy: 0,
+          cooldown: 5.5,
+          u: 0,
+          v: 0,
+          vu: 0,
+          vv: 0,
           life: 0,
-          maxLife: 1.15
+          maxLife: 1.1
         };
+
+        function readObjectPosition(isNarrow) {
+          var fallbackX = isNarrow ? 0.72 : 0.68;
+          var fallbackY = isNarrow ? 0.35 : 0.5;
+          if (!photoEl || !window.getComputedStyle) {
+            return { x: fallbackX, y: fallbackY };
+          }
+          var raw = window.getComputedStyle(photoEl).objectPosition || '';
+          var parts = raw.trim().split(/\s+/);
+          if (parts.length < 2) {
+            return { x: fallbackX, y: fallbackY };
+          }
+          function parsePos(token, fb) {
+            if (token === 'left' || token === 'top') {
+              return 0;
+            }
+            if (token === 'center') {
+              return 0.5;
+            }
+            if (token === 'right' || token === 'bottom') {
+              return 1;
+            }
+            if (token.slice(-1) === '%') {
+              var pct = parseFloat(token);
+              if (!isNaN(pct)) {
+                return pct / 100;
+              }
+            }
+            return fb;
+          }
+          return {
+            x: parsePos(parts[0], fallbackX),
+            y: parsePos(parts[1], fallbackY)
+          };
+        }
+
+        function computeCoverTransform() {
+          var isNarrow = cw < 720;
+          var pos = readObjectPosition(isNarrow);
+          var scale = Math.max(cw / IMG_W, ch / IMG_H);
+          var drawnW = IMG_W * scale;
+          var drawnH = IMG_H * scale;
+          var offsetX = (cw - drawnW) * pos.x;
+          var offsetY = (ch - drawnH) * pos.y;
+          return {
+            isNarrow: isNarrow,
+            scale: scale,
+            drawnW: drawnW,
+            drawnH: drawnH,
+            offsetX: offsetX,
+            offsetY: offsetY
+          };
+        }
 
         function updateDawnTarget() {
           if (!section) {
@@ -916,99 +976,98 @@
           }
         }
 
+        function syncLampHotspot(lampX, lampY) {
+          if (!lampHit || lampHit.tagName !== 'BUTTON') {
+            return;
+          }
+          if (lampX > 0 && lampX < cw && lampY > 0 && lampY < ch) {
+            lampHit.style.left = lampX.toFixed(1) + 'px';
+            lampHit.style.right = 'auto';
+            lampHit.style.top = lampY.toFixed(1) + 'px';
+            lampHit.style.bottom = 'auto';
+            lampHit.style.transform = 'translate(-50%, -50%)';
+          }
+        }
+
         function drawSkyFrame(t, dt) {
-          var isNarrow = cw < 720;
-          var px = lightState.px;
-          var py = lightState.py;
+          var map = computeCoverTransform();
+          var isNarrow = map.isNarrow;
           var boost = lightState.boost;
           var surge = lightState.surge;
           var dawn = lightState.dawn;
-          var glowPower = 1 + boost * 0.36 + surge * 0.42;
+          var glowPower = 1 + boost * 0.65 + surge * 0.85;
 
-          // Anchor celestial composition above the first-viewport fold on both Desktop (1280x800) & Mobile (390x844)
-          var horizonY = isNarrow
-            ? Math.min(ch * 0.56, 520)
-            : Math.min(ch * 0.72, 575);
-          var skyH = Math.max(320, horizonY);
+          function toScreen(u, v) {
+            return {
+              x: map.offsetX + u * map.drawnW,
+              y: map.offsetY + v * map.drawnH
+            };
+          }
+
+          var moonPt = toScreen(MOON_U, MOON_V);
+          var lampPt = toScreen(LAMP_U, LAMP_V);
+          var poolPt = toScreen(POOL_U, POOL_V);
+
+          lightState.lampScreenX = lampPt.x;
+          lightState.lampScreenY = lampPt.y;
+          lightState.lampHitRadius = isNarrow ? 58 : 76;
+          syncLampHotspot(lampPt.x, lampPt.y);
 
           sctx.save();
           sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          // Fully transparent overlay so /images/red-tuttle-rd.jpg shines through untouched
+          sctx.clearRect(0, 0, cw, ch);
 
-          // 1. Deep Tennessee night sky gradient with subtle scroll-driven dawn glow at lower horizon
-          var skyGrad = sctx.createLinearGradient(0, 0, 0, ch);
-          skyGrad.addColorStop(0, '#04070f');
-          skyGrad.addColorStop(0.42, '#080e1c');
-          skyGrad.addColorStop(0.74, '#0f172a');
-          skyGrad.addColorStop(1, '#12151f');
-          sctx.fillStyle = skyGrad;
-          sctx.fillRect(0, 0, cw, ch);
-
+          // 1. Subtle scroll-driven dawn warmth rising along the lower horizon
           if (dawn > 0.01) {
-            var dawnGrad = sctx.createLinearGradient(0, ch * 0.45, 0, ch);
+            sctx.save();
+            sctx.globalCompositeOperation = 'screen';
+            var dawnGrad = sctx.createLinearGradient(0, ch * 0.52, 0, ch);
             dawnGrad.addColorStop(0, 'rgba(234, 138, 76, 0)');
-            dawnGrad.addColorStop(0.55, 'rgba(196, 102, 54, ' + (0.22 * dawn).toFixed(3) + ')');
-            dawnGrad.addColorStop(0.86, 'rgba(245, 176, 86, ' + (0.34 * dawn).toFixed(3) + ')');
-            dawnGrad.addColorStop(1, 'rgba(246, 226, 186, ' + (0.28 * dawn).toFixed(3) + ')');
+            dawnGrad.addColorStop(0.62, 'rgba(206, 118, 62, ' + (0.12 * dawn).toFixed(3) + ')');
+            dawnGrad.addColorStop(1, 'rgba(246, 198, 126, ' + (0.20 * dawn).toFixed(3) + ')');
             sctx.fillStyle = dawnGrad;
-            sctx.fillRect(0, ch * 0.42, cw, ch * 0.58);
+            sctx.fillRect(0, ch * 0.5, cw, ch * 0.5);
+            sctx.restore();
           }
 
-          // 2. Soft diagonal Milky Way celestial dust band across the above-the-fold sky
-          sctx.save();
-          var mwPoints = [
-            [0.14, 0.78, 0.28],
-            [0.36, 0.58, 0.30],
-            [0.58, 0.38, 0.28],
-            [0.80, 0.20, 0.24]
-          ];
-          for (var mi = 0; mi < mwPoints.length; mi++) {
-            var mx = cw * mwPoints[mi][0] + px * 5;
-            var my = skyH * mwPoints[mi][1] + py * 3;
-            var mr = Math.max(cw, skyH) * mwPoints[mi][2];
-            var mg = sctx.createRadialGradient(mx, my, 0, mx, my, mr);
-            mg.addColorStop(0, 'rgba(182, 198, 232, 0.068)');
-            mg.addColorStop(0.45, 'rgba(130, 146, 196, 0.034)');
-            mg.addColorStop(1, 'rgba(10, 14, 24, 0)');
-            sctx.fillStyle = mg;
-            sctx.fillRect(0, 0, cw, skyH + 80);
-          }
-          sctx.restore();
-
-          // 3. Multi-temperature starfield with calm organic twinkling
-          var starLimit = isNarrow ? 150 : stars.length;
-          for (var i = 0; i < starLimit; i++) {
-            var st = stars[i];
-            var x = st.x * cw + px * 8 * st.depth;
-            var y = (st.y / 0.78) * (skyH * 0.96) + py * 5 * st.depth;
+          // 2. Delicate twinkling star glints in the upper sky
+          var glintLimit = isNarrow ? 34 : skyGlints.length;
+          for (var i = 0; i < glintLimit; i++) {
+            var st = skyGlints[i];
+            var pt = toScreen(st.u, st.v);
+            if (pt.x < -10 || pt.x > cw + 10 || pt.y < -10 || pt.y > ch + 10) {
+              continue;
+            }
             var tw = prefersReducedMotion
-              ? 1
-              : 0.64 + 0.36 * Math.sin(t * st.speed + st.phase);
-            var alpha = st.baseAlpha * tw * (1 - dawn * 0.35);
-            if (alpha <= 0.02) {
+              ? 0.45
+              : Math.pow(0.5 + 0.5 * Math.sin(t * st.speed + st.phase), 2);
+            var alpha = st.baseAlpha * tw * (1 - dawn * 0.4);
+            if (alpha <= 0.03) {
               continue;
             }
             var c = st.color;
             sctx.fillStyle =
               'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + alpha.toFixed(3) + ')';
             sctx.beginPath();
-            sctx.arc(x, y, st.r, 0, Math.PI * 2);
+            sctx.arc(pt.x, pt.y, st.r, 0, Math.PI * 2);
             sctx.fill();
 
-            if (st.hero && alpha > 0.55) {
-              var arm = st.r * (2.6 + tw * 1.4);
+            if (st.hero && alpha > 0.35) {
+              var arm = st.r * (2.8 + tw * 2.2);
               sctx.strokeStyle =
-                'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (alpha * 0.42).toFixed(3) + ')';
-              sctx.lineWidth = 0.7;
+                'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (alpha * 0.55).toFixed(3) + ')';
+              sctx.lineWidth = 0.75;
               sctx.beginPath();
-              sctx.moveTo(x - arm, y);
-              sctx.lineTo(x + arm, y);
-              sctx.moveTo(x, y - arm);
-              sctx.lineTo(x, y + arm);
+              sctx.moveTo(pt.x - arm, pt.y);
+              sctx.lineTo(pt.x + arm, pt.y);
+              sctx.moveTo(pt.x, pt.y - arm);
+              sctx.lineTo(pt.x, pt.y + arm);
               sctx.stroke();
             }
           }
 
-          // 4. Occasional slow, graceful shooting star
+          // 3. Rare slow, graceful shooting star across the upper night sky
           if (!prefersReducedMotion) {
             if (!meteor.active) {
               meteor.cooldown -= dt;
@@ -1016,11 +1075,11 @@
                 meteor.active = true;
                 meteor.life = 0;
                 meteor.maxLife = 1.05 + Math.random() * 0.45;
-                meteor.x = cw * (0.28 + Math.random() * 0.48);
-                meteor.y = skyH * (0.08 + Math.random() * 0.28);
-                meteor.vx = (190 + Math.random() * 110) * (Math.random() > 0.35 ? -1 : 1);
-                meteor.vy = 65 + Math.random() * 55;
-                meteor.cooldown = 7.5 + Math.random() * 6.5;
+                meteor.u = 0.32 + Math.random() * 0.44;
+                meteor.v = 0.05 + Math.random() * 0.16;
+                meteor.vu = (0.14 + Math.random() * 0.08) * (Math.random() > 0.3 ? -1 : 1);
+                meteor.vv = 0.06 + Math.random() * 0.05;
+                meteor.cooldown = 8.5 + Math.random() * 6.5;
               }
             } else {
               meteor.life += dt;
@@ -1028,397 +1087,179 @@
               if (mp >= 1) {
                 meteor.active = false;
               } else {
-                var headX = meteor.x + meteor.vx * meteor.life;
-                var headY = meteor.y + meteor.vy * meteor.life;
-                var tailLen = 0.16;
-                var tailX = headX - meteor.vx * tailLen;
-                var tailY = headY - meteor.vy * tailLen;
+                var head = toScreen(
+                  meteor.u + meteor.vu * meteor.life,
+                  meteor.v + meteor.vv * meteor.life
+                );
+                var tail = toScreen(
+                  meteor.u + meteor.vu * Math.max(0, meteor.life - 0.16),
+                  meteor.v + meteor.vv * Math.max(0, meteor.life - 0.16)
+                );
                 var fade = Math.sin(mp * Math.PI);
-                var mGrad = sctx.createLinearGradient(headX, headY, tailX, tailY);
-                mGrad.addColorStop(0, 'rgba(255, 250, 236, ' + (0.85 * fade).toFixed(3) + ')');
-                mGrad.addColorStop(0.35, 'rgba(251, 211, 141, ' + (0.45 * fade).toFixed(3) + ')');
+                var mGrad = sctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+                mGrad.addColorStop(0, 'rgba(255, 251, 240, ' + (0.85 * fade).toFixed(3) + ')');
+                mGrad.addColorStop(0.38, 'rgba(251, 211, 141, ' + (0.42 * fade).toFixed(3) + ')');
                 mGrad.addColorStop(1, 'rgba(251, 211, 141, 0)');
                 sctx.strokeStyle = mGrad;
                 sctx.lineWidth = 1.4;
                 sctx.lineCap = 'round';
                 sctx.beginPath();
-                sctx.moveTo(headX, headY);
-                sctx.lineTo(tailX, tailY);
+                sctx.moveTo(head.x, head.y);
+                sctx.lineTo(tail.x, tail.y);
                 sctx.stroke();
               }
             }
           }
 
-          // 5. Luminous Moon ("love you to the moon and back") with soft halo & maria detail
-          var moonX = cw * (isNarrow ? 0.82 : 0.82) + px * 4.5;
-          var moonY = (isNarrow ? Math.min(ch * 0.13, 118) : Math.min(ch * 0.18, 142)) + py * 3.0;
-          var moonR = isNarrow ? 26 : Math.min(44, Math.max(32, cw * 0.031));
-          var haloBreath = prefersReducedMotion ? 1 : 1 + 0.03 * Math.sin(t * 0.6);
-
-          var moonHalo = sctx.createRadialGradient(
-            moonX,
-            moonY,
-            moonR * 0.68,
-            moonX,
-            moonY,
-            moonR * 5.4 * haloBreath
-          );
-          moonHalo.addColorStop(0, 'rgba(255, 250, 236, 0.36)');
-          moonHalo.addColorStop(0.24, 'rgba(246, 236, 216, 0.16)');
-          moonHalo.addColorStop(0.58, 'rgba(184, 200, 228, 0.055)');
-          moonHalo.addColorStop(1, 'rgba(8, 14, 28, 0)');
-          sctx.fillStyle = moonHalo;
-          sctx.beginPath();
-          sctx.arc(moonX, moonY, moonR * 5.4 * haloBreath, 0, Math.PI * 2);
-          sctx.fill();
-
+          // 4. Soft breathing pearlescent aura around the real full Moon in the artwork
           sctx.save();
-          sctx.beginPath();
-          sctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-          sctx.clip();
-
-          var discGrad = sctx.createRadialGradient(
-            moonX - moonR * 0.25,
-            moonY - moonR * 0.28,
-            moonR * 0.1,
-            moonX,
-            moonY,
-            moonR * 1.12
+          sctx.globalCompositeOperation = 'screen';
+          var moonBreath = prefersReducedMotion ? 1 : 1 + 0.045 * Math.sin(t * 0.65);
+          var moonAuraR = 135 * map.scale * moonBreath;
+          var moonAura = sctx.createRadialGradient(
+            moonPt.x,
+            moonPt.y,
+            24 * map.scale,
+            moonPt.x,
+            moonPt.y,
+            moonAuraR
           );
-          discGrad.addColorStop(0, '#fffef9');
-          discGrad.addColorStop(0.68, '#f8f0df');
-          discGrad.addColorStop(1, '#dfd2b8');
-          sctx.fillStyle = discGrad;
-          sctx.fillRect(moonX - moonR, moonY - moonR, moonR * 2, moonR * 2);
-
-          // Subtle painterly lunar maria
-          var maria = [
-            [-0.26, -0.14, 0.26, 0.20, 0.13],
-            [0.14, -0.22, 0.24, 0.18, 0.11],
-            [0.24, 0.12, 0.22, 0.25, 0.12],
-            [-0.10, 0.26, 0.28, 0.16, 0.09],
-            [-0.36, 0.14, 0.15, 0.14, 0.08]
-          ];
-          for (var k = 0; k < maria.length; k++) {
-            var m = maria[k];
-            sctx.fillStyle = 'rgba(154, 144, 126, ' + m[4] + ')';
-            sctx.beginPath();
-            sctx.ellipse(
-              moonX + m[0] * moonR,
-              moonY + m[1] * moonR,
-              m[2] * moonR,
-              m[3] * moonR,
-              0.3,
-              0,
-              Math.PI * 2
-            );
-            sctx.fill();
-          }
-          sctx.restore();
-
-          // 6. Layered Tennessee ridges & dark treeline silhouette
-          // Distant smoky ridge
-          sctx.fillStyle = '#0d1423';
+          moonAura.addColorStop(0, 'rgba(255, 248, 232, 0.14)');
+          moonAura.addColorStop(0.35, 'rgba(232, 224, 206, 0.065)');
+          moonAura.addColorStop(1, 'rgba(180, 196, 224, 0)');
+          sctx.fillStyle = moonAura;
           sctx.beginPath();
-          sctx.moveTo(0, ch);
-          sctx.lineTo(0, horizonY - 12);
-          for (var rx = 0; rx <= cw + 40; rx += 40) {
-            var rn = rx / cw;
-            var ry =
-              horizonY -
-              14 -
-              Math.sin(rn * Math.PI * 2.1 + 0.4) * 18 -
-              Math.sin(rn * Math.PI * 5.2) * 7 +
-              py * 1.5;
-            sctx.lineTo(rx, ry);
-          }
-          sctx.lineTo(cw, ch);
-          sctx.closePath();
+          sctx.arc(moonPt.x, moonPt.y, moonAuraR, 0, Math.PI * 2);
           sctx.fill();
 
-          // Near dark pine/oak treeline
-          sctx.fillStyle = '#070b13';
-          sctx.beginPath();
-          sctx.moveTo(0, ch);
-          sctx.lineTo(0, horizonY + 8);
-          for (var tx = 0; tx <= cw + 14; tx += 14) {
-            var tn = tx / cw;
-            var roadGap = Math.exp(-Math.pow((tn - (isNarrow ? 0.64 : 0.68)) / 0.11, 2));
-            var treeBump =
-              (Math.sin(tx * 0.09) * 6 + Math.cos(tx * 0.23) * 4 + 10) * (1 - roadGap * 0.85);
-            sctx.lineTo(tx, horizonY + 12 - treeBump + py * 2.2);
-          }
-          sctx.lineTo(cw, ch);
-          sctx.closePath();
-          sctx.fill();
-
-          // 7. Ground & receding Red Tuttle country road (framed above the fold, sweeping seamlessly to ch)
-          var roadTopY = horizonY + 10;
-          var vanishX = cw * (isNarrow ? 0.64 : 0.68) + px * 2;
-          var roadSpanH = Math.max(180, ch - roadTopY);
-          var refPoolY = isNarrow
-            ? Math.min(ch * 0.64, 608)
-            : Math.min(ch * 0.82, 668);
-          var poolFrac = Math.max(0.25, (refPoolY - roadTopY) / roadSpanH);
-          var roadHalfAtPool = isNarrow ? cw * 0.36 : cw * 0.26;
-          var roadLeftBottom = vanishX - roadHalfAtPool / poolFrac * 1.05;
-          var roadRightBottom = vanishX + roadHalfAtPool / poolFrac * 0.92;
-
-          // Dark country field ground
-          var fieldGrad = sctx.createLinearGradient(0, roadTopY, 0, ch);
-          fieldGrad.addColorStop(0, '#070a11');
-          fieldGrad.addColorStop(1, '#0c0f16');
-          sctx.fillStyle = fieldGrad;
-          sctx.fillRect(0, roadTopY, cw, ch - roadTopY);
-
-          // Receding country asphalt
-          var roadGrad = sctx.createLinearGradient(vanishX, roadTopY, vanishX, ch);
-          roadGrad.addColorStop(0, '#101521');
-          roadGrad.addColorStop(0.45, '#151a25');
-          roadGrad.addColorStop(1, '#1a1f2b');
-          sctx.fillStyle = roadGrad;
-          sctx.beginPath();
-          sctx.moveTo(vanishX - 4, roadTopY);
-          sctx.lineTo(vanishX + 5, roadTopY);
-          sctx.lineTo(roadRightBottom, ch);
-          sctx.lineTo(roadLeftBottom, ch);
-          sctx.closePath();
-          sctx.fill();
-
-          // Subtle worn centerline receding toward horizon
-          sctx.strokeStyle = 'rgba(245, 176, 65, 0.16)';
-          sctx.lineWidth = 1.4;
-          sctx.setLineDash([7, 11]);
-          sctx.beginPath();
-          sctx.moveTo(vanishX + 0.5, roadTopY + 4);
-          sctx.lineTo((roadLeftBottom + roadRightBottom) * 0.5, ch);
-          sctx.stroke();
-          sctx.setLineDash([]);
-
-          // Roadside wooden fence posts receding on the left edge of Red Tuttle
-          sctx.fillStyle = '#0e131e';
-          var fenceBottomY = Math.min(ch, refPoolY + 95);
-          for (var fp = 1; fp <= 6; fp++) {
-            var ft = Math.pow(fp / 6.3, 1.8);
-            var fpy = roadTopY + (fenceBottomY - roadTopY) * ft;
-            var fRatio = (fpy - roadTopY) / roadSpanH;
-            var fpx = vanishX - 10 + (roadLeftBottom - vanishX - 14) * fRatio;
-            var fph = 5 + ft * 24;
-            var fpw = 1.5 + ft * 2.8;
-            sctx.fillRect(fpx - fpw * 0.5, fpy - fph, fpw, fph);
-          }
-
-          // 8. Papa's lone wooden utility pole & sodium-vapor amber streetlight (framed cleanly above the fold)
-          var poleBaseX = cw * (isNarrow ? 0.88 : 0.82) + px * 3;
-          var poleTopY = isNarrow
-            ? Math.min(ch * 0.30, 298)
-            : Math.min(ch * 0.37, 304);
-          var armReach = isNarrow
-            ? Math.min(68, cw * 0.17)
-            : Math.min(108, cw * 0.082);
-          var lampX = poleBaseX - armReach;
-          var lampY = isNarrow
-            ? Math.min(ch * 0.33, 322)
-            : Math.min(ch * 0.40, 328);
-          var poolY = refPoolY;
-          var poleBaseY = isNarrow
-            ? Math.min(ch * 0.68, poolY + 34)
-            : Math.min(ch * 0.86, poolY + 32);
-
-          lightState.lampScreenX = lampX;
-          lightState.lampScreenY = lampY;
-          lightState.lampHitRadius = isNarrow ? 68 : 88;
-
-          // Warm golden light pool reflected onto the dark asphalt road below
-          var poolRx = (isNarrow ? 120 : 220) * (0.94 + boost * 0.16 + surge * 0.12);
-          var poolRy = (isNarrow ? 30 : 48) * (0.95 + boost * 0.12);
-          var poolGrad = sctx.createRadialGradient(
-            lampX - 8,
-            poolY,
-            6,
-            lampX - 8,
-            poolY,
-            poolRx
+          // 5. Papa's sodium-vapor streetlight living halo, volumetric cone & warm asphalt bloom
+          var flicker = prefersReducedMotion
+            ? 1
+            : 0.96 + 0.04 * Math.sin(t * 2.4 + Math.sin(t * 1.15));
+          var bulbR = (isNarrow ? 88 : 112) * map.scale * (0.95 + boost * 0.28 + surge * 0.35) * flicker;
+          var bulbGrad = sctx.createRadialGradient(
+            lampPt.x,
+            lampPt.y,
+            2,
+            lampPt.x,
+            lampPt.y,
+            bulbR
           );
-          poolGrad.addColorStop(
+          bulbGrad.addColorStop(
             0,
-            'rgba(255, 214, 128, ' + Math.min(0.48, 0.27 * glowPower).toFixed(3) + ')'
+            'rgba(255, 249, 226, ' + Math.min(0.72, 0.28 * glowPower).toFixed(3) + ')'
           );
-          poolGrad.addColorStop(
-            0.42,
-            'rgba(245, 158, 11, ' + Math.min(0.28, 0.15 * glowPower).toFixed(3) + ')'
+          bulbGrad.addColorStop(
+            0.22,
+            'rgba(251, 191, 36, ' + Math.min(0.52, 0.20 * glowPower).toFixed(3) + ')'
           );
-          poolGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
-          sctx.save();
-          sctx.translate(lampX - 8, poolY);
-          sctx.scale(1, poolRy / poolRx);
-          sctx.fillStyle = poolGrad;
+          bulbGrad.addColorStop(
+            0.58,
+            'rgba(245, 158, 11, ' + Math.min(0.24, 0.095 * glowPower).toFixed(3) + ')'
+          );
+          bulbGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          sctx.fillStyle = bulbGrad;
           sctx.beginPath();
-          sctx.arc(0, 0, poolRx, 0, Math.PI * 2);
+          sctx.arc(lampPt.x, lampPt.y, bulbR, 0, Math.PI * 2);
           sctx.fill();
-          sctx.restore();
 
-          // Volumetric multi-layered sodium-vapor amber cone
-          var coneBottomY = Math.min(ch, poolY + (isNarrow ? 76 : 84));
-          var coneHalfSpread = (isNarrow ? 130 : 230) * (1 + boost * 0.12 + surge * 0.08);
-          var coneGrad = sctx.createLinearGradient(lampX, lampY, lampX, coneBottomY);
-          coneGrad.addColorStop(
-            0,
-            'rgba(255, 224, 146, ' + Math.min(0.56, 0.32 * glowPower).toFixed(3) + ')'
-          );
-          coneGrad.addColorStop(
-            0.28,
-            'rgba(245, 176, 65, ' + Math.min(0.32, 0.17 * glowPower).toFixed(3) + ')'
-          );
-          coneGrad.addColorStop(
-            0.72,
-            'rgba(217, 119, 6, ' + Math.min(0.14, 0.072 * glowPower).toFixed(3) + ')'
-          );
+          // Volumetric sodium-amber cone spilling down from Papa's real bulb onto Red Tuttle Rd
+          var coneBottomY = poolPt.y + 72 * map.scale;
+          var coneSpreadL = 175 * map.scale * (1 + boost * 0.14 + surge * 0.1);
+          var coneSpreadR = 135 * map.scale * (1 + boost * 0.14 + surge * 0.1);
+          var coneAlphaBase = (0.11 + boost * 0.14 + surge * 0.16) * flicker;
+          var coneGrad = sctx.createLinearGradient(lampPt.x, lampPt.y, poolPt.x, coneBottomY);
+          coneGrad.addColorStop(0, 'rgba(255, 232, 162, ' + Math.min(0.45, coneAlphaBase * 1.45).toFixed(3) + ')');
+          coneGrad.addColorStop(0.38, 'rgba(245, 176, 65, ' + Math.min(0.28, coneAlphaBase * 0.85).toFixed(3) + ')');
+          coneGrad.addColorStop(0.78, 'rgba(217, 119, 6, ' + Math.min(0.14, coneAlphaBase * 0.38).toFixed(3) + ')');
           coneGrad.addColorStop(1, 'rgba(217, 119, 6, 0)');
           sctx.fillStyle = coneGrad;
           sctx.beginPath();
-          sctx.moveTo(lampX - 8, lampY + 2);
-          sctx.lineTo(lampX + 8, lampY + 2);
-          sctx.lineTo(lampX + coneHalfSpread, coneBottomY);
-          sctx.lineTo(lampX - coneHalfSpread * 1.12, coneBottomY);
+          sctx.moveTo(lampPt.x - 8 * map.scale, lampPt.y + 2);
+          sctx.lineTo(lampPt.x + 8 * map.scale, lampPt.y + 2);
+          sctx.lineTo(poolPt.x + coneSpreadR, coneBottomY);
+          sctx.lineTo(poolPt.x - coneSpreadL, coneBottomY);
           sctx.closePath();
           sctx.fill();
 
-          // Inner tighter warm beam core
-          var innerBottomY = Math.min(ch, poolY + 46);
-          var innerGrad = sctx.createLinearGradient(lampX, lampY, lampX, innerBottomY);
-          innerGrad.addColorStop(
-            0,
-            'rgba(255, 244, 206, ' + Math.min(0.66, 0.38 * glowPower).toFixed(3) + ')'
-          );
-          innerGrad.addColorStop(
-            0.48,
-            'rgba(251, 191, 36, ' + Math.min(0.24, 0.12 * glowPower).toFixed(3) + ')'
-          );
-          innerGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
-          sctx.fillStyle = innerGrad;
-          sctx.beginPath();
-          sctx.moveTo(lampX - 4, lampY + 2);
-          sctx.lineTo(lampX + 4, lampY + 2);
-          sctx.lineTo(lampX + coneHalfSpread * 0.48, innerBottomY);
-          sctx.lineTo(lampX - coneHalfSpread * 0.54, innerBottomY);
-          sctx.closePath();
-          sctx.fill();
+          // Extra warm amber shimmer on the asphalt pool when boosted / pulsed
+          if (boost > 0.02 || surge > 0.02) {
+            var poolRx = 185 * map.scale * (1 + boost * 0.12);
+            var poolRy = 42 * map.scale;
+            var poolAlpha = Math.min(0.32, (boost * 0.14 + surge * 0.2) * flicker);
+            var poolGrad = sctx.createRadialGradient(poolPt.x, poolPt.y, 4, poolPt.x, poolPt.y, poolRx);
+            poolGrad.addColorStop(0, 'rgba(255, 214, 130, ' + poolAlpha.toFixed(3) + ')');
+            poolGrad.addColorStop(0.5, 'rgba(245, 158, 11, ' + (poolAlpha * 0.45).toFixed(3) + ')');
+            poolGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+            sctx.save();
+            sctx.translate(poolPt.x, poolPt.y);
+            sctx.scale(1, poolRy / poolRx);
+            sctx.fillStyle = poolGrad;
+            sctx.beginPath();
+            sctx.arc(0, 0, poolRx, 0, Math.PI * 2);
+            sctx.fill();
+            sctx.restore();
+          }
 
-          // Wooden utility pole & curved luminaire arm
-          sctx.fillStyle = '#1b1714';
-          sctx.beginPath();
-          sctx.moveTo(poleBaseX - 5.5, poleBaseY);
-          sctx.lineTo(poleBaseX + 5.5, poleBaseY);
-          sctx.lineTo(poleBaseX + 3.2, poleTopY);
-          sctx.lineTo(poleBaseX - 3.2, poleTopY);
-          sctx.closePath();
-          sctx.fill();
-
-          // Warm amber rim light on the road-facing edge of the wooden pole
-          sctx.strokeStyle =
-            'rgba(251, 191, 36, ' + Math.min(0.56, 0.30 * glowPower).toFixed(3) + ')';
-          sctx.lineWidth = 1.2;
-          sctx.beginPath();
-          sctx.moveTo(poleBaseX - 3.4, poleTopY + 14);
-          sctx.lineTo(poleBaseX - 5.2, poleBaseY - 10);
-          sctx.stroke();
-
-          // Curved metal gooseneck luminaire arm
-          sctx.strokeStyle = '#2b3242';
-          sctx.lineWidth = 3;
-          sctx.lineCap = 'round';
-          sctx.beginPath();
-          sctx.moveTo(poleBaseX - 2, poleTopY + 20);
-          sctx.quadraticCurveTo(
-            poleBaseX - armReach * 0.45,
-            poleTopY - 4,
-            lampX + 6,
-            lampY - 3
-          );
-          sctx.stroke();
-
-          // Lamp hood
-          sctx.fillStyle = '#252c3b';
-          sctx.beginPath();
-          sctx.ellipse(lampX, lampY - 2, 14, 5, 0, Math.PI, Math.PI * 2);
-          sctx.fill();
-
-          // Glowing sodium-vapor bulb halo & core
-          var flicker = prefersReducedMotion
-            ? 1
-            : 0.96 + 0.04 * Math.sin(t * 2.7 + Math.sin(t * 1.1));
-          var bulbHaloR = (isNarrow ? 64 : 96) * glowPower * flicker;
-          var bulbHalo = sctx.createRadialGradient(lampX, lampY + 2, 2, lampX, lampY + 2, bulbHaloR);
-          bulbHalo.addColorStop(0, 'rgba(255, 251, 235, 0.96)');
-          bulbHalo.addColorStop(0.14, 'rgba(251, 191, 36, ' + Math.min(0.76, 0.48 * glowPower).toFixed(3) + ')');
-          bulbHalo.addColorStop(0.45, 'rgba(245, 158, 11, ' + Math.min(0.28, 0.17 * glowPower).toFixed(3) + ')');
-          bulbHalo.addColorStop(1, 'rgba(245, 158, 11, 0)');
-          sctx.fillStyle = bulbHalo;
-          sctx.beginPath();
-          sctx.arc(lampX, lampY + 2, bulbHaloR, 0, Math.PI * 2);
-          sctx.fill();
-
-          sctx.fillStyle = '#fffbeb';
-          sctx.beginPath();
-          sctx.ellipse(lampX, lampY + 1, 7.5, 4.2, 0, 0, Math.PI * 2);
-          sctx.fill();
-
-          // 9. Slow drifting golden fireflies & warm motes inside the cone & roadside grass (above the fold)
-          var ffLimit = isNarrow ? 12 : fireflies.length;
-          var ffTop = lampY + 22;
-          var ffSpan = Math.max(140, coneBottomY - ffTop);
+          // 6. Slow golden fireflies & warm motes drifting through Papa's light cone & Tennessee grass
+          var ffLimit = isNarrow ? 11 : fireflies.length;
           for (var j = 0; j < ffLimit; j++) {
             var ff = fireflies[j];
             if (!prefersReducedMotion) {
-              ff.x += (ff.vx + Math.sin(t * 0.7 + ff.phase) * 0.004) * dt;
-              ff.y += (ff.vy + Math.cos(t * 0.6 + ff.phase) * 0.003) * dt;
-              if (ff.y < 0.48) {
-                ff.y = 0.96;
+              ff.u += (ff.vu + Math.sin(t * 0.65 + ff.phase) * 0.0025) * dt;
+              ff.v += (ff.vv + Math.cos(t * 0.55 + ff.phase) * 0.002) * dt;
+              if (ff.v < (ff.inCone ? LAMP_V + 0.02 : 0.48)) {
+                ff.v = 0.88;
               }
-              if (ff.x < 0.35) {
-                ff.x = 0.94;
-              } else if (ff.x > 0.96) {
-                ff.x = 0.40;
+              if (ff.u < 0.40) {
+                ff.u = 0.90;
+              } else if (ff.u > 0.94) {
+                ff.u = 0.46;
               }
             }
-            var fx = ff.inCone
-              ? lampX + (ff.x - 0.68) * (isNarrow ? 210 : 360)
-              : ff.x * cw;
-            var fy = ffTop + ((ff.y - 0.48) / 0.48) * ffSpan;
+            var fp = toScreen(ff.u, ff.v);
+            if (fp.x < -12 || fp.x > cw + 12 || fp.y < -12 || fp.y > ch + 12) {
+              continue;
+            }
             var fpulse = prefersReducedMotion
-              ? 0.55
-              : Math.max(0, 0.25 + 0.75 * Math.sin(t * ff.pulseSpeed + ff.phase));
-            var fAlpha = fpulse * (ff.inCone ? 0.54 * glowPower : 0.44);
+              ? 0.48
+              : Math.max(0, 0.2 + 0.8 * Math.sin(t * ff.pulseSpeed + ff.phase));
+            var fAlpha = fpulse * (ff.inCone ? 0.50 * Math.min(1.5, glowPower) : 0.42);
             if (fAlpha <= 0.04) {
               continue;
             }
-            var fg = sctx.createRadialGradient(fx, fy, 0, fx, fy, ff.r * 3.8);
-            fg.addColorStop(0, 'rgba(255, 244, 198, ' + Math.min(0.9, fAlpha).toFixed(3) + ')');
-            fg.addColorStop(0.45, 'rgba(251, 191, 36, ' + (fAlpha * 0.45).toFixed(3) + ')');
+            var fr = ff.r * 3.8;
+            var fg = sctx.createRadialGradient(fp.x, fp.y, 0, fp.x, fp.y, fr);
+            fg.addColorStop(0, 'rgba(255, 245, 202, ' + Math.min(0.92, fAlpha).toFixed(3) + ')');
+            fg.addColorStop(0.42, 'rgba(251, 191, 36, ' + (fAlpha * 0.45).toFixed(3) + ')');
             fg.addColorStop(1, 'rgba(251, 191, 36, 0)');
             sctx.fillStyle = fg;
             sctx.beginPath();
-            sctx.arc(fx, fy, ff.r * 3.8, 0, Math.PI * 2);
+            sctx.arc(fp.x, fp.y, fr, 0, Math.PI * 2);
             sctx.fill();
           }
 
-          // Burst motes when Papa's switch is pulled
+          // Burst golden motes released when Papa's switch or streetlight is clicked
           for (var bm = burstMotes.length - 1; bm >= 0; bm--) {
             var mote = burstMotes[bm];
             mote.x += mote.vx * dt;
             mote.y += mote.vy * dt;
-            mote.life -= dt * 0.85;
+            mote.life -= dt * 0.82;
             if (mote.life <= 0) {
               burstMotes.splice(bm, 1);
               continue;
             }
-            sctx.fillStyle = 'rgba(255, 236, 179, ' + (mote.life * 0.75).toFixed(3) + ')';
+            var mg = sctx.createRadialGradient(mote.x, mote.y, 0, mote.x, mote.y, mote.r * 3.5);
+            mg.addColorStop(0, 'rgba(255, 246, 208, ' + (mote.life * 0.88).toFixed(3) + ')');
+            mg.addColorStop(0.5, 'rgba(251, 191, 36, ' + (mote.life * 0.4).toFixed(3) + ')');
+            mg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            sctx.fillStyle = mg;
             sctx.beginPath();
-            sctx.arc(mote.x, mote.y, mote.r, 0, Math.PI * 2);
+            sctx.arc(mote.x, mote.y, mote.r * 3.5, 0, Math.PI * 2);
             sctx.fill();
           }
 
+          sctx.restore();
           sctx.restore();
         }
 

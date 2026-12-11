@@ -97,11 +97,11 @@ pub fn render_path_page() -> Markup {
     html! {
         div class="wrap portrait-wrap path-page" {
             header class="path-header" {
-                p class="portrait-index" { "CAREER & LIFE PATH · RED TUTTLE TO 3M" }
+                p class="portrait-index" { "CAREER & LIFE PATH · RED TUTTLE RD TO 3M" }
                 h1 { "Every step taught me how to take the next one." }
                 div class="portrait-deck" {
                     p {
-                        "Each job became part of one climb. I carried Red Tuttle into Taco Bell, service leadership into the laboratory, nanomaterial discipline into chemical manufacturing, and operator trust into every engineering system after that."
+                        "Each job became part of one climb. I carried Red Tuttle Rd into Taco Bell, service leadership into the laboratory, nanomaterial discipline into chemical manufacturing, and operator trust into every engineering system after that."
                     }
                 }
             }
@@ -110,7 +110,7 @@ pub fn render_path_page() -> Markup {
                 p class="portrait-index" { "The ladder" }
                 h2 id="path-ladder-heading" { "The $1 million at 3M began long before I joined 3M." }
                 p {
-                    "It began in a humble farm home on Red Tuttle, moved through the Taco Bell line and the Valspar laboratory, gained scientific rigor at Western Kentucky University, learned floor partnership at Soudal, and deepened through formulation and HAZMAT command at Gold Eagle. By the time I led PPU improvements at 3M, every earlier rung was already in the room with me."
+                    "It began in a humble farm home on Red Tuttle Rd, moved through the Taco Bell line and the Valspar laboratory, gained scientific rigor at Western Kentucky University, learned floor partnership at Soudal, and deepened through formulation and HAZMAT command at Gold Eagle. By the time I led PPU improvements at 3M, every earlier rung was already in the room with me."
                 }
             }
 
@@ -119,12 +119,12 @@ pub fn render_path_page() -> Markup {
                 article class="path-chapter" {
                     div class="path-rung-meta" {
                         span class="path-rung-number" aria-hidden="true" { "01" }
-                        p class="path-years" { "Foundation · Red Tuttle, TN" }
+                        p class="path-years" { "Foundation · Red Tuttle Rd, TN" }
                     }
                     div class="path-chapter-copy" {
-                        h2 { "Red Tuttle taught me to respect the person closest to the work" }
+                        h2 { "Red Tuttle Rd taught me to respect the person closest to the work" }
                         p {
-                            "I grew up in a humble farm home on Red Tuttle, a dark country road in Tennessee where Papa paid out of his own pocket to put up a streetlight so his grandsons would be safe walking in the dark. Real care did not make speeches about safety. It turned a light on so you could see the road yourself."
+                            "I grew up in a humble farm home on Red Tuttle Rd, a dark country road in Tennessee where Papa paid out of his own pocket to put up a streetlight so his grandsons would be safe walking in the dark. Real care did not make speeches about safety. It turned a light on so you could see the road yourself."
                         }
                         p {
                             "Practical work mattered there, and every person doing it was visible. I learned that every useful task carries dignity, that the people carrying the work see what outsiders miss, and that trust begins when I am willing to work beside them."

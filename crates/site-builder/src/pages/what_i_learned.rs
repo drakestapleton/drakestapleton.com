@@ -35,7 +35,7 @@ pub fn render_what_i_learned_page() -> Markup {
                     }
                     li {
                         strong { "Respect the Person Closest to the Work: " }
-                        "From Red Tuttle to the Taco Bell line, from Soudal to 3M, the operators doing the work every day spot drift long before a dashboard does. Show up, carry the work beside them, and listen."
+                        "From Red Tuttle Rd to the Taco Bell line, from Soudal to 3M, the operators doing the work every day spot drift long before a dashboard does. Show up, carry the work beside them, and listen."
                     }
                     li {
                         strong { "Cut Out Hidden Layers and Unneeded Tax: " }
@@ -43,7 +43,7 @@ pub fn render_what_i_learned_page() -> Markup {
                     }
                     li {
                         strong { "Leave the Light On for the Next Person: " }
-                        "Papa paid to put a streetlight on Red Tuttle so his grandsons could walk safely in the dark. Mom and Dad gave everything they had so I could climb. Gratitude moves forward: protect the team, share what works, and leave solid ground for whoever walks the road next."
+                        "Papa paid to put a streetlight on Red Tuttle Rd so his grandsons could walk safely in the dark. Mom and Dad gave everything they had so I could climb. Gratitude moves forward: protect the team, share what works, and leave solid ground for whoever walks the road next."
                     }
                 }
             }

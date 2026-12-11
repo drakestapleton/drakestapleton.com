@@ -121,10 +121,14 @@ const SITEMAP_ROUTES: [&str; 28] = [
     "/works/research",
 ];
 
-const REQUIRED_REFERENCED_ASSETS: [&str; 11] = [
+const REQUIRED_REFERENCED_ASSETS: [&str; 15] = [
+    "/images/red-tuttle-rd.jpg",
     "/images/drake-and-mom-graduation.jpg",
     "/images/mom-graduation-ceremony.jpg",
-    "/images/family-group-photo.jpg",
+    "/images/granny-and-papa.jpg",
+    "/images/granny-and-boys-easter.jpg",
+    "/images/red-tuttle-thanksgiving.jpg",
+    "/images/dad-and-drake.jpg",
     "/images/aien-avatar.mp4",
     "/images/aien-avatar-poster.webp",
     "/js/showcase.js",
@@ -531,7 +535,7 @@ fn showcase_build_verify_links_assets_and_contracts() {
             !html_lower.contains("will live here"),
             "forbidden 'will live here' marker in {route} ({rel_path})"
         );
-        for forbidden_title in ["lawmaker", "freedom fighter"] {
+        for forbidden_title in ["lawmaker"] {
             assert!(
                 !html_lower.contains(forbidden_title),
                 "forbidden stale title/role '{forbidden_title}' in {route} ({rel_path})"

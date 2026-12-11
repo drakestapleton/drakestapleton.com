@@ -2,218 +2,6 @@ use maud::{html, Markup};
 use crate::components::telemetry::render_telemetry_bar;
 use crate::components::voicemark::render_his_words;
 
-fn render_red_tuttle_svg() -> Markup {
-    html! {
-        svg
-            class="red-tuttle-scene"
-            viewBox="0 0 640 440"
-            role="img"
-            aria-label="Starry Tennessee night sky over Red Tuttle with subtle constellations, a glowing Moon with soft lunar maria, distant rolling treeline and fence posts, a dark country farm road receding toward the horizon, and one lone wooden utility pole with Papa's warm sodium-amber streetlight shining over the pavement"
-        {
-            defs {
-                linearGradient id="rt-sky" x1="0" y1="0" x2="0" y2="1" {
-                    stop offset="0%" stop-color="#050811" {}
-                    stop offset="48%" stop-color="#091022" {}
-                    stop offset="82%" stop-color="#141d31" {}
-                    stop offset="100%" stop-color="#1e2538" {}
-                }
-                radialGradient id="rt-milky" cx="38%" cy="22%" r="60%" {
-                    stop offset="0%" stop-color="#f7f1e3" stop-opacity="0.07" {}
-                    stop offset="45%" stop-color="#93c5fd" stop-opacity="0.04" {}
-                    stop offset="100%" stop-color="#050811" stop-opacity="0" {}
-                }
-                radialGradient id="rt-moon-halo" cx="50%" cy="50%" r="50%" {
-                    stop offset="0%" stop-color="#fbf7ec" stop-opacity="0.42" {}
-                    stop offset="38%" stop-color="#f7f1e3" stop-opacity="0.16" {}
-                    stop offset="72%" stop-color="#f7f1e3" stop-opacity="0.04" {}
-                    stop offset="100%" stop-color="#f7f1e3" stop-opacity="0" {}
-                }
-                radialGradient id="rt-moon-disc" cx="38%" cy="34%" r="68%" {
-                    stop offset="0%" stop-color="#fffdf7" {}
-                    stop offset="65%" stop-color="#f4ebd8" {}
-                    stop offset="100%" stop-color="#d8ccb4" {}
-                }
-                radialGradient id="rt-lamp-glow" cx="50%" cy="50%" r="50%" {
-                    stop offset="0%" stop-color="#fffbeb" stop-opacity="1" {}
-                    stop offset="20%" stop-color="#fde68a" stop-opacity="0.82" {}
-                    stop offset="52%" stop-color="#f59e0b" stop-opacity="0.34" {}
-                    stop offset="82%" stop-color="#d97706" stop-opacity="0.10" {}
-                    stop offset="100%" stop-color="#f59e0b" stop-opacity="0" {}
-                }
-                linearGradient id="rt-cone-outer" x1="0" y1="0" x2="0" y2="1" {
-                    stop offset="0%" stop-color="#fde68a" stop-opacity="0.34" {}
-                    stop offset="35%" stop-color="#f59e0b" stop-opacity="0.18" {}
-                    stop offset="76%" stop-color="#d97706" stop-opacity="0.06" {}
-                    stop offset="100%" stop-color="#f59e0b" stop-opacity="0" {}
-                }
-                linearGradient id="rt-cone-core" x1="0" y1="0" x2="0" y2="1" {
-                    stop offset="0%" stop-color="#fffbeb" stop-opacity="0.54" {}
-                    stop offset="30%" stop-color="#fbbf24" stop-opacity="0.28" {}
-                    stop offset="75%" stop-color="#f59e0b" stop-opacity="0.08" {}
-                    stop offset="100%" stop-color="#f59e0b" stop-opacity="0" {}
-                }
-                radialGradient id="rt-road-glow" cx="50%" cy="50%" r="50%" {
-                    stop offset="0%" stop-color="#fde68a" stop-opacity="0.48" {}
-                    stop offset="44%" stop-color="#f59e0b" stop-opacity="0.22" {}
-                    stop offset="78%" stop-color="#b45309" stop-opacity="0.08" {}
-                    stop offset="100%" stop-color="#f59e0b" stop-opacity="0" {}
-                }
-                linearGradient id="rt-road-grad" x1="0" y1="0" x2="0" y2="1" {
-                    stop offset="0%" stop-color="#141a28" {}
-                    stop offset="100%" stop-color="#080c15" {}
-                }
-                linearGradient id="rt-pole-grad" x1="0" y1="0" x2="1" y2="0" {
-                    stop offset="0%" stop-color="#7c4e29" {}
-                    stop offset="36%" stop-color="#432a19" {}
-                    stop offset="100%" stop-color="#1d130d" {}
-                }
-            }
-
-            // Layered starry night sky + faint Milky Way wash
-            rect width="640" height="440" rx="14" fill="url(#rt-sky)" {}
-            ellipse cx="268" cy="112" rx="280" ry="120" fill="url(#rt-milky)" transform="rotate(-14 268 112)" {}
-
-            // Subtle country constellations (delicate hairline links)
-            g class="rt-constellations" stroke="#f7f1e3" stroke-width="0.7" stroke-opacity="0.16" fill="none" aria-hidden="true" {
-                polyline points="204,54 246,44 284,62 322,52 346,78 312,92 284,62" {}
-                polyline points="434,42 478,56 520,44 558,72" {}
-            }
-
-            // Layered multi-temperature starfield (lunar cream, warm amber, pale blue-white)
-            g class="rt-stars" aria-hidden="true" {
-                circle class="rt-star" cx="44" cy="40" r="1.2" fill="#f7f1e3" opacity="0.76" {}
-                circle class="rt-star rt-star-twinkle" cx="84" cy="26" r="1.5" fill="#fffbeb" opacity="0.90" {}
-                circle class="rt-star" cx="164" cy="36" r="1.0" fill="#dbeafe" opacity="0.66" {}
-                circle class="rt-star rt-star-twinkle" cx="204" cy="54" r="1.7" fill="#fef3c7" opacity="0.92" {}
-                circle class="rt-star" cx="246" cy="44" r="1.4" fill="#f7f1e3" opacity="0.82" {}
-                circle class="rt-star rt-star-twinkle" cx="284" cy="62" r="1.6" fill="#fffbeb" opacity="0.88" {}
-                circle class="rt-star" cx="322" cy="52" r="1.3" fill="#dbeafe" opacity="0.78" {}
-                circle class="rt-star" cx="346" cy="78" r="1.4" fill="#fef3c7" opacity="0.82" {}
-                circle class="rt-star" cx="312" cy="92" r="1.2" fill="#f7f1e3" opacity="0.72" {}
-                circle class="rt-star" cx="386" cy="48" r="1.0" fill="#f7f1e3" opacity="0.62" {}
-                circle class="rt-star rt-star-twinkle" cx="434" cy="42" r="1.5" fill="#fffbeb" opacity="0.86" {}
-                circle class="rt-star" cx="478" cy="56" r="1.3" fill="#fde68a" opacity="0.80" {}
-                circle class="rt-star rt-star-twinkle" cx="520" cy="44" r="1.8" fill="#fef3c7" opacity="0.92" {}
-                circle class="rt-star" cx="558" cy="72" r="1.4" fill="#dbeafe" opacity="0.78" {}
-                circle class="rt-star" cx="598" cy="48" r="1.2" fill="#f7f1e3" opacity="0.74" {}
-                circle class="rt-star" cx="58" cy="148" r="1.0" fill="#f7f1e3" opacity="0.54" {}
-                circle class="rt-star rt-star-twinkle" cx="186" cy="126" r="1.4" fill="#fffbeb" opacity="0.78" {}
-                circle class="rt-star" cx="240" cy="158" r="0.9" fill="#f7f1e3" opacity="0.48" {}
-                circle class="rt-star" cx="298" cy="134" r="1.0" fill="#dbeafe" opacity="0.56" {}
-                circle class="rt-star" cx="534" cy="116" r="1.2" fill="#f7f1e3" opacity="0.66" {}
-                circle class="rt-star rt-star-twinkle" cx="584" cy="146" r="1.5" fill="#fef3c7" opacity="0.82" {}
-                circle class="rt-star" cx="40" cy="202" r="0.9" fill="#f7f1e3" opacity="0.44" {}
-                circle class="rt-star" cx="268" cy="194" r="0.9" fill="#f7f1e3" opacity="0.42" {}
-                circle class="rt-star" cx="568" cy="190" r="1.0" fill="#f7f1e3" opacity="0.50" {}
-                circle class="rt-star" cx="614" cy="108" r="1.1" fill="#f7f1e3" opacity="0.60" {}
-            }
-
-            // Luminous Moon with soft lunar maria detail ("love you to the moon and back")
-            g class="rt-moon" {
-                circle cx="118" cy="92" r="76" fill="url(#rt-moon-halo)" {}
-                circle cx="118" cy="92" r="30" fill="url(#rt-moon-disc)" {}
-                // Subtle lunar maria / crater texture shadows
-                ellipse cx="108" cy="84" rx="8" ry="6" fill="#c2b49a" opacity="0.34" transform="rotate(-18 108 84)" {}
-                ellipse cx="126" cy="98" rx="9" ry="6.5" fill="#b8aa8e" opacity="0.28" transform="rotate(14 126 98)" {}
-                circle cx="114" cy="104" r="4.5" fill="#c2b49a" opacity="0.24" {}
-                circle cx="127" cy="80" r="3.8" fill="#c2b49a" opacity="0.22" {}
-                // Gentle 4-point star glint near the Moon
-                path
-                    d="M 164 66 L 166 72 L 172 74 L 166 76 L 164 82 L 162 76 L 156 74 L 162 72 Z"
-                    fill="#fef3c7"
-                    opacity="0.88" {}
-            }
-
-            // Distant Tennessee hills and dark country pasture ridges
-            path d="M 0 264 Q 108 228 232 248 Q 348 260 476 234 Q 564 220 640 246 L 640 440 L 0 440 Z" fill="#0b1120" {}
-            path d="M 0 286 Q 94 258 216 270 Q 332 280 446 264 Q 554 250 640 272 L 640 440 L 0 440 Z" fill="#070c17" {}
-
-            // Detailed Tennessee treeline silhouette (pines, cedars, oaks along ridge)
-            g fill="#050912" aria-hidden="true" {
-                path d="M 6 284 L 15 244 L 24 284 Z M 22 282 L 34 234 L 46 282 Z M 44 282 L 54 246 L 64 282 Z M 64 284 L 74 254 L 84 284 Z" {}
-                ellipse cx="106" cy="268" rx="22" ry="14" {}
-                ellipse cx="132" cy="272" rx="18" ry="11" {}
-                path d="M 520 266 L 530 232 L 540 266 Z M 538 268 L 552 222 L 566 268 Z M 564 270 L 578 218 L 592 270 Z M 592 272 L 604 234 L 616 272 Z M 614 274 L 626 242 L 638 274 Z" {}
-            }
-
-            // Wooden pasture fence posts and wire receding along left shoulder
-            g stroke="#223047" stroke-width="2.1" opacity="0.78" aria-hidden="true" {
-                line x1="82" y1="382" x2="82" y2="344" {}
-                line x1="138" y1="340" x2="138" y2="309" {}
-                line x1="184" y1="308" x2="184" y2="285" {}
-                line x1="222" y1="286" x2="222" y2="270" {}
-                line x1="82" y1="356" x2="222" y2="275" stroke-width="1.1" {}
-                line x1="82" y1="368" x2="222" y2="281" stroke-width="1.1" {}
-            }
-
-            // Dark country farmtown road (Red Tuttle) receding into the night horizon
-            polygon points="282,262 316,262 580,440 104,440" fill="#131a28" {}
-            polygon points="288,262 310,262 552,440 132,440" fill="url(#rt-road-grad)" {}
-
-            // Worn center dashes receding down Red Tuttle
-            line x1="299" y1="266" x2="344" y2="434" stroke="#3b4861" stroke-width="2" stroke-dasharray="10 12" opacity="0.65" {}
-
-            // Warm sodium-amber pool of light spilled directly across the dark asphalt
-            ellipse class="papa-road-pool" cx="358" cy="382" rx="166" ry="48" fill="url(#rt-road-glow)" {}
-
-            // Multi-stop volumetric sodium-vapor light cones pouring from Papa's streetlight
-            polygon class="papa-light-cone papa-light-cone-outer" points="348,128 184,418 532,418 386,128" fill="url(#rt-cone-outer)" {}
-            polygon class="papa-light-cone papa-light-cone-core" points="356,128 242,404 474,404 378,128" fill="url(#rt-cone-core)" {}
-
-            // Soft drifting golden fireflies & warm motes in the grass and beam
-            g class="rt-fireflies" aria-hidden="true" {
-                circle class="rt-star-twinkle" cx="156" cy="378" r="2.1" fill="#fde68a" opacity="0.82" {}
-                circle class="rt-star-twinkle" cx="212" cy="346" r="1.7" fill="#fbbf24" opacity="0.72" {}
-                circle class="rt-star-twinkle" cx="326" cy="252" r="1.6" fill="#fffbeb" opacity="0.68" {}
-                circle class="rt-star-twinkle" cx="408" cy="296" r="1.8" fill="#fde68a" opacity="0.74" {}
-                circle class="rt-star-twinkle" cx="526" cy="364" r="2.0" fill="#fbbf24" opacity="0.76" {}
-            }
-
-            // One lone weathered wooden utility pole standing on the right shoulder
-            polygon points="462,102 475,102 486,432 456,432" fill="url(#rt-pole-grad)" {}
-            // Subtle warm sodium rim-light along the left edge of the pole
-            line x1="462" y1="104" x2="456" y2="430" stroke="#fbbf24" stroke-width="1.6" opacity="0.54" {}
-            // Utility insulator cap and steel mounting clamp
-            rect x="464" y="96" width="9" height="7" rx="2" fill="#475569" {}
-            rect x="458" y="116" width="21" height="7" rx="2" fill="#334155" {}
-
-            // Curved galvanized steel streetlight arm arching over Red Tuttle
-            path d="M 464 120 C 436 96, 396 102, 368 120" fill="none" stroke="#64748b" stroke-width="4.8" stroke-linecap="round" {}
-            path d="M 464 120 C 436 96, 396 102, 368 120" fill="none" stroke="#fbbf24" stroke-width="1.3" stroke-linecap="round" opacity="0.50" {}
-
-            // Interactive Papa's Streetlight lamp head + tactile pull chain
-            g
-                id="papa-lamp-hit"
-                class="papa-lamp-hit"
-                role="button"
-                tabindex="0"
-                aria-label="Tap Papa's streetlight to switch the light and cycle reflections"
-            {
-                circle class="papa-lamp-halo" cx="366" cy="128" r="58" fill="url(#rt-lamp-glow)" {}
-                path d="M 345 124 C 352 113, 378 113, 389 124 L 383 128 L 349 128 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.1" {}
-                ellipse cx="366" cy="128" rx="14" ry="5.8" fill="#fffbeb" {}
-                line x1="392" y1="120" x2="392" y2="162" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.90" {}
-                circle cx="392" cy="166" r="4.2" fill="#fbbf24" stroke="#fffbeb" stroke-width="1" {}
-                circle cx="372" cy="138" r="60" fill="transparent" {}
-            }
-
-            // Quiet poetic inscription along bottom left of frame
-            text
-                x="24"
-                y="418"
-                fill="#d5cbb8"
-                font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-                font-size="11"
-                font-weight="600"
-                letter-spacing="1.6"
-                opacity="0.86"
-            {
-                "RED TUTTLE · LOVE YOU TO THE MOON AND BACK"
-            }
-        }
-    }
-}
-
 fn render_flywheel_svg() -> Markup {
     html! {
         svg
@@ -352,7 +140,7 @@ fn render_prove_it_and_teardown() -> Markup {
                 div class="section-header" {
                     p class="eyebrow" {
                         span class="eyebrow-dot" aria-hidden="true" {}
-                        "ACT IV · MIDNIGHT IN THE LAB · VERIFY IT YOURSELF IN 60 SECONDS"
+                        "ACT IV · MIDNIGHT IN THE BASEMENT · VERIFY IT YOURSELF IN 60 SECONDS"
                     }
                     h2 id="prove-it-heading" {
                         "From 383 Bytes to Post-CUDA Supercomputing: One Command, Four Proofs."
@@ -616,29 +404,41 @@ pub fn render_home_page() -> Markup {
                 data-light-step="0"
                 aria-labelledby="hero-heading"
             {
-                // Full-bleed live starry night sky, Moon, Tennessee ridge & Papa's streetlight canvas
+                // Full-bleed nocturnal recreation artwork of Red Tuttle Rd behind living atmospheric canvas
+                img
+                    src="/images/red-tuttle-rd.jpg"
+                    alt="Nocturnal recreation of Red Tuttle Rd in Tennessee under the Milky Way, full Moon, and Papa's warm amber streetlight"
+                    class="red-tuttle-photo"
+                    decoding="async"
+                    fetchpriority="high";
                 canvas
                     id="red-tuttle-sky"
                     class="red-tuttle-sky-canvas"
                     aria-hidden="true"
                 {}
                 div class="celestial-scrim" aria-hidden="true" {}
+                button
+                    type="button"
+                    id="papa-lamp-hit"
+                    class="papa-lamp-hit"
+                    aria-label="Click Papa's streetlight to switch the light and cycle reflections"
+                {}
 
                 div class="celestial-inner hero-inner" {
                     div class="celestial-grid hero-human-grid" {
                         div class="celestial-copy hero-human-copy" {
                             p class="eyebrow hero-eyebrow-warm" {
                                 span class="eyebrow-dot is-warm" aria-hidden="true" {}
-                                "RED TUTTLE, TENNESSEE · UNDER PAPA'S STREETLIGHT"
+                                "RED TUTTLE RD, TENNESSEE · UNDER PAPA'S STREETLIGHT"
                             }
                             h1 id="hero-heading" class="hero-title" {
-                                "Michael Drake Stapleton"
+                                "Michael Drake Ballentine (Stapleton)"
                                 span class="hero-title-accent is-warm" {
-                                    "My Adventure from Red Tuttle to the Moon and Back."
+                                    "My Adventure from Red Tuttle Rd to the Moon and Back."
                                 }
                             }
                             p class="hero-lead" {
-                                "I am a stubborn truth-seeker and a curious, slightly mischievous country kid from Red Tuttle, a dark farmtown road in Tennessee, wired with autism and ADHD to ask the forbidden \"why?\" nobody else wants to ask and poke the box until it breaks. Allergic to fake authority and hidden walls, I dig until my shovel hits bedrock truth: \"love you to the moon and back\" is our family saying, and this open notebook shares the people who raised me, the work I do, and the machines I build from scratch."
+                                "I am a stubborn truth-seeker and a curious, slightly mischievous country kid from Red Tuttle Rd, a dark farmtown road in Tennessee, wired with autism and ADHD to ask the forbidden \"why?\" nobody else wants to ask and poke the box until it breaks. Allergic to fake authority and hidden walls, I dig until my shovel hits bedrock truth: \"love you to the moon and back\" is our family saying, and this open notebook shares the people who raised me, the work I do, and the machines I build from scratch."
                             }
 
                             div class="papa-light-card" {
@@ -657,7 +457,7 @@ pub fn render_home_page() -> Markup {
                                     span class="papa-light-hint" { "or tap the lamp to poke the box" }
                                 }
                                 p id="papa-light-note" class="papa-light-note" aria-live="polite" {
-                                    "Papa paid out of his own pocket to put a streetlight on Red Tuttle so his grandsons would be safe walking in the dark. Real care does not make speeches about safety. It turns a light on so you can see the road yourself."
+                                    "Papa paid out of his own pocket to put a streetlight on Red Tuttle Rd so his grandsons would be safe walking in the dark. Real care does not make speeches about safety. It turns a light on so you can see the road yourself."
                                 }
                             }
 
@@ -674,12 +474,6 @@ pub fn render_home_page() -> Markup {
                                     "No login, no email wall, no waitlist, no cookies, and no trackers."
                                 }
                                 span class="zero-ask-pill" { "CHECK DEVTOOLS -> NETWORK" }
-                            }
-                        }
-
-                        div class="celestial-stage" {
-                            figure class="red-tuttle-frame" {
-                                (render_red_tuttle_svg())
                             }
                         }
                     }
@@ -760,18 +554,38 @@ pub fn render_home_page() -> Markup {
                         }
 
                         article class="family-story" {
-                            p class="chapter-tag" { "Red Tuttle · Love You to the Moon and Back" }
+                            p class="chapter-tag" { "Red Tuttle Rd · Love You to the Moon and Back" }
                             h3 { "The family who formed me." }
                             p {
-                                "Granny and Papa gave me land, roots, and a humble home on the farm along Red Tuttle. Papa put a streetlight up on that dark country road out of his own pocket so his grandsons could walk safely at night, and \"love you to the moon and back\" became the words my family still lives by. My sister Victoria, my little brother, Granny, Devin, and Mom remain the anchor of my life. Software and engineering are not separate from that foundation: keep faith with the people, measure reality honestly, and leave something stronger behind."
+                                "Granny and Papa gave me land, roots, and a humble home on the farm along Red Tuttle Rd. Papa put a streetlight up on that dark country road out of his own pocket so his grandsons could walk safely at night, and \"love you to the moon and back\" became the words my family still lives by. My sister Victoria, my little brother, Granny, Devin, and Mom remain the anchor of my life. Software and engineering are not separate from that foundation: keep faith with the people, measure reality honestly, and leave something stronger behind."
                             }
-                            figure class="photo-card family-group-photo" {
-                                img
-                                    src="/images/family-group-photo.jpg"
-                                    alt="Family group photo showing Victoria, Granny holding Ruby the dachshund, Summer, Michael Drake Stapleton, Devin, and Drake's mother, with his brother kneeling in front"
-                                    decoding="async";
-                                figcaption {
-                                    "Left to right: Victoria, Granny holding Ruby, Summer, me, Devin, and Mom, with my brother kneeling front and center. Dad and Papa are with me in spirit."
+                            div class="family-keepsake-grid" {
+                                figure class="photo-card family-keepsake-card" {
+                                    img
+                                        src="/images/granny-and-papa.jpg"
+                                        alt="Granny and Papa smiling together"
+                                        decoding="async";
+                                    figcaption {
+                                        "Granny and Papa together."
+                                    }
+                                }
+                                figure class="photo-card family-keepsake-card" {
+                                    img
+                                        src="/images/granny-and-boys-easter.jpg"
+                                        alt="Granny, Michael Drake Stapleton in his WKU shirt, and his brother on the porch steps on Easter 2016"
+                                        decoding="async";
+                                    figcaption {
+                                        "Easter 2016 on the porch steps with Granny and my brother."
+                                    }
+                                }
+                                figure class="photo-card family-keepsake-card" {
+                                    img
+                                        src="/images/red-tuttle-thanksgiving.jpg"
+                                        alt="Michael Drake Stapleton, Mom, and Summer at home on Red Tuttle Rd on Thanksgiving 2016"
+                                        decoding="async";
+                                    figcaption {
+                                        "Thanksgiving 2016 at home on Red Tuttle Rd with Mom and Summer."
+                                    }
                                 }
                             }
                         }
@@ -780,6 +594,15 @@ pub fn render_home_page() -> Markup {
                             p class="chapter-tag" { "Ballentine Day · December 3, 2007" }
                             h3 {
                                 (render_his_words("Dad keeps meeting me at the next door.", false))
+                            }
+                            figure class="photo-card dad-portrait-card" {
+                                img
+                                    src="/images/dad-and-drake.jpg"
+                                    alt="Michael Drake Stapleton in his WKU shirt laughing with his dad Russell Ballentine wearing a Santa beard at Christmas 2012"
+                                    decoding="async";
+                                figcaption {
+                                    "December 2012: laughing with Dad at Christmas, my rock, steady through every storm."
+                                }
                             }
                             p {
                                 "My dad was Russell Ballentine. He welcomed two terrified boys with patience, dignity, and an open heart, and on December 3, 2007 he officially adopted my brother and me in court. Every degree and scientific paper from my WKU years carries his surname."
@@ -892,7 +715,7 @@ pub fn render_home_page() -> Markup {
                         }
                     }
 
-                    a class="text-link" href="/path" { "Walk the full career ladder from Red Tuttle to 3M Product Engineering" }
+                    a class="text-link" href="/path" { "Walk the full career ladder from Red Tuttle Rd to 3M Product Engineering" }
                 }
             }
 
@@ -1134,9 +957,9 @@ pub fn render_home_page() -> Markup {
             }
 
             // =========================================================================
-            // ACT IV: MIDNIGHT IN THE LAB (Full Circle Under the Stars)
+            // ACT IV: MIDNIGHT IN THE BASEMENT (Full Circle Under the Stars)
             // =========================================================================
-            div class="act-midnight-lab" id="midnight-lab" {
+            div class="act-midnight-lab" id="midnight-basement" {
                 // Live Silicon Instrument Telemetry Bar
                 (render_telemetry_bar())
 
