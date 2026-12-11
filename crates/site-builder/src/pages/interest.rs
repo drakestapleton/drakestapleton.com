@@ -12,10 +12,14 @@ pub fn render_interest_page() -> Markup {
             }
 
             section id="interest-received-banner" class="interest-received" hidden="" role="status" aria-live="polite" tabindex="-1" style="margin-bottom: 32px;" {
-                p class="eyebrow" { "MESSAGE RECEIVED" }
-                h2 { "Thank you for reaching out" }
-                p {
-                    "Your note has been submitted. Drake reads every inquiry directly and follows up when available."
+                p class="eyebrow" { "DRAFT READY" }
+                h2 { "Ready to send directly to Michael Drake Stapleton" }
+                p id="interest-received-detail" {
+                    "Your note is formatted below with zero third-party relays or trackers. Open it in your mail client or copy it directly."
+                }
+                div class="hero-actions" style="margin-top: 16px;" {
+                    a id="interest-mailto-link" href="mailto:drake@aienos.com" class="btn btn-primary" { "Open in Email App" }
+                    button type="button" id="interest-copy-note" class="btn btn-secondary" { "Copy Formatted Note" }
                 }
             }
 
@@ -23,10 +27,16 @@ pub fn render_interest_page() -> Markup {
                 p {
                     "I welcome conversations with operators, architects, and builders working on physical engineering, compiled runtimes, hardware-bound security, or accountable AI orchestration."
                 }
+                p {
+                    "Direct channels (zero trackers, zero third-party relays): "
+                    a href="mailto:drake@aienos.com" { "drake@aienos.com" }
+                    " · "
+                    a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" { "X @drakestapleton" }
+                }
             }
 
-            form action="https://formsubmit.co/drake@aienos.com" method="POST" class="interest-form" aria-labelledby="interest-form-heading" {
-                h2 id="interest-form-heading" class="interest-card-label" { "DIRECT NOTE TO DRAKE STAPLETON" }
+            form action="mailto:drake@aienos.com" method="GET" id="interest-form" class="interest-form" aria-labelledby="interest-form-heading" {
+                h2 id="interest-form-heading" class="interest-card-label" { "DIRECT NOTE TO MICHAEL DRAKE STAPLETON" }
                 input type="hidden" name="_next" value="https://www.drakestapleton.com/interest?received=1";
                 input type="hidden" name="_subject" value="New inquiry from drakestapleton.com";
 

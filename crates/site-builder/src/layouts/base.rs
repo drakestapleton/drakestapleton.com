@@ -36,8 +36,9 @@ pub fn render_base_layout(meta: &PageMeta, content: Markup) -> Markup {
                 link rel="stylesheet" href="/assets/engine.css";
                 link rel="stylesheet" href="/assets/interest.css";
 
-                // Zero-dependency showcase interactivity
+                // Zero-dependency showcase and silicon instrument stage interactivity
                 script defer src="/js/showcase.js" {}
+                script defer src="/js/flywheel-zoom.js" {}
             }
             body {
                 div id="root" {

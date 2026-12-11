@@ -121,13 +121,14 @@ const SITEMAP_ROUTES: [&str; 28] = [
     "/works/research",
 ];
 
-const REQUIRED_REFERENCED_ASSETS: [&str; 10] = [
+const REQUIRED_REFERENCED_ASSETS: [&str; 11] = [
     "/images/drake-and-mom-graduation.jpg",
     "/images/mom-graduation-ceremony.jpg",
     "/images/family-group-photo.jpg",
     "/images/aien-avatar.mp4",
     "/images/aien-avatar-poster.webp",
     "/js/showcase.js",
+    "/js/flywheel-zoom.js",
     "/assets/style.css",
     "/assets/reader.css",
     "/assets/engine.css",
@@ -720,6 +721,14 @@ fn showcase_build_verify_links_assets_and_contracts() {
             "/atlas missing data-turn-panel=\"{step}\""
         );
     }
+
+    let home_html = fs::read_to_string(temp.path.join("index.html")).unwrap();
+    assert!(
+        home_html.contains("/js/flywheel-zoom.js")
+            && home_html.contains("id=\"flywheel-stage\"")
+            && home_html.contains("id=\"fwz-canvas\""),
+        "/ missing interactive flywheel architecture map stage or flywheel-zoom.js"
+    );
 
     let interest_html = fs::read_to_string(temp.path.join("interest/index.html")).unwrap();
     assert!(

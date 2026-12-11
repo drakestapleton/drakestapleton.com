@@ -234,7 +234,7 @@ pub fn render_evidence_page() -> Markup {
                                     "Source: "
                                     @if claim.source_url.starts_with("http") {
                                         a href=(claim.source_url) target="_blank" rel="noopener noreferrer" {
-                                            (claim.source_url.trim_start_matches("https://github.com/"))
+                                            (claim.source_url.trim_start_matches("https://").trim_start_matches("github.com/"))
                                         }
                                     } @else {
                                         code { (claim.source_url) }

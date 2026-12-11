@@ -155,6 +155,7 @@ fn render_prove_it_and_teardown() -> Markup {
                     div class="prove-cmd-head" {
                         span class="prove-cmd-badge" { "60-SECOND LAPTOP PROOF (POSIX SH)" }
                         div class="prove-cmd-links" {
+                            button type="button" class="fwz-btn" data-copy-target="prove-it-cmd" { "Copy Command" }
                             a href="/prove_it.sh" class="prove-link" { "Download prove_it.sh" }
                             a href="/live-soak.json" class="prove-link" { "Raw live-soak.json" }
                             a href="https://zenodo.org/records/25069959" target="_blank" rel="noopener noreferrer" class="prove-link" { "Zenodo 10.5281/zenodo.25069959" }
@@ -379,7 +380,11 @@ fn render_prove_it_and_teardown() -> Markup {
     if(dn) dn.textContent = String(d.down_nodes);
     if(f) f.textContent = d.alerts_emitted + ' / ' + d.xid_delta + ' / ' + d.nvidia_mods;
     if(r && d.merkle_root) r.textContent = d.merkle_root.slice(0,16) + '...' + d.merkle_root.slice(-8);
-    if(b) b.style.width = Math.min(100, Math.max(1, d.progress_pct || 1)) + '%';
+    if(b) {
+      var pct = Math.min(100, Math.max(1, d.progress_pct || 1));
+      b.style.width = pct + '%';
+      if(b.parentElement) b.parentElement.setAttribute('aria-valuenow', String(Math.round(pct)));
+    }
   }).catch(function(){});
 })();"#))
         }
@@ -625,7 +630,7 @@ pub fn render_home_page() -> Markup {
                                     "4-Stage Hardware & Software Feedback Loop"
                                 }
                                 p class="fwz-hud-desc" id="fwz-hud-desc" {
-                                    "Zoom in (0.75x to 3.50x) or select Rung 01-04 to inspect how verified test capsules, signed task routing, direct GPU tensor math, and a under-4 KiB compiler seed connect on real silicon."
+                                    "Zoom in (0.75x to 3.50x) or select Rung 01-04 to inspect how verified test capsules, signed task routing, direct GPU tensor math, and an under-4 KiB compiler seed connect on real silicon."
                                 }
                             }
                             div class="fwz-hud-metrics" {

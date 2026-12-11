@@ -420,6 +420,45 @@
     }
   }
 
+  function initCopyButtons() {
+    var buttons = Array.prototype.slice.call(
+      document.querySelectorAll('[data-copy-target]')
+    );
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var el = targetId ? document.getElementById(targetId) : null;
+        if (!el) {
+          return;
+        }
+        var text = (el.textContent || '').trim();
+        var original = btn.textContent;
+        function showCopied() {
+          btn.textContent = 'Copied';
+          window.setTimeout(function () {
+            btn.textContent = original;
+          }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showCopied();
+          } catch (_) {}
+          document.body.removeChild(ta);
+        }
+      });
+    });
+  }
+
   function initInterestBanner() {
     var banner = document.getElementById('interest-received-banner');
     if (!banner) {
@@ -435,6 +474,76 @@
       }
       banner.focus();
     }
+
+    var form = document.getElementById('interest-form');
+    var mailtoLink = document.getElementById('interest-mailto-link');
+    var copyBtn = document.getElementById('interest-copy-note');
+    var detailEl = document.getElementById('interest-received-detail');
+    var lastFormattedNote = '';
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var text = lastFormattedNote || 'To: drake@aienos.com';
+        var orig = copyBtn.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.textContent = 'Copied to Clipboard';
+            window.setTimeout(function () {
+              copyBtn.textContent = orig;
+            }, 1800);
+          }).catch(function () {});
+        }
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var honey = document.getElementById('interest-website');
+        if (honey && honey.value.trim() !== '') {
+          return;
+        }
+        var name = (document.getElementById('interest-name') || {}).value || '';
+        var email = (document.getElementById('interest-email') || {}).value || '';
+        var msg = (document.getElementById('interest-message') || {}).value || '';
+        var org = (document.getElementById('interest-organization') || {}).value || '';
+        var topic = (document.getElementById('interest-topic') || {}).value || '';
+
+        var subject = topic.trim()
+          ? 'drakestapleton.com inquiry: ' + topic.trim()
+          : 'New inquiry from drakestapleton.com (' + name.trim() + ')';
+        var lines = [
+          'From: ' + name.trim() + ' <' + email.trim() + '>'
+        ];
+        if (org.trim()) {
+          lines.push('Organization: ' + org.trim());
+        }
+        if (topic.trim()) {
+          lines.push('Topic: ' + topic.trim());
+        }
+        lines.push('', msg.trim());
+        var body = lines.join('\n');
+        lastFormattedNote = 'To: drake@aienos.com\nSubject: ' + subject + '\n\n' + body;
+
+        var href =
+          'mailto:drake@aienos.com?subject=' +
+          encodeURIComponent(subject) +
+          '&body=' +
+          encodeURIComponent(body);
+        if (mailtoLink) {
+          mailtoLink.setAttribute('href', href);
+        }
+        if (detailEl) {
+          detailEl.textContent =
+            'Prepared a direct email to drake@aienos.com from ' +
+            name.trim() +
+            '. Use Open in Email App or Copy Formatted Note below (zero third-party relays or trackers).';
+        }
+        banner.hidden = false;
+        banner.removeAttribute('hidden');
+        banner.focus();
+      });
+    }
   }
 
   function initAll() {
@@ -444,6 +553,7 @@
     initSymphonyWorkflow();
     initSymphonyMap();
     initAtlasTurnPipeline();
+    initCopyButtons();
     initInterestBanner();
   }
 
