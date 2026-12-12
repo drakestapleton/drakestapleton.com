@@ -18,6 +18,7 @@ pub fn render_footer() -> Markup {
                         a href="https://www.aienos.com/" target="_blank" rel="noopener noreferrer" { "aienos.com" }
                         a href="https://interplane.io/" target="_blank" rel="noopener noreferrer" { "interplane.io" }
                         a href="https://hopbot.org/" target="_blank" rel="noopener noreferrer" { "hopbot.org" }
+                        a href="https://github.com/drakestapleton" target="_blank" rel="me noopener noreferrer" { "github.com/drakestapleton" }
                         a href="https://x.com/drakestapleton" target="_blank" rel="noopener noreferrer" { "x.com/drakestapleton" }
                         a href="/llms.txt" { "llms.txt" }
                     }

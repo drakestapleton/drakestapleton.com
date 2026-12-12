@@ -7452,7 +7452,40 @@ blockquote.invoke,
 }
 
 /* --- Nav More "Other Websites" divider + Footer label + Act III Other Websites Strip --- */
-.links > a.nav-x-badge {
+.nav-external-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.links a.nav-ext-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 176, 65, 0.28);
+  background: rgba(23, 29, 44, 0.88);
+  color: var(--ink-primary);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+.links a.nav-ext-pill::after {
+  display: none;
+}
+.links a.nav-ext-pill:hover {
+  color: #fde68a;
+  border-color: var(--accent-amber-bright);
+  background: rgba(31, 39, 58, 0.96);
+  transform: translateY(-1px);
+}
+.links a.nav-x-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -7465,10 +7498,10 @@ blockquote.invoke,
   color: var(--ink-primary);
   transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
-.links > a.nav-x-badge::after {
+.links a.nav-x-badge::after {
   display: none;
 }
-.links > a.nav-x-badge:hover {
+.links a.nav-x-badge:hover {
   color: #fde68a;
   border-color: var(--accent-amber-bright);
   background: rgba(31, 39, 58, 0.96);
