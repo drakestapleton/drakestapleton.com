@@ -36,7 +36,11 @@ DIST_DIR=dist PORT=18090 cargo run --release --manifest-path crates/site-server/
 
 ## Hosting
 
-GitHub Pages deploys `dist/` automatically from `main` via `.github/workflows/pages.yml` (`www.drakestapleton.com`).
+Served from the Raspberry Pi 5 pure-Omega edge (`omega-edge-drake.service` on `hub`, serving `/var/www/drakestapleton.com` alongside `aienos.com`, `interplane.io`, and `hopbot.org`). Deploy built `dist/` files via `rsync` while preserving live `library-stats.json` and `live-soak.json`:
+
+```bash
+rsync -avzc --exclude='library-stats.json' --exclude='live-soak.json' dist/ hub:/var/www/drakestapleton.com/
+```
 
 Public conversation submissions on `/interest` require explicit consent, include a honeypot field, and involve zero site analytics or ad trackers.
 
