@@ -2,22 +2,22 @@ use maud::{html, Markup};
 
 const PRIMARY_LINKS: &[(&str, &str, bool)] = &[
     ("/", "Home", true),
-    ("/path", "Career", true),
-    ("/works", "Works", false),
-    ("/evidence", "Evidence", true),
+    ("/path/", "Career", true),
+    ("/works/", "Works", false),
+    ("/evidence/", "Evidence", true),
 ];
 
 const MORE_LINKS: &[(&str, &str, &str, bool)] = &[
-    ("/software", "Orchestration", "70-week build log & metrics", true),
-    ("/atlas", "Atlas", "Accountable personal AI", true),
-    ("/aegis", "AEGIS", "On-prem defensive perimeter", true),
-    ("/aien", "AIEN", "Local Grace Blackwell runtime", true),
-    ("/research", "Research", "LLM inference architecture", true),
-    ("/scholar", "Scholar", "WKU thesis, PubMed & Omega", false),
-    ("/wku", "WKU · On the Hill", "Climbing the Hill, Bell Tower & chemistry", true),
-    ("/symphony", "Symphony", "Multi-model orchestration", false),
-    ("/what-i-learned", "What I Learned", "Production ground truth", true),
-    ("/dad", "Dad Memorial", "Russell Ballentine", true),
+    ("/software/", "Orchestration", "70-week build log & metrics", true),
+    ("/atlas/", "Atlas", "Accountable personal AI", true),
+    ("/aegis/", "AEGIS", "On-prem defensive perimeter", true),
+    ("/aien/", "AIEN", "Local Grace Blackwell runtime", true),
+    ("/research/", "Research", "LLM inference architecture", true),
+    ("/scholar/", "Scholar", "WKU thesis, PubMed & Omega", false),
+    ("/wku/", "WKU · On the Hill", "Climbing the Hill, Bell Tower & chemistry", true),
+    ("/symphony/", "Symphony", "Multi-model orchestration", false),
+    ("/what-i-learned/", "What I Learned", "Production ground truth", true),
+    ("/dad/", "Dad Memorial", "Russell Ballentine", true),
 ];
 
 const OTHER_WEBSITES: &[(&str, &str, &str)] = &[
@@ -27,10 +27,20 @@ const OTHER_WEBSITES: &[(&str, &str, &str)] = &[
 ];
 
 fn route_matches(current_route: &str, path: &str, exact: bool) -> bool {
-    if exact {
-        current_route == path
+    let cur = if current_route == "/" {
+        "/"
     } else {
-        current_route == path || current_route.starts_with(&format!("{}/", path))
+        current_route.trim_end_matches('/')
+    };
+    let target = if path == "/" {
+        "/"
+    } else {
+        path.trim_end_matches('/')
+    };
+    if exact {
+        cur == target
+    } else {
+        cur == target || cur.starts_with(&format!("{}/", target))
     }
 }
 

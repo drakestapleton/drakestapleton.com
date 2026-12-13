@@ -29,7 +29,7 @@ pub fn render_works_index(works: &[WorkFrontmatter]) -> Markup {
 
             div class="grid cards-grid" style="margin-top: 36px;" {
                 @for work in &ordered_works {
-                    @let canonical_href = format!("/works/{}", work.slug);
+                    @let canonical_href = format!("/works/{}/", work.slug);
                     article class="pillar-card" {
                         div class="pillar-marker" { (work.date) }
                         h2 style="font-family: var(--display); font-size: 1.5rem; margin: 0 0 12px;" {
@@ -78,10 +78,10 @@ mod tests {
     fn renders_canonical_works_links() {
         let input = vec![make_work("research"), make_work("atlas-symphony")];
         let html = render_works_index(&input).into_string();
-        assert!(html.contains("href=\"/works/atlas-symphony\""));
-        assert!(html.contains("href=\"/works/research\""));
-        let pos_symphony = html.find("/works/atlas-symphony").unwrap();
-        let pos_research = html.find("/works/research").unwrap();
+        assert!(html.contains("href=\"/works/atlas-symphony/\""));
+        assert!(html.contains("href=\"/works/research/\""));
+        let pos_symphony = html.find("/works/atlas-symphony/").unwrap();
+        let pos_research = html.find("/works/research/").unwrap();
         assert!(pos_symphony < pos_research);
     }
 }

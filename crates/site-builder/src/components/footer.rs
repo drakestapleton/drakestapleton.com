@@ -25,13 +25,13 @@ pub fn render_footer() -> Markup {
                 }
                 nav class="site-footer-links" aria-label="Explore the site" {
                     a href="/" { "Identity" }
-                    a href="/works" { "Works" }
-                    a href="/scholar" { "Scholar" }
-                    a href="/wku" { "WKU" }
-                    a href="/dad" { "Dad" }
-                    a href="/evidence" { "Evidence" }
-                    a href="/atlas" { "Atlas" }
-                    a href="/aegis" { "AEGIS" }
+                    a href="/works/" { "Works" }
+                    a href="/scholar/" { "Scholar" }
+                    a href="/wku/" { "WKU" }
+                    a href="/dad/" { "Dad" }
+                    a href="/evidence/" { "Evidence" }
+                    a href="/atlas/" { "Atlas" }
+                    a href="/aegis/" { "AEGIS" }
                     a href="https://x.com/drakestapleton" target="_blank" rel="me noopener noreferrer" { "X (@drakestapleton)" }
                 }
             }

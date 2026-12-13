@@ -93,34 +93,34 @@ const ROOT_STATIC_FILES: [&str; 8] = [
 
 const SITEMAP_ROUTES: [&str; 29] = [
     "/",
-    "/works",
-    "/scholar",
-    "/scholar/omega",
-    "/dad",
-    "/wku",
-    "/path",
-    "/what-i-learned",
-    "/software",
-    "/evidence",
-    "/atlas",
-    "/symphony",
-    "/symphony/first",
-    "/symphony/workflow",
-    "/symphony/map",
-    "/interest",
-    "/aien",
-    "/aegis",
-    "/research",
-    "/works/atlas-symphony",
-    "/works/atlas-harness",
-    "/works/mobdev-panel-arena",
-    "/works/defiantmob",
-    "/works/beltbrain",
-    "/works/dhg-hive",
-    "/works/foundations-2025",
-    "/works/aien",
-    "/works/aegis",
-    "/works/research",
+    "/works/",
+    "/scholar/",
+    "/scholar/omega/",
+    "/dad/",
+    "/wku/",
+    "/path/",
+    "/what-i-learned/",
+    "/software/",
+    "/evidence/",
+    "/atlas/",
+    "/symphony/",
+    "/symphony/first/",
+    "/symphony/workflow/",
+    "/symphony/map/",
+    "/interest/",
+    "/aien/",
+    "/aegis/",
+    "/research/",
+    "/works/atlas-symphony/",
+    "/works/atlas-harness/",
+    "/works/mobdev-panel-arena/",
+    "/works/defiantmob/",
+    "/works/beltbrain/",
+    "/works/dhg-hive/",
+    "/works/foundations-2025/",
+    "/works/aien/",
+    "/works/aegis/",
+    "/works/research/",
 ];
 
 const REQUIRED_REFERENCED_ASSETS: [&str; 43] = [
@@ -489,7 +489,7 @@ fn showcase_build_verify_links_assets_and_contracts() {
         assert_non_empty_file(&p, &format!("root static file {root_file}"));
     }
 
-    // 3. Assert sitemap.xml includes all canonical routes.
+    // 3. Assert sitemap.xml includes all canonical routes with exact trailing slashes.
     let sitemap = fs::read_to_string(temp.path.join("sitemap.xml"))
         .expect("failed to read generated sitemap.xml");
     for route in SITEMAP_ROUTES {
@@ -499,6 +499,12 @@ fn showcase_build_verify_links_assets_and_contracts() {
             "sitemap.xml missing canonical route {route} ({expected_loc})"
         );
     }
+    let sitemap_loc_count = count_occurrences(&sitemap, "<loc>");
+    assert_eq!(
+        sitemap_loc_count,
+        SITEMAP_ROUTES.len(),
+        "sitemap.xml URL count mismatch"
+    );
 
     // 4. Parse every internal link/media/style/script reference across all 36 HTML files,
     //    check privacy/unslop/no-library invariants, and collect referenced assets.
@@ -523,6 +529,56 @@ fn showcase_build_verify_links_assets_and_contracts() {
                 && !html_lower.contains("background:var(--white)"),
             "forbidden inline 'background: var(--white)' detected in {route} ({rel_path})"
         );
+
+        // Verify canonical, og:url, and valid JSON-LD on every HTML route.
+        let expected_canonical = if route == "/" {
+            "https://www.drakestapleton.com/".to_string()
+        } else if route == "/404" {
+            "https://www.drakestapleton.com/404.html".to_string()
+        } else {
+            format!("https://www.drakestapleton.com{route}/")
+        };
+        assert!(
+            html.contains(&format!("<link rel=\"canonical\" href=\"{expected_canonical}\">")),
+            "route {route} missing canonical {expected_canonical}"
+        );
+        assert!(
+            html.contains(&format!("<meta property=\"og:url\" content=\"{expected_canonical}\">")),
+            "route {route} missing og:url {expected_canonical}"
+        );
+        let ld_open = "<script type=\"application/ld+json\">";
+        let ld_start = html
+            .find(ld_open)
+            .unwrap_or_else(|| panic!("route {route} missing JSON-LD script"));
+        let ld_rest = &html[ld_start + ld_open.len()..];
+        let ld_end = ld_rest
+            .find("</script>")
+            .unwrap_or_else(|| panic!("route {route} unterminated JSON-LD script"));
+        let ld_val: serde_json::Value = serde_json::from_str(&ld_rest[..ld_end])
+            .unwrap_or_else(|e| panic!("route {route} invalid JSON-LD: {e}"));
+        if route == "/" {
+            let graph = ld_val["@graph"].as_array().expect("home JSON-LD missing @graph");
+            let person = graph
+                .iter()
+                .find(|n| n["@type"] == "Person")
+                .expect("home JSON-LD missing Person");
+            assert_eq!(person["name"], "Michael Drake Ballentine (Stapleton)");
+            assert!(
+                graph.iter().any(|n| n["@type"] == "WebSite"),
+                "home JSON-LD missing WebSite"
+            );
+        } else {
+            assert_eq!(
+                ld_val["url"].as_str(),
+                Some(expected_canonical.as_str()),
+                "subpage {route} JSON-LD url mismatch"
+            );
+            assert_eq!(
+                ld_val["author"]["@id"].as_str(),
+                Some("https://www.drakestapleton.com/#person"),
+                "subpage {route} JSON-LD missing Person author reference"
+            );
+        }
 
         // Zero em/en dashes.
         assert!(

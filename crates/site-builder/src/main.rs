@@ -49,12 +49,30 @@ fn copy_dir_all(src: &Path, dst: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
+fn canonical_path_for_route(route: &str) -> String {
+    if route == "/" {
+        "/".to_string()
+    } else if route == "/404" {
+        "/404.html".to_string()
+    } else {
+        format!("{}/", route.trim_end_matches('/'))
+    }
+}
+
+fn canonical_url_for_route(route: &str) -> String {
+    format!(
+        "https://www.drakestapleton.com{}",
+        canonical_path_for_route(route)
+    )
+}
+
 fn generate_sitemap_and_robots(dist: &Path, routes: &[(&str, &str)]) {
     let mut sitemap = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
     for (route, priority) in routes {
+        let loc = canonical_url_for_route(route);
         sitemap.push_str(&format!(
-            "  <url><loc>https://www.drakestapleton.com{}</loc><priority>{}</priority></url>\n",
-            route, priority
+            "  <url><loc>{}</loc><priority>{}</priority></url>\n",
+            loc, priority
         ));
     }
     sitemap.push_str("</urlset>\n");
@@ -79,7 +97,7 @@ fn render_and_write_page(
     let meta = metadata.get(route);
     let title = meta.map(|m| m.title.as_str()).unwrap_or("Drake Stapleton");
     let desc = meta.map(|m| m.description.as_str()).unwrap_or("");
-    let canonical = format!("https://www.drakestapleton.com{}", route);
+    let canonical = canonical_url_for_route(route);
 
     let doc_meta = PageMeta {
         title,
@@ -199,7 +217,7 @@ fn build_pure_rust_site(dist: &Path) {
         let site_meta = metadata.get(&route);
         let title = site_meta.map(|m| m.title.as_str()).unwrap_or(&work_meta.title);
         let desc = site_meta.map(|m| m.description.as_str()).unwrap_or(&work_meta.summary);
-        let canonical = format!("https://www.drakestapleton.com/{}", work_meta.slug);
+        let canonical = canonical_url_for_route(&route);
 
         let doc_meta = PageMeta {
             title,
@@ -223,7 +241,7 @@ fn build_pure_rust_site(dist: &Path) {
         let works_site_meta = metadata.get(&works_route);
         let works_title = works_site_meta.map(|m| m.title.as_str()).unwrap_or(title);
         let works_desc = works_site_meta.map(|m| m.description.as_str()).unwrap_or(desc);
-        let works_canonical = format!("https://www.drakestapleton.com/works/{}", work_meta.slug);
+        let works_canonical = canonical_url_for_route(&works_route);
 
         let works_doc_meta = PageMeta {
             title: works_title,
@@ -254,10 +272,11 @@ fn build_pure_rust_site(dist: &Path) {
     let works_title = works_meta.map(|m| m.title.as_str()).unwrap_or("Works | Drake Stapleton");
     let works_desc = works_meta.map(|m| m.description.as_str()).unwrap_or("A public catalog of Drake Stapleton's shipped systems.");
 
+    let works_canonical = canonical_url_for_route("/works");
     let works_doc_meta = PageMeta {
         title: works_title,
         description: works_desc,
-        canonical_url: "https://www.drakestapleton.com/works",
+        canonical_url: &works_canonical,
         current_route: "/works",
     };
     let works_markup = render_base_layout(&works_doc_meta, render_works_index(&collected_works));
@@ -351,7 +370,47 @@ fn verify_site(dist: &Path) {
                 route,
                 escaped_title
             );
+            assert!(
+                meta.description.chars().count() <= 160,
+                "Route {} meta description exceeds 160 chars ({} chars)",
+                route,
+                meta.description.chars().count()
+            );
         }
+
+        // Verify exact canonical and og:url trailing-slash alignment
+        let expected_canonical = canonical_url_for_route(route);
+        assert!(
+            content.contains(&format!(
+                "<link rel=\"canonical\" href=\"{}\">",
+                expected_canonical
+            )),
+            "Route {} missing exact canonical link {}",
+            route,
+            expected_canonical
+        );
+        assert!(
+            content.contains(&format!(
+                "<meta property=\"og:url\" content=\"{}\">",
+                expected_canonical
+            )),
+            "Route {} missing exact og:url {}",
+            route,
+            expected_canonical
+        );
+
+        // Verify embedded Schema.org JSON-LD is present and parses as valid JSON
+        let ld_start_tag = "<script type=\"application/ld+json\">";
+        let ld_start = content
+            .find(ld_start_tag)
+            .unwrap_or_else(|| panic!("Route {} missing JSON-LD script", route));
+        let ld_rest = &content[ld_start + ld_start_tag.len()..];
+        let ld_end = ld_rest
+            .find("</script>")
+            .unwrap_or_else(|| panic!("Route {} unterminated JSON-LD script", route));
+        let ld_body = &ld_rest[..ld_end];
+        serde_json::from_str::<serde_json::Value>(ld_body)
+            .unwrap_or_else(|e| panic!("Route {} invalid JSON-LD: {}", route, e));
 
         // Verify unslop & privacy standards: zero em/en dashes, Google Fonts, or HTMX
         assert!(
@@ -407,6 +466,21 @@ fn verify_site(dist: &Path) {
     assert!(!llms_content.contains('\u{2014}'), "Forbidden em dash in llms.txt");
     assert!(!llms_content.contains('\u{2013}'), "Forbidden en dash in llms.txt");
 
+    let sitemap_content = fs::read_to_string(dist.join("sitemap.xml"))
+        .expect("Failed to read sitemap.xml");
+    for line in sitemap_content.lines() {
+        if let Some(start) = line.find("<loc>") {
+            if let Some(end) = line.find("</loc>") {
+                let loc = &line[start + 5..end];
+                assert!(
+                    loc.ends_with('/'),
+                    "Sitemap URL must end with trailing slash to avoid 301 redirect: {}",
+                    loc
+                );
+            }
+        }
+    }
+
     println!("------------------------------------------------------------");
     println!("  Verified {} pre-rendered static routes + {} root files ({} KB total)", verified_pages, required_root_files.len(), total_bytes / 1024);
     println!("  Integrity & Unslop Invariants: PASS");
@@ -461,6 +535,16 @@ mod tests {
         let sample_json = r#"{"/aien":{"title":"AIEN Sovereign","description":"Sovereign cognitive runtime."}}"#;
         let map: HashMap<String, SiteMetadataEntry> = serde_json::from_str(sample_json).unwrap();
         assert_eq!(map.get("/aien").unwrap().title, "AIEN Sovereign");
+    }
+
+    #[test]
+    fn test_canonical_url_trailing_slashes() {
+        assert_eq!(canonical_url_for_route("/"), "https://www.drakestapleton.com/");
+        assert_eq!(canonical_url_for_route("/404"), "https://www.drakestapleton.com/404.html");
+        assert_eq!(canonical_url_for_route("/works"), "https://www.drakestapleton.com/works/");
+        assert_eq!(canonical_url_for_route("/scholar"), "https://www.drakestapleton.com/scholar/");
+        assert_eq!(canonical_url_for_route("/scholar/omega"), "https://www.drakestapleton.com/scholar/omega/");
+        assert_eq!(canonical_url_for_route("/works/aien"), "https://www.drakestapleton.com/works/aien/");
     }
 
     #[test]
