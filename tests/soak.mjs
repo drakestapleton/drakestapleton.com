@@ -13,9 +13,10 @@ const reading = {
 async function preview(age, sample = reading) {
   let time = Date.parse(reading.last_tick_utc) + age;
   const callbacks = {}, warnings = [], events = [], queue = new Map();
-  const strip = {dataset:{}, dispatchEvent:ev=>events.push(ev.type)};
+  const faults = {}, atDispatch = [];
+  const strip = {dataset:{}, dispatchEvent:ev=>{ events.push(ev.type);atDispatch.push(faults.textContent); }};
   const status = {}, detail = {};
-  const elements = {'soak-live-strip':strip, 'soak-status':status, 'soak-detail':detail};
+  const elements = {'soak-faults':faults,'soak-live-strip':strip, 'soak-status':status, 'soak-detail':detail};
   class Clock extends Date { static now() { return time; } }
   const window = {addEventListener:(event,f)=>{callbacks[event]=f;}};
   const document = {...window, getElementById:id=>elements[id]};
@@ -33,7 +34,7 @@ async function preview(age, sample = reading) {
     }
   });
   await new Promise(resolve=>setImmediate(resolve));
-  return {strip,status,detail,warnings,events,
+  return {strip,status,detail,warnings,events,atDispatch,
     advance(ms){time+=ms;for(const [fn,delay] of Array.from(queue))if(delay<=ms)fn();},
     async refresh(newSample){sample=newSample;await callbacks.online();}
   };
@@ -99,4 +100,29 @@ test('unexpected producer labels cannot impersonate Live and distinct faults emi
   assert.match(v.warnings.at(-1), /XID 2/);
   assert.equal(v.events.length,3);
   assert.equal(v.status.textContent,'Check status');
+});
+
+test('each incomplete escalation is reported, after the last complete data is painted',async()=>{
+  const v=await preview(0);
+  await v.refresh({...reading,xid_delta:1,temp_c:null});
+  await v.refresh({...reading,xid_delta:2,temp_c:null});
+  assert.equal(v.warnings.length,2);
+  assert.match(v.warnings[1],/XID 2/);
+  assert.equal(v.status.textContent,'Snapshot');
+  await v.refresh({...reading,xid_delta:2});
+  assert.equal(v.atDispatch.at(-1),'0 / 2 / 0');
+  let changed=false;
+  Object.defineProperty(v.detail,'textContent',{get:()=> 'Last sync just now',set:()=>{changed=true;}});
+  await v.refresh({...reading,xid_delta:2});
+  assert.equal(changed,false);
+});
+
+test('the system map and laptop check distinguish past measurements from new tests',()=>{
+  const file=path=>readFileSync(new URL('../public/'+path,import.meta.url),'utf8');
+  const map=file('js/flywheel-zoom.js');
+  assert.doesNotMatch(map,/(?:desc|label|val|title):[^\n]*\blive\b/i);
+  assert.match(map,/RECORDED FRAMES/);
+  const cmd=file('prove_it.sh');
+  assert.doesNotMatch(cmd,/rc=61, bad_sha|1-bit tamper|Live 72-Hour/i);
+  assert.match(cmd,/Native proof verifier not run/);
 });

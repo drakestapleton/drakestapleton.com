@@ -146,7 +146,7 @@ fn render_prove_it_and_teardown() -> Markup {
                         "From a tiny seed to a working compiler."
                     }
                     p class="section-desc" {
-                        "Run the checks on Linux or macOS. The script checks the compiler, GPU and FPGA records and a proof. The steps it can run depend on your machine. The hardware readings below come from my DGX Spark."
+                        "Run the checks on Linux or macOS. The script checks compiler and hardware records. On a standalone laptop it compares the proof file with a published checksum. The hardware readings below come from my DGX Spark."
                     }
                 }
 
@@ -173,7 +173,7 @@ fn render_prove_it_and_teardown() -> Markup {
                         div class="prove-step" {
                             span class="prove-step-num" { "02" }
                             strong { "Deliberately broken programs" }
-                            p { "Check the results for 94 altered programs, a one-bit change and a 324-element sequence." }
+                            p { "Check the results for 94 altered programs, a tamper test and a 324-element sequence." }
                         }
                         div class="prove-step" {
                             span class="prove-step-num" { "03" }
@@ -183,7 +183,7 @@ fn render_prove_it_and_teardown() -> Markup {
                         div class="prove-step" {
                             span class="prove-step-num" { "04" }
                             strong { "Proof and 72-hour test" }
-                            p { "Change one bit in a proof and check the rejection. Read the latest Spark sample below." }
+                            p { "Change a byte and compare checksums. The Spark sample below includes its timestamp." }
                         }
                     }
                 }

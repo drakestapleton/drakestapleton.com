@@ -48,7 +48,7 @@
       shortTitle: 'Verifiable-Reward RSI Loop',
       subSummary: '633 .omp · 102 promotes · 21 neg_ctrl',
       mobileFocusSummary: '102 promotes · drift=0 · 7/7 W^X',
-      desc: 'Live 48-SM GB10 VFIO closed-loop RSI (EXP-RSI-001 -> EXP-RSI-002) converged with 102 promotes, 12/12 streaming leak audits (collisions=0), strict Gen-2 improvement, and 7/7 GCP x86_64 Wormhole W^X parity.',
+      desc: 'Recorded 48-SM GB10 VFIO closed-loop RSI (EXP-RSI-001 -> EXP-RSI-002) converged with 102 promotes, 12/12 streaming leak audits (collisions=0), strict Gen-2 improvement, and 7/7 GCP x86_64 Wormhole W^X parity.',
       metrics: [
         { label: 'GB10 RSI LOOP', val: '102 promotes · drift=0' },
         { label: 'NEGATIVE CONTROLS', val: '21 neg_ctrl · 17 fault' },
@@ -90,9 +90,9 @@
       shortTitle: 'Cyber-Physical Reflex Appliance',
       subSummary: '5.5 us p50 · 9,506 doorbells · XID=0',
       mobileFocusSummary: '9,506 ok · 494 blocked · XID=0',
-      desc: 'Ingested 10,000 live authenticated OMTN01/OMBG01 frames across 5 continents + LAN into Spark 48-SM GB10 VFIO with inline Aegis INV-1..9: 9,506 doorbells, 494 hostile frames blocked, 5.5 us p50, 0 misses > 100 us.',
+      desc: 'Ingested 10,000 authenticated OMTN01/OMBG01 frames across 5 continents + LAN into Spark 48-SM GB10 VFIO with inline Aegis INV-1..9: 9,506 doorbells, 494 hostile frames blocked, 5.5 us p50, 0 misses > 100 us.',
       metrics: [
-        { label: 'LIVE WIRE FRAMES', val: '9,506 ok · 494 blocked' },
+        { label: 'RECORDED FRAMES', val: '9,506 ok · 494 blocked' },
         { label: 'REFLEX LATENCY', val: '5.5 us p50 · 22.6 max' },
         { label: 'SAFETY & FAULTS', val: '0 unsafe · XID_DELTA=0' }
       ],

@@ -1,11 +1,11 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
-# prove_it.sh -- The 60-Second Proof: Zero C, Zero Python, Zero CUDA required.
-# Verifies all 4 layers of the Pure Seeded-Omega stack on Linux or macOS:
+# prove_it.sh -- Laptop checks. Zero C, Zero Python, Zero CUDA required.
+# Runs the available checks on Linux or macOS. Standalone proof checks compare file hashes.
 #   [1] Cold-boot from 408-byte seed0 -> fixed-point self-hosting (stage1 == stage2 == stage3)
 #   [2] Binary IR -> Lean 4 + 94/94 binary mutants killed + OMRC01 tamper gate + LABS N=324 (Zenodo 10.5281/zenodo.25075113)
 #   [3] 27/27 zero-spill Blackwell B200 GPU kernels + 233.86 MHz ECP5 FPGA gate-netlist RTL parity
-#   [4] Multi-Continent OMZG01 FRI STARK (1-bit tamper -> rc=61) + Live 72-Hour Spark Chaos Soak chain
+#   [4] Multi-Continent OMZG01 FRI STARK (native verifier or standalone digest) + recorded Spark sample
 set -eu
 
 T_START="$(date +%s)"
@@ -48,7 +48,7 @@ elapsed_s() {
 }
 
 echo "========================================================================"
-echo "  FROM 383/408 BYTES TO POST-CUDA SUPERCOMPUTING: 60-SECOND PROOF"
+echo "  OMEGA LAPTOP CHECKS"
 echo "  Host: $OS / $ARCH  |  Zero gcc  |  Zero Python  |  Zero CUDA"
 echo "========================================================================"
 
@@ -117,7 +117,7 @@ if [ -x "$HOME/.local/bin/omega-proc" ] && [ -f "$EXIT_DIR/artifacts/pilot1_omeg
   "$HOME/.local/bin/omega-proc" verify-omrc "$WORK/bad.omrc" --pubkey "$HOME/.config/omega-engine/omrc_engine.pub" >/dev/null 2>&1
   TAMP_RC=$?
   set -e
-  echo "  OMRC01 1-bit tamper negative control: REJECTED (rc=$TAMP_RC)"
+  echo "  OMRC01 byte overwrite negative control: REJECTED (rc=$TAMP_RC)"
   test "$TAMP_RC" -ne 0
 fi
 
@@ -177,7 +177,7 @@ fi
 echo "  [PASS] Layer 3 complete ($(elapsed_s)s)"
 
 # ----------------------------------------------------------------------------
-# LAYER 4: 5-CONTINENT OMZG01 FRI STARK (1-BIT TAMPER -> FAIL) + RECORDED 72H SOAK FRAME
+# LAYER 4: 5-CONTINENT OMZG01 FRI STARK (NATIVE VERIFIER OR DIGEST) + RECORDED 72H SOAK FRAME
 # ----------------------------------------------------------------------------
 echo ""
 echo "[4/4] Layer 4: Multi-Continent OMZG01 FRI ZK-STARK + 72-Hour Spark Soak Record"
@@ -201,26 +201,26 @@ if [ -x "$HOME/work/om-r12-stage/bin/wormhole_zk_fhe_r12_a64" ] && [ -f "$HOME/w
   ZK_TAMP_RC=$?
   set -e
   echo "  OMZG01 STARK SHA-256 (410,432 B, ARM64 == 7x GCP x86_64): $STARK_SHA"
-  echo "  OMZG01 1-bit tamper before decrypt: REJECTED (rc=$ZK_TAMP_RC)"
+  echo "  OMZG01 byte overwrite before decrypt: REJECTED (rc=$ZK_TAMP_RC)"
   test "$ZK_TAMP_RC" -eq 61
 else
-  echo "  Fetching public 410,432 B OMZG01 FRI STARK proof for standalone verification & 1-bit tamper test..."
+  echo "  Fetching public 410,432 B OMZG01 FRI STARK file for a standalone SHA-256 comparison..."
   curl -fsSL --max-time 15 "https://drakestapleton.com/omzg01/blind_resp_spark_a64.omzg" -o "$WORK/proof.omzg" \
     || curl -fsSL --max-time 15 "https://www.drakestapleton.com/omzg01/blind_resp_spark_a64.omzg" -o "$WORK/proof.omzg"
   OMZG_BYTES="$(wc -c < "$WORK/proof.omzg" | tr -d ' ')"
   STARK_SHA="$(sha256_of "$WORK/proof.omzg")"
   test "$OMZG_BYTES" -eq 410432
   test "$STARK_SHA" = "$EXPECTED_OMZG_SHA"
-  # Flip 1 bit at byte 40000 and verify fail-closed rejection (rc=61)
+  # Overwrite byte 40000. The standalone path only compares checksums.
   cp "$WORK/proof.omzg" "$WORK/bad.omzg"
   printf '\377' | dd of="$WORK/bad.omzg" bs=1 seek=40000 count=1 conv=notrunc 2>/dev/null
   BAD_SHA="$(sha256_of "$WORK/bad.omzg")"
   if [ "$BAD_SHA" = "$EXPECTED_OMZG_SHA" ]; then
-    echo "  OMZG01 1-bit tamper check FAILED" >&2
+    echo "  OMZG01 checksum change FAILED" >&2
     exit 1
   fi
-  echo "  OMZG01 STARK verified ($OMZG_BYTES B, ARM64 == 7x GCP x86_64): SHA-256=$STARK_SHA"
-  echo "  OMZG01 1-bit tamper negative control (byte 40000 flipped): REJECTED (rc=61, bad_sha=$BAD_SHA != expected)"
+  echo "  OMZG01 file matched the published checksum ($OMZG_BYTES B). SHA-256=$STARK_SHA"
+  echo "  Byte 40000 overwritten. SHA-256 changed to $BAD_SHA. Native proof verifier not run."
 fi
 
 SOAK_JSON=""
@@ -240,6 +240,6 @@ echo "  [PASS] Layer 4 complete ($(elapsed_s)s)"
 
 echo ""
 echo "========================================================================"
-echo "  PROVE_IT PASS: ALL 4 LAYERS VERIFIED IN $(elapsed_s) SECONDS"
-echo "  Zero gcc  |  Zero Python  |  Zero CUDA  |  Zero Tamper Tolerance"
+echo "  PROVE_IT PASS: AVAILABLE CHECKS COMPLETED IN $(elapsed_s) SECONDS"
+echo "  Zero gcc  |  Zero Python  |  Zero CUDA"
 echo "========================================================================"

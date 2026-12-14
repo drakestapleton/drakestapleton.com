@@ -6,7 +6,7 @@
   if (!root) return;
   const status = byId('status');
   const detail = byId('detail');
-  const set = (id, text) => { const el = byId(id); if (el) el.textContent = text; };
+  const set = (id, text) => { const el = byId(id); if (el && el.textContent !== String(text)) el.textContent = text; };
   const ttl = 15 * 60000;
   let last = null, failed = '', newest = 0, pending = false, alarm = '', next, expiry;
   function ageText(age) {
@@ -39,32 +39,33 @@
     const live = fresh && !failed && d.status === 'RUNNING' && d.mode === 'NOMINAL' && d.xid_delta === 0 && d.alerts_emitted === 0 && d.nvidia_mods === 0 && /^0\//.test(d.down_nodes);
     const label = live ? 'Live' : !d ? 'Unavailable' : !fresh || failed ? 'Snapshot' : 'Check status';
     root.dataset.state = live ? 'live' : 'snapshot';
-    status.textContent = label;
+    set('status', label);
     const when = age >= 0 ? ageText(age) : 'clock unavailable';
     const text = !d ? 'No current reading' : live ? d.temp_c.toFixed(1) + '°C · ' + d.xid_delta + ' XID' : 'Last sync ' + when;
-    if (detail) detail.textContent = text;
+    set('detail', text);
     root.title = d ? 'Last sync ' + d.last_tick_utc + ' · ' + d.status + ' · ' + d.mode : text;
-    const reason = d && !fresh ? 'stale' : failed || (d ?
+    const reason = failed.startsWith('incomplete') ? failed : d && !fresh ? 'stale' : failed || (d ?
       [d.status,d.mode,'XID '+d.xid_delta,'alerts '+d.alerts_emitted,'modules '+d.nvidia_mods,'down '+d.down_nodes].join(' · ') : 'unavailable');
     if (!live) root.title += ' · ' + reason;
+    if (d) {
+      if (fresh) expiry = setTimeout(render, ttl - age + 1);
+      set('elapsed', d.elapsed_hours + 'h / ' + d.target_hours + 'h');
+      set('ticks', d.ticks);
+      set('down', d.down_nodes);
+      set('faults', d.alerts_emitted + ' / ' + d.xid_delta + ' / ' + d.nvidia_mods);
+      set('root', d.merkle_root.slice(0,16) + '...' + d.merkle_root.slice(-8));
+      set('sync', 'Last sync ' + d.last_tick_utc.replace('T',' ').replace('Z',' UTC'));
+      const bar = byId('bar');
+      if (bar && bar.parentElement.getAttribute('aria-valuenow') !== String(d.progress_pct)) {
+        bar.style.width = d.progress_pct + '%';
+        bar.parentElement.setAttribute('aria-valuenow', String(d.progress_pct));
+      }
+    }
     if (!live && alarm !== reason) {
       console.warn('aien-onchange · GB10 · ' + label + ' · ' + root.title);
       root.dispatchEvent(new CustomEvent('aien-onchange', {bubbles:true, detail:{state:label,reason}}));
     }
     alarm = live ? '' : reason;
-    if (!d) return;
-    if (fresh) expiry = setTimeout(render, ttl - age + 1);
-    set('elapsed', d.elapsed_hours + 'h / ' + d.target_hours + 'h');
-    set('ticks', d.ticks);
-    set('down', d.down_nodes);
-    set('faults', d.alerts_emitted + ' / ' + d.xid_delta + ' / ' + d.nvidia_mods);
-    set('root', d.merkle_root.slice(0,16) + '...' + d.merkle_root.slice(-8));
-    set('sync', 'Last sync ' + d.last_tick_utc.replace('T',' ').replace('Z',' UTC'));
-    const bar = byId('bar');
-    if (bar) {
-      bar.style.width = d.progress_pct + '%';
-      bar.parentElement.setAttribute('aria-valuenow', String(d.progress_pct));
-    }
   }
   async function refresh() {
     clearTimeout(next);
@@ -85,7 +86,8 @@
           last = sample;
           failed = '';
         } else {
-          failed = 'incomplete sample';
+          const mark = (name,n) => Number.isSafeInteger(n) && n >= 0 ? ' · '+name+' '+n : '';
+          failed = 'incomplete sample' + mark('XID', sample.xid_delta) + mark('alerts', sample.alerts_emitted) + mark('modules', sample.nvidia_mods);
         }
       }
     } catch (_) { failed = 'feed unavailable'; }
