@@ -1,0 +1,14 @@
+CW_COVER eligible=2091282 incidence=23693843 radius=12 shard=0/1
+CW_COVER_PROGRESS degree=1 roots=18 branches=18 tests=0 unsupported=0
+CW_COVER_PROGRESS degree=2 roots=228 branches=299 tests=87 unsupported=0
+CW_COVER_PROGRESS degree=3 roots=958 branches=15503 tests=36815 unsupported=1543
+CW_COVER_PROGRESS degree=4 roots=2815 branches=438626 tests=2468965 unsupported=145117
+CW_COVER_PROGRESS degree=5 roots=6465 branches=1618585 tests=16519627 unsupported=665749
+CW_COVER_PROGRESS degree=6 roots=13347 branches=2931897 tests=50126234 unsupported=1294804
+CW_COVER_PROGRESS degree=7 roots=27563 branches=4134055 tests=110327830 unsupported=1954618
+CW_COVER_PROGRESS degree=8 roots=59222 branches=5031910 tests=208784125 unsupported=2481456
+CW_COVER_PROGRESS degree=9 roots=134251 branches=5712968 tests=397067770 unsupported=2885340
+CW_COVER_PROGRESS degree=10 roots=326076 branches=6285351 tests=900033908 unsupported=3179918
+CW_COVER_PROGRESS degree=11 roots=830598 branches=6929897 tests=3501551345 unsupported=3298697
+CW_COVER_PROGRESS degree=12 roots=2091282 branches=8192075 tests=4138244945 unsupported=4516058
+ roots=2091282 branches=8192075 tests=4138244945 unsupported=4516058 no_exchange

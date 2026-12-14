@@ -7,7 +7,7 @@ Download the launcher once and compare its digest with the released copy.
     shasum -a 256 bounty.sh
 
 Expected SHA-256
-7ef31678e38776fe088e4734208397692b6c4188baeb95959dfcbd017f688c58
+a8d08685c0cec34c7217887c92001f74004404f10a4b0224220962fd04d2927f
 
 On Apple Silicon, Linux ARM64 or Linux x86-64, verify 157 LABS
 comparisons and reproduce every bit string locally.
@@ -91,5 +91,23 @@ For the H200 and original searches, save the archive from /bounty/20261214/
 and pass --local DIR before the mode. For offline constant-weight searches
 also pass --codes FILE with the original words from
 https://aeb.win.tue.nl/codes/cwc/d12/a32.12.15.646H
+
+The extended check searches for a larger constant-weight code after
+removing up to twelve of the 646 words. On this code the full search
+found no improvement. A larger change or another code could do better.
+
+    sh bounty.sh --verify-cover
+    sh bounty.sh --index-cwc > index.bin
+    sh bounty.sh --index index.bin --cover-cwc 12 0 1 > proposal
+
+The first command checks arithmetic and small examples. The second scans
+all 565,722,720 weight-15 words and saves the 2,091,282 eligible candidates.
+The third performs the search and can take several minutes. For one shard
+use 12 0 256. Every shard needs the full index. Without --index the worker
+rebuilds the index in its temporary directory. Always check the exit code.
+For an offline run use --local DIR --codes FILE before the mode, with a
+kit from /bounty/cover-20261214/ and the original words linked above.
+The expected SHA-256 of index.bin is
+7ced533baf540519535067c2b85d607a99a8788a0c7da6403e3a3af631b864a0.
 
 Read the dated results at /bounty/status.json.

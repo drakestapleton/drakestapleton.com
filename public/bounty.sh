@@ -1,20 +1,22 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Host transport for the seeded Omega worker. No installation or submission.
-# sh bounty.sh [--local RELEASE_DIR] [--codes FILE] [--tables DIR] [MODE ...]
+# sh bounty.sh [--local RELEASE_DIR] [--codes FILE] [--index FILE] [--tables DIR] [MODE ...]
 set -eu
 umask 077
 usage() {
-  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --verify-settlements | --demo]' >&2
+  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--index FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify-cover | --index-cwc | --cover-cwc RADIUS SHARD PARTS | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --verify-settlements | --demo]' >&2
   exit 2
 }
 local_dir=''
 codes=''
+index=''
 tables=''
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --local) [ "$#" -ge 2 ] && [ -d "$2" ] || usage; local_dir="$2"; shift 2 ;;
     --tables) [ "$#" -ge 2 ] && [ -d "$2" ] || usage; tables="$2"; shift 2 ;;
+    --index) [ "$#" -ge 2 ] && [ -f "$2" ] || usage; index="$2"; shift 2 ;;
     --codes) [ "$#" -ge 2 ] && [ -f "$2" ] || usage; codes="$2"; shift 2 ;;
     *) break ;;
   esac
@@ -22,15 +24,18 @@ done
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64)
     ARCH=a64macos
+    COVERPIN=57540b3d1292a30a70bd5db505856d3e387dcd0c29886c6b0e555f3c9f04fb65
     LABPIN=79c6613e3f9c92189bc970fbe96ebb4edd2f42e7595966cd7fd69cd35411f526
     PIN=35099e3233ba3ff07c1a192da23ea778c6224ef23aa6c2c6c38d5701afef0d1e ;;
   Linux-aarch64|Linux-arm64)
     ARCH=a64linux
+    COVERPIN=6c1e24f5527ba14adb9263346d853fb744d3df2406cc396c8d5b8379ef14749d
     LABPIN=5f312b836929a1ccfa3fd6d220b2f4a165c008b4b0cd43d2dfae3b50099c44fb
     MANIFEST=2003_labs_n324_a64.ombn
     PIN=f2a99468cfe426c35d24705d165de0f9db6fad66ed27c1844a37dfc0ab0e6216 ;;
   Linux-x86_64|Linux-amd64)
     ARCH=x86linux
+    COVERPIN=abcfcf5c936e794a35ff3ffc8aa08ad08380ff0c8b8ea778fb3f4e227c5cf6df
     LABPIN=6c302d79e5819a0e0e0a66c9c4f8c612034b9cef2bf05113605283328909c180
     MANIFEST=2003_labs_n324_x86.ombn
     PIN=163a36272fd100678b974eb531bc2f33a2f460e9bc7a2d99edc4932408667a22 ;;
@@ -41,17 +46,26 @@ if [ "$#" -eq 0 ]; then
 fi
 case "$1" in
   --verify|--verify-cwc|--verify-qecc|--check-labs) [ "$#" -eq 2 ] && [ -f "$2" ] || usage ;;
+  --cover-cwc)
+    [ "$#" -eq 4 ] || usage
+    case "$2" in [1-9]|10|11|12) ;; *) usage ;; esac ;;
+  --verify-cover|--index-cwc) [ "$#" -eq 1 ] || usage ;;
   --hunt-cwc|--hunt-labs) [ "$#" -eq 3 ] || usage ;;
   --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--verify-settlements|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
   --demo) [ "$#" -eq 1 ] && [ "$ARCH" != a64macos ] || usage ;;
   *) usage ;;
 esac
+[ -z "$index" ] || [ "$1" = --cover-cwc ] || usage
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/omega-bounty.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 trap 'exit 1' HUP INT TERM
 BASE="${OMEGA_BOUNTY_URL:-https://www.drakestapleton.com/bounty/20261214}"
 ARCHIVE="bounty-$ARCH.tar.gz"
 case "$1" in
+  --verify-cover|--index-cwc|--cover-cwc)
+    BASE="${OMEGA_COVER_URL:-https://www.drakestapleton.com/bounty/cover-20261214}"
+    ARCHIVE="cover-$ARCH.tar.gz"
+    PIN="$COVERPIN" ;;
   --verify-labs|--labs-bits|--hunt-labs|--check-labs)
     BASE="${OMEGA_LABS_URL:-https://www.drakestapleton.com/bounty/labs-20261214}"
     ARCHIVE="labs-$ARCH.tar.gz"
@@ -75,6 +89,45 @@ check_sums() {
   check_sums pack.sha256 || exit 4
   tar -xzf "$ARCHIVE"
 )
+# CWC transport. A worker can produce a reusable catalog, check the
+# arithmetic and controls, or consume the pinned catalog on descriptor 3.
+case "$1" in
+  --verify-cover|--index-cwc|--cover-cwc)
+    if [ -z "$codes" ]; then
+      [ -z "$local_dir" ] || { echo 'Supply --codes FILE for an offline CWC run.' >&2; exit 2; }
+      codes="$WORK/a32.12.15.646H"
+      curl --disable --proto '=https' -fsS --max-time 30 https://aeb.win.tue.nl/codes/cwc/d12/a32.12.15.646H -o "$codes"
+    fi
+    (
+      cd "$WORK"
+      "./prove-$ARCH" < index.txt > Cover.evp
+      printf '%s  Cover.evp\n' f172d0cb39c29a5811c62bce37a9dc168fbacc3d04220f185f182560b1b04277 > columns.sha256
+      check_sums columns.sha256
+      "./kernel-$ARCH" --verify-v2 Cover.omev2 --no-axioms --require-root 6f0dfbb0dffb99e84f8f88f07ce3cf45fa47b75ab2f72276ae4e602c0e262238 >&2
+    )
+    if [ "$1" = --verify-cover ]; then
+      "$WORK/index-$ARCH" --control < "$codes"
+      "$WORK/search-$ARCH" --control < "$codes"
+      echo 'Catalog totals and controls verified. Use --cover-cwc for an actual search.'
+      exit 0
+    fi
+    if [ -z "$index" ]; then
+      index="$WORK/index.bin"
+      "$WORK/index-$ARCH" --index < "$codes" > "$index" 2> "$WORK/observed.txt"
+      cmp "$WORK/observed.txt" "$WORK/index.txt" >&2
+      (
+        cd "$WORK"
+        printf '%s  index.bin\n' 7ced533baf540519535067c2b85d607a99a8788a0c7da6403e3a3af631b864a0 > index.sha256
+        check_sums index.sha256
+      )
+    fi
+    if [ "$1" = --index-cwc ]; then
+      cat "$index"
+    else
+      "$WORK/search-$ARCH" --search "$2" "$3" "$4" < "$codes" 3< "$index"
+    fi
+    exit 0 ;;
+esac
 # Fixed witnesses travel with the two arithmetic proofs. External rows
 # require both source hashes before the native checker emits any bits.
 case "$1" in
