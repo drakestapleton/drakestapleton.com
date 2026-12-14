@@ -7,7 +7,7 @@ Download the launcher once and compare its digest with the released copy.
     shasum -a 256 bounty.sh
 
 Expected SHA-256
-369d47c1598e34f7f0189d855daa473a2a2c9f3e4f73176cd3edb74f7126381e
+ad1e67b5372191b792a487007d10b425d4cb4b1d103667d3b3b91a841e48b79e
 
 On Apple Silicon, Linux ARM64 or Linux x86-64, verify 157 LABS
 comparisons and reproduce every bit string locally.
@@ -42,6 +42,22 @@ For offline use, save best_previously_known.tsv as previous.tsv and
 legendre_baseline.tsv as legendre.tsv. Add --local DIR --tables TABLE_DIR
 before the mode, using the correct kit from /bounty/labs-20261214/.
 Only --local DIR is needed for --verify-labs and --labs-bits.
+
+Reproduce the decision to hold two weight edits.
+
+    sh bounty.sh --verify-rsi
+
+The edits passed 244 development windows. On a further 141 windows
+both broke previously correct predictions. Look for TRANSFER_FAIL and
+zero promotions. RSI_REPLAY_PASS means you reproduced that decision.
+The worker rebuilds the score and margin proof, checks five native
+proofs and the bound recurrence, then reconstructs the timing proof
+from a simulated circuit run. It needs no weights, account or GPU.
+
+For an offline replay put rsi.tar.gz next to your architecture's bounty
+kit from /bounty/20261214/ and use --local DIR before --verify-rsi.
+Expected SHA-256 of rsi.tar.gz
+de8ee51441abe9ca2d9cefb6be70323beb1d95dab110f53e545eaeba33cc0979
 
 Run the H200 evidence check.
 

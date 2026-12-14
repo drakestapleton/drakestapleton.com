@@ -5,7 +5,7 @@
 set -eu
 umask 077
 usage() {
-  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--index FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify-cover | --index-cwc | --cover-cwc RADIUS SHARD PARTS | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --verify-settlements | --verify-packets | --demo]' >&2
+  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--index FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify-cover | --index-cwc | --cover-cwc RADIUS SHARD PARTS | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --verify-settlements | --verify-packets | --verify-rsi | --demo]' >&2
   exit 2
 }
 local_dir=''
@@ -51,7 +51,7 @@ case "$1" in
     case "$2" in [1-9]|10|11|12) ;; *) usage ;; esac ;;
   --verify-cover|--index-cwc) [ "$#" -eq 1 ] || usage ;;
   --hunt-cwc|--hunt-labs) [ "$#" -eq 3 ] || usage ;;
-  --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--verify-settlements|--verify-packets|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
+  --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--verify-settlements|--verify-packets|--verify-rsi|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
   --demo) [ "$#" -eq 1 ] && [ "$ARCH" != a64macos ] || usage ;;
   *) usage ;;
 esac
@@ -89,6 +89,72 @@ check_sums() {
   check_sums pack.sha256 || exit 4
   tar -xzf "$ARCHIVE"
 )
+# Reconstruct the hold from the public rounded rows. No private weights.
+case "$1" in
+  --verify-rsi)
+    DATA=rsi.tar.gz
+    if [ -n "$local_dir" ]; then
+      cp "$local_dir/$DATA" "$WORK/$DATA"
+    else
+      curl --disable --proto '=https' -fsS --max-time 60 "$BASE/$DATA" -o "$WORK/$DATA"
+    fi
+    cd "$WORK"
+    printf '%s  %s\n' de8ee51441abe9ca2d9cefb6be70323beb1d95dab110f53e545eaeba33cc0979 "$DATA" > data.sha256
+    check_sums data.sha256 || exit 4
+    tar -xzf "$DATA"
+    cd rsi
+    check_sums SHA256SUMS.txt || exit 4
+    kernel="$WORK/kernel-$ARCH"
+    "$kernel" --verify-v2 Cycle.omev2 --no-axioms --require-root 9c7b1d5454dc729812b42eefdde0bf93a2c7da7db0155d864d908d41ebdbd7d4 >&2
+    "$kernel" --verify-v2 Development.omev2 --no-axioms --require-root b6f5fec61f9161fd1a5263eac069b0caeae5dbad464094c7c8aadb7dda44a51d >&2
+    "$kernel" --verify-v2 Counter.omev2 --no-axioms --require-root 98ef37feb05acf4e6248873638348129365250b6df78fc09436892ea3513d8f2 >&2
+    "./qrow-$ARCH" < pair.in > dev
+    rc=0
+    "./qtravel-$ARCH" < series.in > fresh || rc=$?
+    [ "$rc" = 76 ] || exit 4
+    grep '^TRIAL' dev > score.in
+    grep -E '^(TRIAL|SERIES)' fresh >> score.in
+    for mode in REPORT NATIVE ROWS; do
+      { echo "$mode"; cat score.in; } | "./qscore-$ARCH" > "$mode"
+    done
+    cmp REPORT report.tsv
+    for part in DEV FRESH; do
+      src=dev
+      if [ "$part" = FRESH ]; then src=fresh; fi
+      grep -E '^(BIND|TRIAL)' "$src" > input
+      for mode in TABLE PROOF; do
+        { printf '%s\t%s\n' "$mode" "$part"; cat input "$part.txt"; } | "./qgaps-$ARCH" > "$part.$mode"
+      done
+      cmp "$part.TABLE" "$part.tsv"
+    done
+    cat NATIVE ROWS DEV.PROOF FRESH.PROOF > All.evp
+    check_sums all.sha256 || exit 4
+    "./store-$ARCH" author All.evp All.raw policy.omev2 >&2
+    cmp All.raw All.omev2
+    "$kernel" --verify-v2 All.raw --no-axioms --require-root ed841533db8ceba8c3d1239d3e15715ed9a20edb84f1ff12370cd6e204658de7 >&2
+    "./rwreceipt-$ARCH" verify --in all.omzk < All.raw >&2
+    "./rwframe-$ARCH" < All.raw > statement
+    cat statement all.omzk > direct.frame
+    { head -c 128 All.raw; cat All.raw all.omzk; } > replay.pair
+    check_sums packet.sha256 || exit 4
+    slab=$(wc -c < All.raw | tr -d ' ')
+    total=$(wc -c < replay.pair | tr -d ' ')
+    printf 'P %s %s\n' "$slab" "$total" | "./rwbound-$ARCH" > bound
+    for m in T P; do
+      { printf '%s ' "$m"; cat rates wide.log; } | "./rwrate-$ARCH" > "timing.$m"
+    done
+    cmp timing.T clock.T
+    cat bound timing.P > Relay.evp
+    "./store-$ARCH" author Relay.evp Relay.raw base >&2
+    cmp Relay.raw Relay.omev2
+    "$kernel" --verify-v2 Relay.raw --no-axioms --require-root 52a74cca4c7eab9dc6fc80abbac74b4e109df12e86a1cdf786c6d2b3360ad300 >&2
+    echo 'EXP-RSI-004  Checked public rows, failed transfer, zero promotions'
+    cat REPORT
+    echo 'ECP5 dry run  Checked arithmetic for recorded cycles and placement'
+    cat timing.T
+    echo 'RSI_REPLAY_PASS'
+    exit 0 ;;
+esac
 # CWC transport. A worker can produce a reusable catalog, check the
 # arithmetic and controls, or consume the pinned catalog on descriptor 3.
 case "$1" in

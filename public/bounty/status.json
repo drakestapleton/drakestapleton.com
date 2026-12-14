@@ -3,7 +3,7 @@
   "scope": "finite searches and offline verification",
   "release": "/bounty/20261214/",
   "launcher": "/bounty.sh",
-  "launcher_sha256": "369d47c1598e34f7f0189d855daa473a2a2c9f3e4f73176cd3edb74f7126381e",
+  "launcher_sha256": "ad1e67b5372191b792a487007d10b425d4cb4b1d103667d3b3b91a841e48b79e",
   "checksums": "/bounty/20261214/SHA256SUMS.txt",
   "instructions": "/bounty/README.txt",
   "platforms": [
@@ -142,6 +142,20 @@
       "receipt.omzk"
     ],
     "manifest_scope": "Offline budget and trace only. No hardware attestation."
+  },
+  "rsi": {
+    "command": "--verify-rsi",
+    "archive": "/bounty/20261214/rsi.tar.gz",
+    "archive_sha256": "de8ee51441abe9ca2d9cefb6be70323beb1d95dab110f53e545eaeba33cc0979",
+    "worker": "e475f81b080e4a0867897f5902b2292c420bec91",
+    "experiment": "EXP-RSI-004",
+    "development_windows": 244,
+    "transfer_windows": 141,
+    "decision": "TRANSFER_FAIL",
+    "promotions": 0,
+    "score_root": "ed841533db8ceba8c3d1239d3e15715ed9a20edb84f1ff12370cd6e204658de7",
+    "timing_root": "52a74cca4c7eab9dc6fc80abbac74b4e109df12e86a1cdf786c6d2b3360ad300",
+    "scope": "Replay of recorded scores, margins and dry routing estimates. No inference or physical chip test."
   },
   "packets": {
     "command": "--verify-packets",
