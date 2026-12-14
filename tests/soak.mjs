@@ -53,7 +53,7 @@ test('at 15 minutes the next millisecond expires the display even without a poll
   await view.refresh({...reading,last_tick_utc:'2026-12-10T13:17:12Z'});
   assert.equal(view.status.textContent,'Live');
   await view.refresh(reading);
-  assert.equal(view.status.textContent,'Live');
+  assert.equal(view.status.textContent,'Snapshot');
 });
 
 test('missing, malformed, future and non-nominal readings stay out of live mode',async()=>{
@@ -68,4 +68,35 @@ test('missing, malformed, future and non-nominal readings stay out of live mode'
   const stale=await preview(259200000);
   assert.equal(stale.status.textContent,'Snapshot');
   assert.equal(stale.detail.textContent,'Last sync 3 d ago');
+});
+
+test('a bad response revokes live, keeps dated readings and rejects rollback',async()=>{
+  const v=await preview(120000);
+  assert.equal(v.status.textContent,'Live');
+  const recent={...reading,last_tick_utc:'2026-12-10T13:03:12Z'};
+  await v.refresh({...recent,xid_delta:1,temp_c:null});
+  assert.equal(v.status.textContent,'Snapshot');
+  assert.equal(v.detail.textContent,'Last sync 2 min ago');
+  assert.match(v.warnings[0], /incomplete sample/);
+  await v.refresh(reading);
+  assert.equal(v.status.textContent,'Snapshot');
+  await v.refresh(recent);
+  assert.equal(v.status.textContent,'Live');
+  await v.refresh(null);
+  assert.equal(v.status.textContent,'Snapshot');
+  assert.match(v.warnings.at(-1),/feed unavailable/);
+  await v.refresh(recent);
+  assert.equal(v.status.textContent,'Live');
+});
+
+test('unexpected producer labels cannot impersonate Live and distinct faults emit once each', async()=>{
+  const v=await preview(0,{...reading,status:'LIVE',mode:'FAILED'});
+  assert.equal(v.status.textContent,'Check status');
+  await v.refresh({...reading,xid_delta:1});
+  await v.refresh({...reading,xid_delta:1});
+  await v.refresh({...reading,xid_delta:2});
+  assert.equal(v.warnings.length,3);
+  assert.match(v.warnings.at(-1), /XID 2/);
+  assert.equal(v.events.length,3);
+  assert.equal(v.status.textContent,'Check status');
 });

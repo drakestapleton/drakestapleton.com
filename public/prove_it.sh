@@ -177,10 +177,10 @@ fi
 echo "  [PASS] Layer 3 complete ($(elapsed_s)s)"
 
 # ----------------------------------------------------------------------------
-# LAYER 4: 5-CONTINENT OMZG01 FRI STARK (1-BIT TAMPER -> FAIL) + LIVE 72H SOAK
+# LAYER 4: 5-CONTINENT OMZG01 FRI STARK (1-BIT TAMPER -> FAIL) + RECORDED 72H SOAK FRAME
 # ----------------------------------------------------------------------------
 echo ""
-echo "[4/4] Layer 4: Multi-Continent OMZG01 FRI ZK-STARK + Live 72-Hour Spark Soak Chain"
+echo "[4/4] Layer 4: Multi-Continent OMZG01 FRI ZK-STARK + 72-Hour Spark Soak Record"
 EXPECTED_OMZG_SHA="bd98b0db18095cab1515f4878b1ca846bd10797502c83e8940de8af1276c7fdd"
 OMZG_FILE=""
 if [ -x "$HOME/work/om-r12-stage/bin/wormhole_zk_fhe_r12_a64" ] && [ -f "$HOME/workspace/undeniable/phase1_tri_silicon/blind_resp_spark_a64.omzg" ]; then
@@ -233,8 +233,8 @@ elif command -v curl >/dev/null 2>&1; then
   fi
 fi
 if [ -n "$SOAK_JSON" ]; then
-  echo "  Live 72-Hour Spark Soak Frame ($SOAK_JSON):"
-  grep -E '"status"|"ticks"|"elapsed_hours"|"down_nodes"|"nvidia_mods"|"xid_delta"|"alerts_emitted"|"merkle_root"' "$SOAK_JSON" | sed 's/^/  /'
+  echo "  Recorded Spark sample, see last_tick_utc for age ($SOAK_JSON):"
+  grep -E '"last_tick_utc"|"status"|"ticks"|"elapsed_hours"|"down_nodes"|"nvidia_mods"|"xid_delta"|"alerts_emitted"|"merkle_root"' "$SOAK_JSON" | sed 's/^/  /'
 fi
 echo "  [PASS] Layer 4 complete ($(elapsed_s)s)"
 

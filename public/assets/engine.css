@@ -77,22 +77,6 @@ main {
   margin: 0 auto;
 }
 
-.telemetry-pulse {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-phosphor, #52c997);
-  box-shadow: 0 0 8px rgba(82, 201, 151, 0.65);
-  flex-shrink: 0;
-  animation: sip-pulse 3.6s infinite ease-in-out;
-}
-
-@keyframes sip-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
-
 .telemetry-node {
   color: var(--ink-primary, #f6f0e4);
   font-weight: 700;
@@ -1339,7 +1323,6 @@ svg {
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .telemetry-pulse,
   .btn,
   .pillar-card,
   .card-link,
@@ -1364,7 +1347,6 @@ svg {
     background: CanvasText !important;
   }
 
-  .telemetry-pulse,
   .eyebrow-dot {
     background: Highlight !important;
     box-shadow: none !important;

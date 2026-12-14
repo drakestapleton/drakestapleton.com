@@ -455,7 +455,7 @@ pub fn render_home_page() -> Markup {
                                 a href="#golden-hour" class="btn btn-primary is-warm" { "Watch Dawn Break ->" }
                                 a href="#wku" class="btn btn-secondary" { "Climb the Hill (WKU)" }
                                 a href="#flywheel" class="btn btn-secondary" { "Interactive System Map" }
-                                a href="#prove-it" class="btn btn-secondary" { "Verify in 60 Seconds" }
+                                a href="#prove-it" class="btn btn-secondary" { "Run the laptop checks" }
                                 a href="https://x.com/drakestapleton" target="_blank" rel="me noopener noreferrer" class="btn btn-secondary btn-x-inline" aria-label="Reach me on X (@drakestapleton)" {
                                     svg class="nav-x-mark" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {
                                         path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" {}
@@ -1045,7 +1045,7 @@ pub fn render_home_page() -> Markup {
                         div class="cinema-actions" {
                             a href="https://www.youtube.com/@interplane" target="_blank" rel="noopener noreferrer" class="btn btn-primary is-warm" { "Watch the Basement Lab on YouTube (@interplane) ->" }
                             a href="#flywheel" class="btn btn-secondary" { "Open Interactive System Map" }
-                            a href="#prove-it" class="btn btn-secondary" { "Verify in 60 Seconds" }
+                            a href="#prove-it" class="btn btn-secondary" { "Run the laptop checks" }
                         }
                     }
 
@@ -1187,7 +1187,7 @@ pub fn render_home_page() -> Markup {
                             }
                             h3 { "Verifiable-Reward RSI Loop" }
                             p {
-                                "Live 48-SM GB10 VFIO closed-loop RSI ("
+                                "Recorded 48-SM GB10 VFIO closed-loop RSI ("
                                 code { "EXP-RSI-001" }
                                 " -> "
                                 code { "EXP-RSI-002" }
@@ -1257,13 +1257,13 @@ pub fn render_home_page() -> Markup {
                             p {
                                 "Pure-OM-2 "
                                 code { "omap_wire_bridge.om" }
-                                " ingested 10,000 live authenticated "
+                                " ingested 10,000 authenticated "
                                 code { "OMTN01/OMBG01" }
-                                " frames (1,000 Pi 5 LAN + 9,000 6-exit 5-continent WAN) into Spark's live 48-SM GB10 VFIO reflex ring with mounted "
+                                " frames (1,000 Pi 5 LAN + 9,000 6-exit 5-continent WAN) into Spark's 48-SM GB10 VFIO reflex ring with mounted "
                                 code { "om2_systems_v2.sp2" }
                                 " policy and inline Aegis "
                                 code { "INV-1..9" }
-                                ": 9,506 live doorbells, 494 hostile frames blocked (67 401, 67 409, 360 INV faults), "
+                                ": 9,506 hardware doorbells, 494 hostile frames blocked (67 401, 67 409, 360 INV faults), "
                                 code { "unsafe_gpu_doorbells=0" }
                                 ", "
                                 code { "misses_100us=0" }
@@ -1330,7 +1330,7 @@ pub fn render_home_page() -> Markup {
             // ACT III (PART 2): MIDNIGHT IN THE BASEMENT (Full Circle Under the Stars)
             // =========================================================================
             div class="act-midnight-lab" id="midnight-basement" {
-                // Live Silicon Instrument Telemetry Bar
+                // Recorded hardware baseline
                 (render_telemetry_bar())
 
                 // 4-Tile Verified Proof Summary Strip
@@ -1350,7 +1350,7 @@ pub fn render_home_page() -> Markup {
                                 span data-lib-stat="theorems-plus" { "81,904+ Lean 4 theorems" }
                                 ", "
                                 span data-lib-stat="controls-plus" { "5,497+ broken-model checks" }
-                                ", 94/94 binary mutants killed, and live Zenodo 10.5281/zenodo.25069959."
+                                ", 94/94 binary mutants killed, and Zenodo 10.5281/zenodo.25069959."
                             }
                         }
 
@@ -1362,7 +1362,7 @@ pub fn render_home_page() -> Markup {
                             }
                             p class="sip-metric-sub" { "48-SM GB10 VFIO + B200 27/27 zero-spill" }
                             p class="sip-metric-note" {
-                                "Zero-CUDA SM121 tensor path on DGX Spark (nvidia.ko=0, XID=0) plus live B200 kernels beating CUB and tying cuBLAS."
+                                "Zero-CUDA SM121 tensor path on DGX Spark (nvidia.ko=0, XID=0) plus recorded B200 kernels beating CUB and tying cuBLAS."
                             }
                         }
 
@@ -1372,7 +1372,7 @@ pub fn render_home_page() -> Markup {
                                 "5.5"
                                 span class="sip-metric-unit" { "microseconds" }
                             }
-                            p class="sip-metric-sub" { "10,000 live 5-continent + LAN frames" }
+                            p class="sip-metric-sub" { "10,000 recorded 5-continent + LAN frames" }
                             p class="sip-metric-note" {
                                 "9,506 GB10 VFIO doorbells, 494 hostile frames blocked inline, 0 unsafe doorbells, 0 misses > 100 microseconds, XID_DELTA=0 (2026-12-10)."
                             }
@@ -1466,7 +1466,7 @@ pub fn render_home_page() -> Markup {
                                     code { "aienux" }
                                     " remain explicitly "
                                     strong { "NOT_RUN / PRE-ALPHA" }
-                                    " (Rungs 1-4 software, 5-continent mesh, live GB10 VFIO, gate-level SAT/sim, and deterministic ECP5 bitstream are verified in Wave 2 capsule "
+                                    " (Rungs 1-4 software, 5-continent mesh, recorded GB10 VFIO, gate-level SAT/sim, and deterministic ECP5 bitstream are verified in Wave 2 capsule "
                                     code { "c0187942" }
                                     ")."
                                 }
@@ -1498,7 +1498,7 @@ pub fn render_home_page() -> Markup {
                                     strong { "3.696 us" }
                                     " p50 fork, "
                                     strong { "500.0x" }
-                                    " KV memory reduction (704 MiB vs 352,000 MiB), and live 32K paged-KV GPU decode (65.43 tok/s across 16 branches)."
+                                    " KV memory reduction (704 MiB vs 352,000 MiB), and measured 32K paged-KV GPU decode (65.43 tok/s across 16 branches)."
                                 }
                                 li {
                                     strong { "Workstation archive boundary: " }
@@ -1517,7 +1517,7 @@ pub fn render_home_page() -> Markup {
                                     " commit "
                                     code { "55dcfdb" }
                                     ") verified "
-                                    strong { "60,000 live wire ops" }
+                                    strong { "60,000 recorded wire ops" }
                                     " (120,000 frames, 0 drops, 40,000/40,000 negative controls rejected, up to 5,510 combined ops/sec) across physical Spark 10GbE <-> Pi 5 1GbE Ethernet (raw L2 0x88B5 + unprivileged UDP :8850); 2-host hardware ConnectX-7 RDMA / RoCEv2 NIC-bypass remains "
                                     strong { "BLOCKED_HARDWARE / NOT_RUN" }
                                     " (zero QSFP112 cables or second RDMA peer physically attached); 4D SU(3) Yang-Mills Wave 10 ("
@@ -1649,7 +1649,7 @@ pub fn render_home_page() -> Markup {
                                 div class="stat-card" {
                                     p class="stat-value tabular-nums" { "3.696" }
                                     p class="stat-unit" { "microseconds p50 fork · VERIFIED" }
-                                    p class="stat-label" { "32K shared-prefix paged-KV fork + live 65.43 tok/s 16-branch GPU decode" }
+                                    p class="stat-label" { "32K shared-prefix paged-KV fork + measured 65.43 tok/s 16-branch GPU decode" }
                                 }
                                 div class="stat-card" {
                                     p class="stat-value tabular-nums" { "500.0x" }

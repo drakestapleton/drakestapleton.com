@@ -8,20 +8,21 @@
   const detail = byId('detail');
   const set = (id, text) => { const el = byId(id); if (el) el.textContent = text; };
   const ttl = 15 * 60000;
-  let last = null, pending = false, alarm = '', next, expiry;
+  let last = null, failed = '', newest = 0, pending = false, alarm = '', next, expiry;
   function ageText(age) {
     if (age < 60000) return 'just now';
     if (age < 3600000) return Math.floor(age / 60000) + ' min ago';
     if (age < 86400000) return Math.floor(age / 3600000) + ' h ago';
     return Math.floor(age / 86400000) + ' d ago';
   }
-  function validate(d) {
-    if (!d || typeof d.last_tick_utc !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(d.last_tick_utc)) return false;
+  function timestamp(d) {
+    if (!d || typeof d.last_tick_utc !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(d.last_tick_utc)) return NaN;
     const t = Date.parse(d.last_tick_utc);
     return Number.isFinite(t) && t <= Date.now() &&
-      new Date(t).toISOString() === d.last_tick_utc.replace(/(\d\d)Z$/, (m, s) => d.last_tick_utc.includes('.') ? m : s + '.000Z') &&
-      (!last || t >= Date.parse(last.last_tick_utc)) &&
-      typeof d.status === 'string' && /^[A-Z_]{2,32}$/.test(d.status) &&
+      new Date(t).toISOString() === d.last_tick_utc.replace(/(\d\d)Z$/, (m, s) => d.last_tick_utc.includes('.') ? m : s + '.000Z') ? t : NaN;
+  }
+  function validate(d) {
+    return typeof d.status === 'string' && /^[A-Z_]{2,32}$/.test(d.status) &&
       typeof d.mode === 'string' && /^[A-Z_]{2,32}$/.test(d.mode) &&
       Number.isFinite(d.temp_c) && d.temp_c >= -50 && d.temp_c <= 150 &&
       [d.ticks,d.xid_delta,d.nvidia_mods,d.alerts_emitted].every(n => Number.isSafeInteger(n) && n >= 0) &&
@@ -35,20 +36,22 @@
     const d = last;
     const age = d ? Date.now() - Date.parse(d.last_tick_utc) : NaN;
     const fresh = age >= 0 && age <= ttl;
-    const live = fresh && d.status === 'RUNNING' && d.mode === 'NOMINAL' && d.xid_delta === 0 && d.alerts_emitted === 0 && d.nvidia_mods === 0 && /^0\//.test(d.down_nodes);
-    const label = live ? 'Live' : !d ? 'Unavailable' : !fresh ? 'Snapshot' :
-      d.status !== 'RUNNING' ? d.status.replaceAll('_',' ') : 'Check status';
+    const live = fresh && !failed && d.status === 'RUNNING' && d.mode === 'NOMINAL' && d.xid_delta === 0 && d.alerts_emitted === 0 && d.nvidia_mods === 0 && /^0\//.test(d.down_nodes);
+    const label = live ? 'Live' : !d ? 'Unavailable' : !fresh || failed ? 'Snapshot' : 'Check status';
     root.dataset.state = live ? 'live' : 'snapshot';
     status.textContent = label;
     const when = age >= 0 ? ageText(age) : 'clock unavailable';
     const text = !d ? 'No current reading' : live ? d.temp_c.toFixed(1) + '°C · ' + d.xid_delta + ' XID' : 'Last sync ' + when;
     if (detail) detail.textContent = text;
     root.title = d ? 'Last sync ' + d.last_tick_utc + ' · ' + d.status + ' · ' + d.mode : text;
-    if (!live && alarm !== label) {
+    const reason = d && !fresh ? 'stale' : failed || (d ?
+      [d.status,d.mode,'XID '+d.xid_delta,'alerts '+d.alerts_emitted,'modules '+d.nvidia_mods,'down '+d.down_nodes].join(' · ') : 'unavailable');
+    if (!live) root.title += ' · ' + reason;
+    if (!live && alarm !== reason) {
       console.warn('aien-onchange · GB10 · ' + label + ' · ' + root.title);
-      root.dispatchEvent(new CustomEvent('aien-onchange', {bubbles:true, detail:{state:label}}));
+      root.dispatchEvent(new CustomEvent('aien-onchange', {bubbles:true, detail:{state:label,reason}}));
     }
-    alarm = live ? '' : label;
+    alarm = live ? '' : reason;
     if (!d) return;
     if (fresh) expiry = setTimeout(render, ttl - age + 1);
     set('elapsed', d.elapsed_hours + 'h / ' + d.target_hours + 'h');
@@ -73,8 +76,19 @@
       const response = await fetch('/live-soak.json', {cache:'no-store',credentials:'omit',signal:control.signal});
       if (!response.ok) throw Error('no reading');
       const sample = await response.json();
-      if (validate(sample)) last = sample;
-    } catch (_) { /* A failed read cannot extend a sample's lifetime. */ }
+      const tick = timestamp(sample);
+      if (!Number.isFinite(tick) || tick < newest) {
+        failed = 'invalid or older tick';
+      } else {
+        newest = tick;
+        if (validate(sample)) {
+          last = sample;
+          failed = '';
+        } else {
+          failed = 'incomplete sample';
+        }
+      }
+    } catch (_) { failed = 'feed unavailable'; }
     finally {
       clearTimeout(stop);
       pending = false;
