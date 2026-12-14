@@ -576,6 +576,11 @@ h4 {
 .omega-bridge a + a { color: #2ee59d; border-color: #29634f; }
 .omega-bridge a:is(:hover,:focus-visible) { border-color: currentColor; text-decoration: underline; }
 .omega-bridge b { display: none; }
+:is(.prove-cmd-pre,.verify-cmd-box):focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+@media (any-pointer: coarse) {
+  .omega-bridge { border-bottom: 0; box-shadow: inset 0 -1px #222933; }
+  .omega-bridge a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 @media (max-width: 960px) {
   .omega-bridge .page-boundary { padding-inline: 14px; gap: 6px; flex-wrap: wrap; }
   .omega-bridge .page-boundary > div { flex-wrap: wrap; gap: 6px; }

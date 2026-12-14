@@ -161,7 +161,7 @@ fn render_prove_it_and_teardown() -> Markup {
                             a href="https://zenodo.org/records/25069959" target="_blank" rel="noopener noreferrer" class="prove-link" { "Zenodo 10.5281/zenodo.25069959" }
                         }
                     }
-                    pre class="prove-cmd-pre" {
+                    pre class="prove-cmd-pre" tabindex="0" role="group" aria-label="Download the verification script" {
                         code id="prove-it-cmd" { "curl -fsSL https://drakestapleton.com/prove_it.sh | sh" }
                     }
                     div class="prove-steps-grid" {
@@ -1441,7 +1441,7 @@ pub fn render_home_page() -> Markup {
                             p {
                                 "Instead of trusting claims on a webpage, every result links to public code, SHA-256 checksums, and commands you can run locally on Apple Silicon macOS, Linux, or WSL 2 to confirm the build and tests pass."
                             }
-                            pre class="verify-cmd-box" {
+                            pre class="verify-cmd-box" tabindex="0" role="group" aria-labelledby="verify-heading" {
                                 "# Install pure-Omega omc on Apple Silicon macOS\nbrew tap drakestapleton/omega \\\n  https://interplane.io/drakestapleton/homebrew-omega.git\nbrew install drakestapleton/omega/omc\n\n# Verify this personal site locally (36 routes, 0 trackers)\ncargo test --manifest-path crates/site-builder/Cargo.toml\ncargo run --release \\\n  --manifest-path crates/site-builder/Cargo.toml \\\n  -- verify dist"
                             }
                             div class="panel-links" {
