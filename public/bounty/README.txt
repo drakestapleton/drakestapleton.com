@@ -7,7 +7,7 @@ Download the launcher once and compare its digest with the released copy.
     shasum -a 256 bounty.sh
 
 Expected SHA-256
-565358145a4c5b6e8dcaba6a130675da54fd92f765a2144c675cf8c69eea257e
+7ef31678e38776fe088e4734208397692b6c4188baeb95959dfcbd017f688c58
 
 On Apple Silicon, Linux ARM64 or Linux x86-64, verify 157 LABS
 comparisons and reproduce every bit string locally.
@@ -51,6 +51,19 @@ This checks the file manifest, a proof of the budget calculation, and a
 Goldilocks trace bound to the manifest. The archived runner recorded 20
 kernel checks passing on one H200 with no new Xids. There is no live
 model call, GPU order or account requirement.
+
+Check both reservations and the final cost of each job.
+
+    sh bounty.sh --verify-settlements
+
+The first H200 completed the kernel checks. The second timed out while
+downloading the model and returned status 124 before inference. Both
+proof pairs verify. Amounts in the output are replayed US cent estimates.
+The receipts do not verify the provider bill or independently attest
+the hardware. For an offline check put settlements.tar.gz and the
+matching bounty kit in one directory and use --local DIR before the
+mode. The data archive is under /bounty/20261214/. Its SHA-256 is
+32f1317b3cdc7df6c2ef06f3bbe25afb3717a76bd6a239cc44cb97be0539ab17.
 
 Run any one search. Diagnostics go to stderr. Only a stricter witness goes
 to stdout. An empty output file after exit status 0 means this finite

@@ -5,7 +5,7 @@
 set -eu
 umask 077
 usage() {
-  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --demo]' >&2
+  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --verify-settlements | --demo]' >&2
   exit 2
 }
 local_dir=''
@@ -42,7 +42,7 @@ fi
 case "$1" in
   --verify|--verify-cwc|--verify-qecc|--check-labs) [ "$#" -eq 2 ] && [ -f "$2" ] || usage ;;
   --hunt-cwc|--hunt-labs) [ "$#" -eq 3 ] || usage ;;
-  --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
+  --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--verify-settlements|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
   --demo) [ "$#" -eq 1 ] && [ "$ARCH" != a64macos ] || usage ;;
   *) usage ;;
 esac
@@ -134,6 +134,31 @@ case "$1" in
       curl --disable --proto '=https' -fsS --max-time 30 https://aeb.win.tue.nl/codes/cwc/d12/a32.12.15.646H -o "$codes"
     fi
     "$BIN" "$@" < "$codes"
+    exit 0 ;;
+  --verify-settlements)
+    DATA=settlements.tar.gz
+    if [ -n "$local_dir" ]; then
+      cp "$local_dir/$DATA" "$WORK/$DATA"
+    else
+      curl --disable --proto '=https' -fsS --max-time 30 "$BASE/$DATA" -o "$WORK/$DATA"
+    fi
+    cd "$WORK"
+    printf '%s  %s\n' 32f1317b3cdc7df6c2ef06f3bbe25afb3717a76bd6a239cc44cb97be0539ab17 "$DATA" > data.sha256
+    check_sums data.sha256 || exit 4
+    tar -xzf "$DATA"
+    cd settlements
+    check_sums SHA256SUMS.txt || exit 4
+    "$WORK/kernel-$ARCH" --verify-v2 a/Admission.omev2 --no-axioms --require-root 675e5232e49a4eff2d118c77a619abfdd4d14c0dbe91a40f168c467b64113fd3
+    "$WORK/kernel-$ARCH" --verify-v2 a/Settlement.omev2 --no-axioms --require-root 2648e87bae5b93d8039abd2e193e6ad77556a89ffd02f5632ea4c7ccfb932130
+    "$WORK/receipt-$ARCH" verify --in a/Settlement.omzk < a/Settlement.omev2
+    "$WORK/kernel-$ARCH" --verify-v2 b/Admission.omev2 --no-axioms --require-root 9fdc1e26d3b65a48c6ce9c103c73f45689f029b5a545b13e4340228c4b45d031
+    "$WORK/kernel-$ARCH" --verify-v2 b/Settlement.omev2 --no-axioms --require-root c0d6ecd3f163e34c53ef6eb7db6e15a505a4402393d08517eb06def17877d370
+    "$WORK/receipt-$ARCH" verify --in b/Settlement.omzk < b/Settlement.omev2
+    echo 'A  H200 kernel qualification'
+    head -n 2 a/outcome.tsv
+    echo 'B  122B download timeout before inference'
+    head -n 2 b/outcome.tsv
+    echo 'Both archived settlements verified. Mode 0 replays modeled US cents, with no provider access or invoice verification.'
     exit 0 ;;
   --verify-gpu)
     cd "$WORK/evidence"

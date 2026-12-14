@@ -3,7 +3,7 @@
   "scope": "finite searches and offline verification",
   "release": "/bounty/20261214/",
   "launcher": "/bounty.sh",
-  "launcher_sha256": "565358145a4c5b6e8dcaba6a130675da54fd92f765a2144c675cf8c69eea257e",
+  "launcher_sha256": "7ef31678e38776fe088e4734208397692b6c4188baeb95959dfcbd017f688c58",
   "checksums": "/bounty/20261214/SHA256SUMS.txt",
   "instructions": "/bounty/README.txt",
   "platforms": [
@@ -115,5 +115,36 @@
       "receipt.omzk"
     ],
     "manifest_scope": "Offline budget and trace only. No hardware attestation."
+  },
+  "settlements": {
+    "command": "--verify-settlements",
+    "source_mode": 0,
+    "scope": "Replays of modeled US cents, based on archived job evidence. No provider or invoice attestation.",
+    "archive": "/bounty/20261214/settlements.tar.gz",
+    "archive_sha256": "32f1317b3cdc7df6c2ef06f3bbe25afb3717a76bd6a239cc44cb97be0539ab17",
+    "producer": "619f2b1481dd5931717672326db9e995eec6d55b",
+    "worker": "20741037f8e0e10cf91e7bdae8a3cd6a5651d300",
+    "records": [
+      {
+        "job": "H200 kernel qualification",
+        "outcome_sha256": "33ad0b3ac749e5c3fc5f830a1ec4a95231d990464a4f4afd0f655651a31747d4",
+        "admission_root": "675e5232e49a4eff2d118c77a619abfdd4d14c0dbe91a40f168c467b64113fd3",
+        "settlement_root": "2648e87bae5b93d8039abd2e193e6ad77556a89ffd02f5632ea4c7ccfb932130",
+        "remote_exit": 0,
+        "held": 53,
+        "debit": 11,
+        "released": 42
+      },
+      {
+        "job": "H200 model download timeout",
+        "outcome_sha256": "b1b456b4429b27158b7ad0f7cb086ede8b2b21fa5887df57b8c3b60a51a3aed3",
+        "admission_root": "9fdc1e26d3b65a48c6ce9c103c73f45689f029b5a545b13e4340228c4b45d031",
+        "settlement_root": "c0d6ecd3f163e34c53ef6eb7db6e15a505a4402393d08517eb06def17877d370",
+        "remote_exit": 124,
+        "held": 49,
+        "debit": 32,
+        "released": 17
+      }
+    ]
   }
 }
