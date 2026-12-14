@@ -198,11 +198,11 @@ fn render_prove_it_and_teardown() -> Markup {
                     div class="soak-metrics-row tabular-nums" {
                         div class="soak-metric" {
                             span class="soak-k" { "ELAPSED" }
-                            strong id="soak-elapsed" { "6.62h / 72h" }
+                            strong id="soak-elapsed" { "15.75h / 72h" }
                         }
                         div class="soak-metric" {
                             span class="soak-k" { "TICKS" }
-                            strong id="soak-ticks" { "80" }
+                            strong id="soak-ticks" { "190" }
                         }
                         div class="soak-metric" {
                             span class="soak-k" { "MESH DOWN" }
@@ -214,11 +214,11 @@ fn render_prove_it_and_teardown() -> Markup {
                         }
                         div class="soak-metric soak-metric-wide" {
                             span class="soak-k" { "LIVE MERKLE ROOT" }
-                            code id="soak-root" { "609b3c1982f0668f...468c1ecd" }
+                            code id="soak-root" { "00d9c4b59a4d125b...47e22040" }
                         }
                     }
-                    div class="soak-progress-track" role="progressbar" aria-label="72-hour soak completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="9" {
-                        div class="soak-progress-fill" id="soak-bar" style="width: 9.19%" {}
+                    div class="soak-progress-track" role="progressbar" aria-label="72-hour soak completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22" {
+                        div class="soak-progress-fill" id="soak-bar" style="width: 21.87%" {}
                     }
                 }
 
