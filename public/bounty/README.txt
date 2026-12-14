@@ -7,7 +7,7 @@ Download the launcher once and compare its digest with the released copy.
     shasum -a 256 bounty.sh
 
 Expected SHA-256
-a8d08685c0cec34c7217887c92001f74004404f10a4b0224220962fd04d2927f
+369d47c1598e34f7f0189d855daa473a2a2c9f3e4f73176cd3edb74f7126381e
 
 On Apple Silicon, Linux ARM64 or Linux x86-64, verify 157 LABS
 comparisons and reproduce every bit string locally.
@@ -64,6 +64,20 @@ the hardware. For an offline check put settlements.tar.gz and the
 matching bounty kit in one directory and use --local DIR before the
 mode. The data archive is under /bounty/20261214/. Its SHA-256 is
 32f1317b3cdc7df6c2ef06f3bbe25afb3717a76bd6a239cc44cb97be0539ab17.
+
+Check the OMZG01 packets and both settlements in one step.
+
+    sh bounty.sh --verify-packets
+
+Look for two OMZG01_SETTLEMENT_VERIFIED lines, then worker exits 0 and
+124. The command checks five native proofs, two original traces and two
+additional traces tied to the archived outcomes. It works offline with
+the regular platform kit and packets.tar.gz together in one directory.
+
+    sh bounty.sh --local bounty/20261214 --verify-packets
+
+The packet package includes the two settlement replays. Its SHA-256 is
+63971d1ad3635bc69ea85b4ab9a093c577f0b4879d52e555bd172dc9734576c6.
 
 Run any one search. Diagnostics go to stderr. Only a stricter witness goes
 to stdout. An empty output file after exit status 0 means this finite

@@ -5,7 +5,7 @@
 set -eu
 umask 077
 usage() {
-  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--index FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify-cover | --index-cwc | --cover-cwc RADIUS SHARD PARTS | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --verify-settlements | --demo]' >&2
+  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--index FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify-cover | --index-cwc | --cover-cwc RADIUS SHARD PARTS | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --verify-settlements | --verify-packets | --demo]' >&2
   exit 2
 }
 local_dir=''
@@ -51,7 +51,7 @@ case "$1" in
     case "$2" in [1-9]|10|11|12) ;; *) usage ;; esac ;;
   --verify-cover|--index-cwc) [ "$#" -eq 1 ] || usage ;;
   --hunt-cwc|--hunt-labs) [ "$#" -eq 3 ] || usage ;;
-  --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--verify-settlements|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
+  --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--verify-settlements|--verify-packets|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
   --demo) [ "$#" -eq 1 ] && [ "$ARCH" != a64macos ] || usage ;;
   *) usage ;;
 esac
@@ -188,15 +188,20 @@ case "$1" in
     fi
     "$BIN" "$@" < "$codes"
     exit 0 ;;
-  --verify-settlements)
+  --verify-settlements|--verify-packets)
     DATA=settlements.tar.gz
+    SUM=32f1317b3cdc7df6c2ef06f3bbe25afb3717a76bd6a239cc44cb97be0539ab17
+    if [ "$1" = --verify-packets ]; then
+      DATA=packets.tar.gz
+      SUM=63971d1ad3635bc69ea85b4ab9a093c577f0b4879d52e555bd172dc9734576c6
+    fi
     if [ -n "$local_dir" ]; then
       cp "$local_dir/$DATA" "$WORK/$DATA"
     else
       curl --disable --proto '=https' -fsS --max-time 30 "$BASE/$DATA" -o "$WORK/$DATA"
     fi
     cd "$WORK"
-    printf '%s  %s\n' 32f1317b3cdc7df6c2ef06f3bbe25afb3717a76bd6a239cc44cb97be0539ab17 "$DATA" > data.sha256
+    printf '%s  %s\n' "$SUM" "$DATA" > data.sha256
     check_sums data.sha256 || exit 4
     tar -xzf "$DATA"
     cd settlements
@@ -207,6 +212,12 @@ case "$1" in
     "$WORK/kernel-$ARCH" --verify-v2 b/Admission.omev2 --no-axioms --require-root 9fdc1e26d3b65a48c6ce9c103c73f45689f029b5a545b13e4340228c4b45d031
     "$WORK/kernel-$ARCH" --verify-v2 b/Settlement.omev2 --no-axioms --require-root c0d6ecd3f163e34c53ef6eb7db6e15a505a4402393d08517eb06def17877d370
     "$WORK/receipt-$ARCH" verify --in b/Settlement.omzk < b/Settlement.omev2
+    if [ "$1" = --verify-packets ]; then
+      "$WORK/kernel-$ARCH" --verify-v2 Packet.omev2 --no-axioms --require-root 44c8da89bcee4cf300331165dd2cfb88e9e121cbcd98b40585f4f2566cbf5e0f
+      for job in a b; do
+        { printf V; cat "$job/Settlement.omzg" "$job/outcome.tsv"; } | "./packet-$ARCH"
+      done
+    fi
     echo 'A  H200 kernel qualification'
     head -n 2 a/outcome.tsv
     echo 'B  122B download timeout before inference'

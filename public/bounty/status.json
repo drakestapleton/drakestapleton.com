@@ -3,7 +3,7 @@
   "scope": "finite searches and offline verification",
   "release": "/bounty/20261214/",
   "launcher": "/bounty.sh",
-  "launcher_sha256": "a8d08685c0cec34c7217887c92001f74004404f10a4b0224220962fd04d2927f",
+  "launcher_sha256": "369d47c1598e34f7f0189d855daa473a2a2c9f3e4f73176cd3edb74f7126381e",
   "checksums": "/bounty/20261214/SHA256SUMS.txt",
   "instructions": "/bounty/README.txt",
   "platforms": [
@@ -142,6 +142,28 @@
       "receipt.omzk"
     ],
     "manifest_scope": "Offline budget and trace only. No hardware attestation."
+  },
+  "packets": {
+    "command": "--verify-packets",
+    "source_mode": 0,
+    "archive": "/bounty/20261214/packets.tar.gz",
+    "archive_sha256": "63971d1ad3635bc69ea85b4ab9a093c577f0b4879d52e555bd172dc9734576c6",
+    "producer": "1f2e53f0ed53379918f509e2ff72f16c0753dc48",
+    "worker": "9a87ee67588b88c4d4eb10fcad604d21b2a9569a",
+    "layout_root": "44c8da89bcee4cf300331165dd2cfb88e9e121cbcd98b40585f4f2566cbf5e0f",
+    "format": "OMZG01",
+    "profile": 2,
+    "scope": "Both archived settlement checks plus two recurrence proofs bound to the recorded outcomes. The second job timed out before inference.",
+    "records": [
+      {
+        "outcome_sha256": "33ad0b3ac749e5c3fc5f830a1ec4a95231d990464a4f4afd0f655651a31747d4",
+        "packet_sha256": "4f103b7fbf9cf09be348759992ce4f6bb9c51755e2ee228702fc034d9db52e26"
+      },
+      {
+        "outcome_sha256": "b1b456b4429b27158b7ad0f7cb086ede8b2b21fa5887df57b8c3b60a51a3aed3",
+        "packet_sha256": "f47bc40d4595d312866a41b6235e5e5648b7ae707489a0e4af5db1b76597e68a"
+      }
+    ]
   },
   "settlements": {
     "command": "--verify-settlements",
