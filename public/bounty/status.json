@@ -1,0 +1,67 @@
+{
+  "as_of_utc": "2026-12-14",
+  "scope": "finite searches and offline verification",
+  "release": "/bounty/20261214/",
+  "launcher": "/bounty.sh",
+  "launcher_sha256": "59a7aa3e8c6861003ae49be243577b78a975eedff9b408e3407489acefe63ce8",
+  "checksums": "/bounty/20261214/SHA256SUMS.txt",
+  "instructions": "/bounty/README.txt",
+  "platforms": [
+    "a64linux",
+    "x86linux",
+    "a64macos"
+  ],
+  "searches": [
+    {
+      "kind": "constant weight",
+      "n": 32,
+      "d": 12,
+      "w": 15,
+      "baseline": 646,
+      "pairs": 208335,
+      "candidates": 565722720,
+      "max_removals": 6,
+      "connected_removal_sets": 130800,
+      "improvement": false
+    },
+    {
+      "kind": "LABS",
+      "n": 324,
+      "baseline_energy": 6794,
+      "minimum_energy_by_exact_radius": {
+        "1": 6830,
+        "2": 6978,
+        "3": 7046,
+        "4": 7330
+      },
+      "unpruned_radius_4": 450710001,
+      "improvement": false
+    },
+    {
+      "kind": "pure GF(4) stabilizer",
+      "n": 252,
+      "k": 228,
+      "d_at_least": 5,
+      "nonzero_syndromes": 285390,
+      "rank": 12,
+      "hermitian_errors": 0,
+      "hyperplanes": 5592405,
+      "target_k": 230,
+      "improvement": false
+    }
+  ],
+  "external_submissions": 0,
+  "proof": {
+    "command": "--verify-gpu",
+    "scope": "one archived H200 kernel qualification",
+    "kernel_checks_passed": 20,
+    "kernel_checks_total": 20,
+    "xid_delta": 0,
+    "model_inference": false,
+    "files": [
+      "budget.omev2",
+      "receipt.omzk"
+    ],
+    "manifest_scope": "Offline budget and trace only. No hardware attestation."
+  }
+}
