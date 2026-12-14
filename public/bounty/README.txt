@@ -7,9 +7,43 @@ Download the launcher once and compare its digest with the released copy.
     shasum -a 256 bounty.sh
 
 Expected SHA-256
-59a7aa3e8c6861003ae49be243577b78a975eedff9b408e3407489acefe63ce8
+565358145a4c5b6e8dcaba6a130675da54fd92f765a2144c675cf8c69eea257e
 
-Run the H200 evidence check on Apple Silicon, Linux ARM64 or Linux x86-64.
+On Apple Silicon, Linux ARM64 or Linux x86-64, verify 157 LABS
+comparisons and reproduce every bit string locally.
+
+    sh bounty.sh --verify-labs
+    sh bounty.sh --labs-bits > sequences.txt
+
+The verifier regenerates all the signs, recomputes all correlations and
+checks the bit file digest and two native arithmetic proofs. The numbers
+are comparisons against a dated table. No external acceptance is implied.
+
+To repeat the comparison with the exact reference data, or to search
+a shard of three lengths, run the following from a writable directory.
+
+    curl -fsSL https://www.drakestapleton.com/bounty/labs-20261214/witnesses.txt -o witnesses.txt
+    sh bounty.sh --check-labs witnesses.txt > checked.txt
+    cmp checked.txt sequences.txt
+    sh bounty.sh --hunt-labs 36 256 > shard.txt
+    sh bounty.sh --check-labs shard.txt > shard-bits.txt
+
+The last two commands should recover the length-548 witness. Use 0 1
+for the full search of 540 lengths. Check the exit status. A successful
+search may emit an empty file, while --check-labs needs at least one
+witness. All indices start at zero. The sequence file gives length, energy
+and bits. A 1 denotes +1. The witness file gives length, reference prime,
+reference rotation, reference energy, table factor times 10000, candidate
+prime, candidate rotation, candidate energy, flip count and positions.
+
+The source data for the search and the independent reference check are
+from https://github.com/mdayan8/labs-continuation/tree/8ce7fdcc6cc3d95a085897df198dd866256168fb/data
+For offline use, save best_previously_known.tsv as previous.tsv and
+legendre_baseline.tsv as legendre.tsv. Add --local DIR --tables TABLE_DIR
+before the mode, using the correct kit from /bounty/labs-20261214/.
+Only --local DIR is needed for --verify-labs and --labs-bits.
+
+Run the H200 evidence check.
 
     sh bounty.sh --verify-gpu
 
@@ -40,7 +74,7 @@ Use the verification commands only with a nonempty candidate. They check
 mathematical properties locally. No results are uploaded and no rewards
 are issued. Check current tables before claiming a record.
 
-For repeated runs, save the appropriate archive from /bounty/20261214/
+For the H200 and original searches, save the archive from /bounty/20261214/
 and pass --local DIR before the mode. For offline constant-weight searches
 also pass --codes FILE with the original words from
 https://aeb.win.tue.nl/codes/cwc/d12/a32.12.15.646H

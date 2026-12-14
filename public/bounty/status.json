@@ -3,7 +3,7 @@
   "scope": "finite searches and offline verification",
   "release": "/bounty/20261214/",
   "launcher": "/bounty.sh",
-  "launcher_sha256": "59a7aa3e8c6861003ae49be243577b78a975eedff9b408e3407489acefe63ce8",
+  "launcher_sha256": "565358145a4c5b6e8dcaba6a130675da54fd92f765a2144c675cf8c69eea257e",
   "checksums": "/bounty/20261214/SHA256SUMS.txt",
   "instructions": "/bounty/README.txt",
   "platforms": [
@@ -48,6 +48,58 @@
       "hyperplanes": 5592405,
       "target_k": 230,
       "improvement": false
+    },
+    {
+      "kind": "LABS rotation and flip search",
+      "compared_with": "mdayan8/labs-continuation",
+      "reference_commit": "8ce7fdcc6cc3d95a085897df198dd866256168fb",
+      "reference": "https://github.com/mdayan8/labs-continuation/tree/8ce7fdcc6cc3d95a085897df198dd866256168fb/data",
+      "reference_rows": 651,
+      "length_intervals_inclusive": [
+        [
+          539,
+          566
+        ],
+        [
+          589,
+          1100
+        ]
+      ],
+      "lengths_searched": 540,
+      "rotations": 16061410,
+      "seed_count": 34560,
+      "pair_evaluations": 16431729724,
+      "improved_construction": 161,
+      "improved_both": 157,
+      "excluded_after_table_check": [
+        1007,
+        1008,
+        1009,
+        1010
+      ],
+      "scope": "Strict comparisons against the pinned rounded table. No claim of external acceptance or optimality.",
+      "example": {
+        "n": 1006,
+        "p": 947,
+        "rotation": 214,
+        "flip_zero_based": [
+          476
+        ],
+        "energy": 79491,
+        "merit_truncated": "6.36572693764",
+        "prior_printed": "6.35677047348",
+        "prior_source": "https://arxiv.org/pdf/2206.12070#page=22"
+      },
+      "checksums": "/bounty/labs-20261214/SHA256SUMS.txt",
+      "witnesses": "/bounty/labs-20261214/witnesses.txt",
+      "sequences": "/bounty/labs-20261214/sequences.txt",
+      "verification": "/bounty/labs-20261214/verification.txt",
+      "verify": "--verify-labs",
+      "example_shard": "--hunt-labs 36 256",
+      "native_roots": {
+        "energy": "63ca5101aea3975800e9cadc7c3d546ba94f325fb58180bb2da92825612ef266",
+        "merit": "e6260cacda0a2c6f3e1bf2b9eac4e414f707d566c840ff36d9f96e31d827d27a"
+      }
     }
   ],
   "external_submissions": 0,

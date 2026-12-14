@@ -1,18 +1,20 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Host transport for the seeded Omega worker. No installation or submission.
-# sh bounty.sh [--local RELEASE_DIR] [--codes FILE] [MODE ...]
+# sh bounty.sh [--local RELEASE_DIR] [--codes FILE] [--tables DIR] [MODE ...]
 set -eu
 umask 077
 usage() {
-  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --demo]' >&2
+  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --demo]' >&2
   exit 2
 }
 local_dir=''
 codes=''
+tables=''
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --local) [ "$#" -ge 2 ] && [ -d "$2" ] || usage; local_dir="$2"; shift 2 ;;
+    --tables) [ "$#" -ge 2 ] && [ -d "$2" ] || usage; tables="$2"; shift 2 ;;
     --codes) [ "$#" -ge 2 ] && [ -f "$2" ] || usage; codes="$2"; shift 2 ;;
     *) break ;;
   esac
@@ -20,13 +22,16 @@ done
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64)
     ARCH=a64macos
+    LABPIN=79c6613e3f9c92189bc970fbe96ebb4edd2f42e7595966cd7fd69cd35411f526
     PIN=35099e3233ba3ff07c1a192da23ea778c6224ef23aa6c2c6c38d5701afef0d1e ;;
   Linux-aarch64|Linux-arm64)
     ARCH=a64linux
+    LABPIN=5f312b836929a1ccfa3fd6d220b2f4a165c008b4b0cd43d2dfae3b50099c44fb
     MANIFEST=2003_labs_n324_a64.ombn
     PIN=f2a99468cfe426c35d24705d165de0f9db6fad66ed27c1844a37dfc0ab0e6216 ;;
   Linux-x86_64|Linux-amd64)
     ARCH=x86linux
+    LABPIN=6c302d79e5819a0e0e0a66c9c4f8c612034b9cef2bf05113605283328909c180
     MANIFEST=2003_labs_n324_x86.ombn
     PIN=163a36272fd100678b974eb531bc2f33a2f460e9bc7a2d99edc4932408667a22 ;;
   *) echo 'Supported hosts are Apple Silicon, Linux ARM64 and Linux x86_64.' >&2; exit 2 ;;
@@ -35,9 +40,9 @@ if [ "$#" -eq 0 ]; then
   if [ "$ARCH" = a64macos ]; then set -- --hunt; else set -- --demo; fi
 fi
 case "$1" in
-  --verify|--verify-cwc|--verify-qecc) [ "$#" -eq 2 ] && [ -f "$2" ] || usage ;;
-  --hunt-cwc) [ "$#" -eq 3 ] || usage ;;
-  --hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
+  --verify|--verify-cwc|--verify-qecc|--check-labs) [ "$#" -eq 2 ] && [ -f "$2" ] || usage ;;
+  --hunt-cwc|--hunt-labs) [ "$#" -eq 3 ] || usage ;;
+  --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
   --demo) [ "$#" -eq 1 ] && [ "$ARCH" != a64macos ] || usage ;;
   *) usage ;;
 esac
@@ -46,10 +51,16 @@ trap 'rm -rf "$WORK"' EXIT
 trap 'exit 1' HUP INT TERM
 BASE="${OMEGA_BOUNTY_URL:-https://www.drakestapleton.com/bounty/20261214}"
 ARCHIVE="bounty-$ARCH.tar.gz"
+case "$1" in
+  --verify-labs|--labs-bits|--hunt-labs|--check-labs)
+    BASE="${OMEGA_LABS_URL:-https://www.drakestapleton.com/bounty/labs-20261214}"
+    ARCHIVE="labs-$ARCH.tar.gz"
+    PIN="$LABPIN" ;;
+esac
 if [ -n "$local_dir" ]; then
   cp "$local_dir/$ARCHIVE" "$WORK/$ARCHIVE"
 else
-  curl --proto '=https' -fsS --max-time 30 "$BASE/$ARCHIVE" -o "$WORK/$ARCHIVE"
+  curl --disable --proto '=https' -fsS --max-time 30 "$BASE/$ARCHIVE" -o "$WORK/$ARCHIVE"
 fi
 check_sums() {
   if command -v sha256sum >/dev/null 2>&1; then
@@ -64,6 +75,52 @@ check_sums() {
   check_sums pack.sha256 || exit 4
   tar -xzf "$ARCHIVE"
 )
+# Fixed witnesses travel with the two arithmetic proofs. External rows
+# require both source hashes before the native checker emits any bits.
+case "$1" in
+  --verify-labs|--labs-bits)
+    "$WORK/verify-$ARCH" --bits < "$WORK/witnesses.txt" > "$WORK/sequences.txt" 2> "$WORK/checked"
+    (
+      cd "$WORK"
+      printf '%s  sequences.txt\n' 8d841b68bd71a9016ebf9d1cdcbe3dbc1aae6407978d1ae41fe231fd740195bb > bits.sha256
+      check_sums bits.sha256
+    )
+    "$WORK/kernel-$ARCH" --verify-v2 "$WORK/energy.omev2" --no-axioms --require-root 63ca5101aea3975800e9cadc7c3d546ba94f325fb58180bb2da92825612ef266 >&2
+    "$WORK/kernel-$ARCH" --verify-v2 "$WORK/merit.omev2" --no-axioms --require-root e6260cacda0a2c6f3e1bf2b9eac4e414f707d566c840ff36d9f96e31d827d27a >&2
+    tail -n 1 "$WORK/checked" >&2
+    if [ "$1" = --labs-bits ]; then cat "$WORK/sequences.txt"; else
+      echo 'LABS verified against the bundled comparison values. Use --check-labs with the witnesses for a source-table replay.'
+    fi
+    exit 0 ;;
+  --check-labs|--hunt-labs)
+    if [ -n "$tables" ]; then
+      cp "$tables/previous.tsv" "$WORK/previous.tsv"
+      cp "$tables/legendre.tsv" "$WORK/legendre.tsv"
+    else
+      [ -z "$local_dir" ] || { echo 'Supply --tables DIR for offline reference checks.' >&2; exit 2; }
+      SOURCE=https://raw.githubusercontent.com/mdayan8/labs-continuation/8ce7fdcc6cc3d95a085897df198dd866256168fb/data
+      curl --disable --proto '=https' -fsS --max-time 45 "$SOURCE/legendre_baseline.tsv" -o "$WORK/legendre.tsv"
+      curl --disable --proto '=https' -fsS --max-time 45 "$SOURCE/best_previously_known.tsv" -o "$WORK/previous.tsv"
+    fi
+    (
+      cd "$WORK"
+      printf '%s  previous.tsv\n' fecc04c94227f4e4728cf3d2236fd30d15a5628d4cfbedba1a237f249100df09 > refs.sha256
+      printf '%s  legendre.tsv\n' e69282546a92cd5d0dfb459d075884f4afdb362c8d91e0016c8a91160703efdf >> refs.sha256
+      check_sums refs.sha256 || exit 4
+      cat previous.tsv legendre.tsv > input
+    )
+    if [ "$1" = --hunt-labs ]; then
+      "$WORK/search-$ARCH" --shard "$2" "$3" < "$WORK/legendre.tsv" >> "$WORK/input"
+      "$WORK/verify-$ARCH" --collect < "$WORK/input" > "$WORK/verified"
+    else
+      # Read at most the verifier capacity. A file this large is invalid.
+      head -c 786432 < "$2" >> "$WORK/input"
+      "$WORK/verify-$ARCH" --against < "$WORK/input" > "$WORK/verified"
+    fi
+    cat "$WORK/verified"
+    exit 0 ;;
+esac
+
 BIN="$WORK/bounty-$ARCH"
 case "$1" in
   --verify|--verify-cwc|--verify-qecc) "$BIN" "$1" < "$2"; exit 0 ;;
@@ -74,7 +131,7 @@ case "$1" in
     if [ -z "$codes" ]; then
       [ -z "$local_dir" ] || { echo 'Supply --codes FILE for an offline CWC run.' >&2; exit 2; }
       codes="$WORK/a32.12.15.646H"
-      curl --proto '=https' -fsS --max-time 30 https://aeb.win.tue.nl/codes/cwc/d12/a32.12.15.646H -o "$codes"
+      curl --disable --proto '=https' -fsS --max-time 30 https://aeb.win.tue.nl/codes/cwc/d12/a32.12.15.646H -o "$codes"
     fi
     "$BIN" "$@" < "$codes"
     exit 0 ;;
