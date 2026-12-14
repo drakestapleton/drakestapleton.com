@@ -548,6 +548,46 @@ h4 {
   background: transparent;
 }
 
+/* Keep the technical route separate from the story and its lighting controls. */
+.omega-bridge {
+  color: #e6edf3;
+  background: #11151b;
+  border-bottom: 1px solid #222933;
+}
+.omega-bridge .page-boundary, .omega-bridge .page-boundary > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.omega-bridge .page-boundary { min-height: 43px; }
+.omega-bridge p { margin: 0; font-size: 14px; line-height: 1.4; color: inherit; }
+.omega-bridge a {
+  color: #38bdf8;
+  padding: 7px 10px;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 650;
+  border: 1px solid #385260;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.omega-bridge a + a { color: #2ee59d; border-color: #29634f; }
+.omega-bridge a:is(:hover,:focus-visible) { border-color: currentColor; text-decoration: underline; }
+.omega-bridge b { display: none; }
+@media (max-width: 960px) {
+  .omega-bridge .page-boundary { padding-inline: 14px; gap: 6px; flex-wrap: wrap; }
+  .omega-bridge .page-boundary > div { flex-wrap: wrap; gap: 6px; }
+  .omega-bridge p span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .omega-bridge b { display: inline; font: 600 12px var(--mono); }
+  .omega-bridge a { font-size: 12px; padding: 10px 8px; }
+}
+@media (max-width: 470px) {
+  .omega-bridge a span:first-child { display: none; }
+  .omega-bridge a { text-transform: capitalize; }
+}
+
 /* Homepage */
 .home-page {
   background: var(--paper);
@@ -6242,6 +6282,19 @@ blockquote.invoke,
   color: #052218;
   background: #52c997;
 }
+.soak-live-strip:not([data-state="live"]) {
+  background: #191610;
+  border-color: #5f431d;
+}
+.soak-live-strip:not([data-state="live"]) .soak-dot {
+  border: 2px solid #f59e0b;
+  background: transparent;
+  box-shadow: none;
+}
+.soak-live-strip:not([data-state="live"]) .soak-status-pill { color: #0a0c0f; background: #f59e0b; }
+.soak-live-strip:not([data-state="live"]) .soak-progress-fill { background: #f59e0b; }
+#soak-sync { font: 12px/1.5 var(--mono); overflow-wrap: anywhere; color: #d5cbb8; }
+#soak-detail { font-size: 13px; }
 .soak-metrics-row {
   display: grid;
   grid-template-columns:
@@ -6285,6 +6338,7 @@ blockquote.invoke,
   overflow: hidden;
 }
 .soak-progress-fill {
+  width: 0;
   height: 100%;
   background: linear-gradient(90deg, #52c997, #f5b041);
   border-radius: 999px;

@@ -140,24 +140,24 @@ fn render_prove_it_and_teardown() -> Markup {
                 div class="section-header" {
                     p class="eyebrow" {
                         span class="eyebrow-dot" aria-hidden="true" {}
-                        "ACT III · MIDNIGHT IN THE BASEMENT · VERIFY IT YOURSELF IN 60 SECONDS"
+                        "ACT III · MIDNIGHT IN THE BASEMENT · RUN THE CHECKS"
                     }
                     h2 id="prove-it-heading" {
-                        "From 383 Bytes to Post-CUDA Supercomputing: One Command, Four Proofs."
+                        "From a tiny seed to a working compiler."
                     }
                     p class="section-desc" {
-                        "Do not trust screenshots or custom acronyms. Run one POSIX shell script on Linux or macOS with zero C compiler, zero Python, and zero CUDA installed to cold-boot the compiler from 408 hand-written bytes, verify 94/94 killed binary IR mutants plus a brand-new LABS N=324 math world record (E=6794 vs Dimitrov 2022 E=6830), audit 27/27 zero-spill Blackwell GPU kernels and the 233.86 MHz FPGA netlist, and cryptographically check my live 5-continent STARK proof and 72-hour soak chain (13 seconds verified on ARM64 Linux)."
+                        "Run the checks on Linux or macOS. The script checks the compiler, GPU and FPGA records and a proof. The steps it can run depend on your machine. The hardware readings below come from my DGX Spark."
                     }
                 }
 
                 // One-Command 60-Second Proof Box
                 div class="prove-cmd-card" {
                     div class="prove-cmd-head" {
-                        span class="prove-cmd-badge" { "60-SECOND LAPTOP PROOF (POSIX SH)" }
+                        span class="prove-cmd-badge" { "LAPTOP CHECK (POSIX SH)" }
                         div class="prove-cmd-links" {
                             button type="button" class="fwz-btn" data-copy-target="prove-it-cmd" { "Copy Command" }
                             a href="/prove_it.sh" class="prove-link" { "Download prove_it.sh" }
-                            a href="/live-soak.json" class="prove-link" { "Raw live-soak.json" }
+                            a href="/live-soak.json" class="prove-link" { "Download GB10 readings" }
                             a href="https://zenodo.org/records/25069959" target="_blank" rel="noopener noreferrer" class="prove-link" { "Zenodo 10.5281/zenodo.25069959" }
                         }
                     }
@@ -167,23 +167,23 @@ fn render_prove_it_and_teardown() -> Markup {
                     div class="prove-steps-grid" {
                         div class="prove-step" {
                             span class="prove-step-num" { "01" }
-                            strong { "Cold-Boot Seed" }
-                            p { "Rebuilds the self-hosted compiler from 408 bytes (383 B ORESSD01 seed) and verifies stage1 == stage2 == stage3." }
+                            strong { "Compiler bootstrap" }
+                            p { "On supported hosts, rebuild the compiler from a 408-byte seed and compare the three builds byte for byte." }
                         }
                         div class="prove-step" {
                             span class="prove-step-num" { "02" }
-                            strong { "Lean 4 + 94/94 Mutants + N=324" }
-                            p { "Verifies 94/94 killed binary IR mutants, 1-bit tamper rc=61, and LABS N=324 world record in 0.20 ms (4.3 KB binary, 0-axiom Lean 4)." }
+                            strong { "Deliberately broken programs" }
+                            p { "Check the results for 94 altered programs, a one-bit change and a 324-element sequence." }
                         }
                         div class="prove-step" {
                             span class="prove-step-num" { "03" }
-                            strong { "27/27 Zero-Spill B200 + FPGA" }
-                            p { "Audits 8/8 Blackwell sm_100a kernel compilers (0 spills, 79 Lean 4 proofs) plus the 233.86 MHz ECP5-85F FPGA netlist." }
+                            strong { "Hardware results" }
+                            p { "Inspect the Blackwell GPU checks and the design for a programmable logic chip." }
                         }
                         div class="prove-step" {
                             span class="prove-step-num" { "04" }
-                            strong { "Live STARK + 72h Chaos Chain" }
-                            p { "Verifies the 410,432 B 5-continent Goldilocks FRI STARK (1-bit tamper -> rc=61) and active 72-hour Spark soak Merkle root." }
+                            strong { "Proof and 72-hour test" }
+                            p { "Change one bit in a proof and check the rejection. Read the latest Spark sample below." }
                         }
                     }
                 }
@@ -192,40 +192,42 @@ fn render_prove_it_and_teardown() -> Markup {
                 div class="soak-live-strip" id="soak-live-strip" aria-live="polite" {
                     div class="soak-live-title" {
                         span class="soak-dot" aria-hidden="true" {}
-                        strong { "LIVE 72-HOUR CHAOS SOAK (DGX SPARK ZERO-NVIDIA-DRIVER VFIO)" }
-                        span class="soak-status-pill" id="soak-status" { "RUNNING · NOMINAL" }
+                        strong { "DGX Spark GB10 · 72-hour test" }
+                        span id="soak-detail" { "No current reading" }
+                        span class="soak-status-pill" id="soak-status" { "Waiting for data" }
                     }
                     div class="soak-metrics-row tabular-nums" {
                         div class="soak-metric" {
                             span class="soak-k" { "ELAPSED" }
-                            strong id="soak-elapsed" { "15.75h / 72h" }
+                            strong id="soak-elapsed" { "Pending" }
                         }
                         div class="soak-metric" {
                             span class="soak-k" { "TICKS" }
-                            strong id="soak-ticks" { "190" }
+                            strong id="soak-ticks" { "Pending" }
                         }
                         div class="soak-metric" {
                             span class="soak-k" { "MESH DOWN" }
-                            strong id="soak-down" { "0/6" }
+                            strong id="soak-down" { "Pending" }
                         }
                         div class="soak-metric" {
                             span class="soak-k" { "ALERTS / XIDS / NV.KO" }
-                            strong id="soak-faults" { "0 / 0 / 0" }
+                            strong id="soak-faults" { "Pending" }
                         }
                         div class="soak-metric soak-metric-wide" {
-                            span class="soak-k" { "LIVE MERKLE ROOT" }
-                            code id="soak-root" { "00d9c4b59a4d125b...47e22040" }
+                            span class="soak-k" { "MERKLE ROOT" }
+                            code id="soak-root" { "Pending" }
                         }
                     }
-                    div class="soak-progress-track" role="progressbar" aria-label="72-hour soak completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22" {
-                        div class="soak-progress-fill" id="soak-bar" style="width: 21.87%" {}
+                    div class="soak-progress-track" role="progressbar" aria-label="72-hour soak completion" aria-valuemin="0" aria-valuemax="100" {
+                        div class="soak-progress-fill" id="soak-bar" {}
                     }
+                    small id="soak-sync" { "Open the GB10 readings for the last recorded timestamp." }
                 }
 
                 // 3 Visual Teardown Charts (Plain-English Headlines, Verified Numbers Only)
                 div class="teardown-grid" {
                     article class="teardown-card" {
-                        p class="teardown-kicker" { "CHART 01 · LIVE NVIDIA B200 SXM (COLD L2, 0 C++/CUDA, 0 SPILLS)" }
+                        p class="teardown-kicker" { "CHART 01 · NVIDIA B200 SXM (COLD L2, 0 C++/CUDA, 0 SPILLS)" }
                         h3 { "Beats NVIDIA CUB and GPU MODE #1, Ties cuBLAS to 30 Nanoseconds" }
                         p class="teardown-note" { "All 8 kernels generated directly from Pure Seeded Omega with 79 Lean 4 proofs and 0 register spills across 27/27 Blackwell entries (omega-kernel-forge 0f4c8f0)." }
                         div class="chart-bars" {
@@ -290,28 +292,28 @@ fn render_prove_it_and_teardown() -> Markup {
                             div class="sil-row is-pass" {
                                 div class="sil-head" {
                                     strong { "NVIDIA GB10 ARM64 (DGX Spark)" }
-                                    span class="sil-badge is-pass" { "VERIFIED LIVE" }
+                                    span class="sil-badge is-pass" { "RECORDED" }
                                 }
                                 p { "Zero nvidia.ko (vfio-pci), 998.52 TFLOP/s on 48 SMs, XID=0, STARK bd98b0db...76c7fdd exact." }
                             }
                             div class="sil-row is-pass" {
                                 div class="sil-head" {
                                     strong { "NVIDIA B200 SXM x86_64 (183 GB HBM3e)" }
-                                    span class="sil-badge is-pass" { "VERIFIED LIVE" }
+                                    span class="sil-badge is-pass" { "RECORDED" }
                                 }
                                 p { "8/8 GPU MODE v3 tracks verified cold-L2, 27/27 zero-spill CUBINs, 79 Lean 4 proofs." }
                             }
                             div class="sil-row is-pass" {
                                 div class="sil-head" {
                                     strong { "7 Cloud x86_64 Regions (5 Continents) + Pi 5 ARM64" }
-                                    span class="sil-badge is-pass" { "VERIFIED LIVE" }
+                                    span class="sil-badge is-pass" { "RECORDED" }
                                 }
                                 p { "8/8 nodes bit-identical 410,432 B STARK proof (bd98b0db...76c7fdd) + 16/16 offline Ed25519 receipts." }
                             }
                             div class="sil-row is-pending" {
                                 div class="sil-head" {
                                     strong { "AMD Instinct MI325X CDNA3 (gfx942, 256 GB)" }
-                                    span class="sil-badge is-pending" { "NOT_RUN (QUOTA)" }
+                                    span class="sil-badge is-pending" { "NOT_RUN FOR THIS TEST" }
                                 }
                                 p { "5.0 KB pure-OM-2 verifier (ver_3001_amd_cdna3.om) and pinned bounty 3001 staged; live AMD run queued pending DigitalOcean GPU quota." }
                             }
@@ -363,37 +365,25 @@ fn render_prove_it_and_teardown() -> Markup {
                 }
             }
         }
-        script {
-            (maud::PreEscaped(r#"(function(){
-  fetch('/live-soak.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-    if(!d) return;
-    var s = document.getElementById('soak-status');
-    var e = document.getElementById('soak-elapsed');
-    var t = document.getElementById('soak-ticks');
-    var dn = document.getElementById('soak-down');
-    var f = document.getElementById('soak-faults');
-    var r = document.getElementById('soak-root');
-    var b = document.getElementById('soak-bar');
-    if(s) s.textContent = (d.status || 'RUNNING') + ' · ' + (d.mode || 'NOMINAL');
-    if(e) e.textContent = d.elapsed_hours + 'h / ' + d.target_hours + 'h';
-    if(t) t.textContent = String(d.ticks);
-    if(dn) dn.textContent = String(d.down_nodes);
-    if(f) f.textContent = d.alerts_emitted + ' / ' + d.xid_delta + ' / ' + d.nvidia_mods;
-    if(r && d.merkle_root) r.textContent = d.merkle_root.slice(0,16) + '...' + d.merkle_root.slice(-8);
-    if(b) {
-      var pct = Math.min(100, Math.max(1, d.progress_pct || 1));
-      b.style.width = pct + '%';
-      if(b.parentElement) b.parentElement.setAttribute('aria-valuenow', String(Math.round(pct)));
-    }
-  }).catch(function(){});
-})();"#))
-        }
+        script defer src="/js/omega-soak.js" {}
     }
 }
 
 pub fn render_home_page() -> Markup {
     html! {
         div class="home-page" {
+            aside class="omega-bridge" aria-label="Engineering work" {
+                div class="page-boundary" {
+                    p {
+                        span { "I’m a manufacturing engineer. I build Omega. It runs AI on NVIDIA and AMD GPUs." }
+                        b aria-hidden="true" { "GPU stack" }
+                    }
+                    div {
+                        a href="https://www.aienos.com/" { span { "Explore " } "Omega" span aria-hidden="true" { " ↗" } }
+                        a href="https://www.aienos.com/benchmark/#challenge" { span { "Run the " } "60s check" span aria-hidden="true" { " ↗" } }
+                    }
+                }
+            }
             // =========================================================================
             // ACT 0: CELESTIAL ROAD & PAPA'S STREETLIGHT (Full-Bleed Starry Night)
             // =========================================================================
