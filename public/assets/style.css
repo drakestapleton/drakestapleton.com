@@ -560,7 +560,7 @@ h4 {
   justify-content: space-between;
   gap: 12px;
 }
-.omega-bridge .page-boundary { min-height: 43px; }
+.omega-bridge .page-boundary { min-height: 43px; padding-block: 6px; }
 .omega-bridge p { margin: 0; font-size: 14px; line-height: 1.4; color: inherit; }
 .omega-bridge a {
   color: #38bdf8;

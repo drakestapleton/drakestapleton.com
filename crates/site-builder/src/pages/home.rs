@@ -372,11 +372,11 @@ fn render_prove_it_and_teardown() -> Markup {
 pub fn render_home_page() -> Markup {
     html! {
         div class="home-page" {
-            aside class="omega-bridge" aria-label="Engineering work" {
+            aside class="omega-bridge" aria-label="How I think" {
                 div class="page-boundary" {
                     p {
-                        span { "I’m a manufacturing engineer. I build Omega. It runs AI on NVIDIA and AMD GPUs." }
-                        b aria-hidden="true" { "GPU stack" }
+                        span { "I’m an inquisitive thinker first. I see things from a different perspective and think outside the box to solve complex problems." }
+                        b aria-hidden="true" { "How I think" }
                     }
                     div {
                         a href="https://www.aienos.com/" { span { "Explore " } "Omega" span aria-hidden="true" { " ↗" } }
