@@ -375,7 +375,7 @@ pub fn render_home_page() -> Markup {
             aside class="omega-bridge" aria-label="How I think" {
                 div class="page-boundary" {
                     p {
-                        span { "I don’t fit in the box, and I’d rather take it apart anyway. Tell me it’s impossible and watch me find the back door." }
+                        span { "I don’t fit in the box, and I’d rather take it apart anyway. Tell me it’s impossible and watch me take the hinges off." }
                         b aria-hidden="true" { "How I think" }
                     }
                     div {
