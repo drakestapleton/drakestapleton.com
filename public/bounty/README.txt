@@ -1,5 +1,5 @@
 Omega search and proof replays
-14 December 2026
+15 December 2026
 
 Download the launcher once and compare its digest with the released copy.
 
@@ -7,7 +7,7 @@ Download the launcher once and compare its digest with the released copy.
     shasum -a 256 bounty.sh
 
 Expected SHA-256
-ad1e67b5372191b792a487007d10b425d4cb4b1d103667d3b3b91a841e48b79e
+5537df473ee5ca737d507506de35a1b0e9260339b171089091bf4a0b84a32cdf
 
 On Apple Silicon, Linux ARM64 or Linux x86-64, verify 157 LABS
 comparisons and reproduce every bit string locally.
@@ -42,6 +42,29 @@ For offline use, save best_previously_known.tsv as previous.tsv and
 legendre_baseline.tsv as legendre.tsv. Add --local DIR --tables TABLE_DIR
 before the mode, using the correct kit from /bounty/labs-20261214/.
 Only --local DIR is needed for --verify-labs and --labs-bits.
+
+Check another 14 improvements against six files from the same source.
+At length 536 the energy fell from 22,548 to 22,028. Eleven results
+improve on the source's own new_records.tsv. The other three improve
+the explicit Legendre comparison. No record keeper has been contacted.
+
+    sh bounty.sh --verify-steps
+    sh bounty.sh --hunt-steps 75 488 > part.txt
+    sh bounty.sh --check-steps part.txt
+
+The first command verifies all fourteen sequences and both comparisons
+for each. The example shard starts at length 525 and finds eleven of
+them. Use --hunt-steps without numbers for the full run. A clean miss
+has empty stdout. Check the exit status. An input file for --check-steps
+needs one or more rows in strictly increasing length order. Each row has
+the length, original energy, new energy and all the signs as binary digits.
+Use 1 for positive and 0 for negative.
+
+The files steps-gains.txt and steps-summary.txt under /bounty/20261214/
+give the exact sequences and comparisons. Offline checks use --local DIR
+before the mode with the host archive and steps.tar.gz from that folder.
+The steps archive has SHA-256
+2e89f115de742f10d0bafe5ee9b817a8d41e1f9faf2641a4fa2bc145f79997e4.
 
 Reproduce the decision to hold two weight edits.
 

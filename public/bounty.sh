@@ -5,7 +5,7 @@
 set -eu
 umask 077
 usage() {
-  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--index FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify-cover | --index-cwc | --cover-cwc RADIUS SHARD PARTS | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --verify-settlements | --verify-packets | --verify-rsi | --demo]' >&2
+  echo 'usage: bounty.sh [--local RELEASE_DIR] [--codes FILE] [--index FILE] [--tables DIR] [--verify-labs | --labs-bits | --hunt-labs SHARD PARTS | --check-labs FILE | --hunt | --hunt-cwc SHARD PARTS | --exchange-cwc | --verify-cover | --index-cwc | --cover-cwc RADIUS SHARD PARTS | --verify FILE | --verify-cwc FILE | --verify-qecc FILE | --hunt-qecc | --verify-gpu | --verify-settlements | --verify-packets | --verify-rsi | --verify-steps | --hunt-steps [SHARD PARTS] | --check-steps FILE | --demo]' >&2
   exit 2
 }
 local_dir=''
@@ -45,13 +45,14 @@ if [ "$#" -eq 0 ]; then
   if [ "$ARCH" = a64macos ]; then set -- --hunt; else set -- --demo; fi
 fi
 case "$1" in
-  --verify|--verify-cwc|--verify-qecc|--check-labs) [ "$#" -eq 2 ] && [ -f "$2" ] || usage ;;
+  --verify|--verify-cwc|--verify-qecc|--check-labs|--check-steps) [ "$#" -eq 2 ] && [ -f "$2" ] || usage ;;
   --cover-cwc)
     [ "$#" -eq 4 ] || usage
     case "$2" in [1-9]|10|11|12) ;; *) usage ;; esac ;;
   --verify-cover|--index-cwc) [ "$#" -eq 1 ] || usage ;;
+  --hunt-steps) [ "$#" -eq 1 ] || [ "$#" -eq 3 ] || usage ;;
   --hunt-cwc|--hunt-labs) [ "$#" -eq 3 ] || usage ;;
-  --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--verify-settlements|--verify-packets|--verify-rsi|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
+  --verify-labs|--labs-bits|--hunt-qecc|--control-qecc|--exchange-cwc|--hunt|--verify-gpu|--verify-settlements|--verify-packets|--verify-rsi|--verify-steps|--control|--control-cwc|--control-exchange) [ "$#" -eq 1 ] || usage ;;
   --demo) [ "$#" -eq 1 ] && [ "$ARCH" != a64macos ] || usage ;;
   *) usage ;;
 esac
@@ -89,6 +90,56 @@ check_sums() {
   check_sums pack.sha256 || exit 4
   tar -xzf "$ARCHIVE"
 )
+# Every candidate is independently recounted against the pinned tables.
+# Hold stdout until the whole input and both inequalities check out.
+case "$1" in
+  --verify-steps|--hunt-steps|--check-steps)
+    [ -z "$tables" ] && [ -z "$codes" ] || usage
+    DATA=steps.tar.gz
+    if [ -n "$local_dir" ]; then
+      cp "$local_dir/$DATA" "$WORK/$DATA"
+    else
+      curl --disable --proto '=https' -fsS --max-time 60 "$BASE/$DATA" -o "$WORK/$DATA"
+    fi
+    (
+      cd "$WORK"
+      printf '%s  %s\n' 2e89f115de742f10d0bafe5ee9b817a8d41e1f9faf2641a4fa2bc145f79997e4 "$DATA" > data.sha256
+      check_sums data.sha256 || exit 4
+      tar -xzf "$DATA"
+      cd steps
+      check_sums SHA256SUMS.txt || exit 4
+    )
+    dir="$WORK/steps"
+    case "$1" in
+      --hunt-steps)
+        if [ "$#" -eq 3 ]; then
+          "$dir/walk-$ARCH" --shard "$2" "$3" < "$dir/raw4" > "$dir/output"
+        else
+          "$dir/walk-$ARCH" < "$dir/raw4" > "$dir/output"
+        fi
+        [ -s "$dir/output" ] || exit 0 ;;
+      --check-steps)
+        head -c 786432 < "$2" > "$dir/output" ;;
+      --verify-steps)
+        "$dir/walk-$ARCH" --control >&2
+        cp "$dir/gains.txt" "$dir/output" ;;
+    esac
+    cd "$dir"
+    cat refer output > input
+    "./check-$ARCH" --summary < input > report
+    "./check-$ARCH" --proof < input > columns
+    "./store-$ARCH" author columns certificate base >&2
+    if [ "$1" = --verify-steps ]; then
+      cmp summary.txt report >&2
+      cmp Steps.evp columns >&2
+      cmp Steps.omev2 certificate >&2
+      "$WORK/kernel-$ARCH" --verify-v2 certificate --no-axioms --require-root 767fec584ef32573add7d9a933c51c51fcd69e9b9cd57a29297faa10d8384b9f >&2
+    else
+      "$WORK/kernel-$ARCH" --verify-v2 certificate --no-axioms >&2
+    fi
+    if [ "$1" = --hunt-steps ]; then cat output; else cat report; fi
+    exit 0 ;;
+esac
 # Reconstruct the hold from the public rounded rows. No private weights.
 case "$1" in
   --verify-rsi)

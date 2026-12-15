@@ -1,9 +1,9 @@
 {
-  "as_of_utc": "2026-12-14",
+  "as_of_utc": "2026-12-15",
   "scope": "finite searches and offline verification",
   "release": "/bounty/20261214/",
   "launcher": "/bounty.sh",
-  "launcher_sha256": "ad1e67b5372191b792a487007d10b425d4cb4b1d103667d3b3b91a841e48b79e",
+  "launcher_sha256": "5537df473ee5ca737d507506de35a1b0e9260339b171089091bf4a0b84a32cdf",
   "checksums": "/bounty/20261214/SHA256SUMS.txt",
   "instructions": "/bounty/README.txt",
   "platforms": [
@@ -127,6 +127,29 @@
         "energy": "63ca5101aea3975800e9cadc7c3d546ba94f325fb58180bb2da92825612ef266",
         "merit": "e6260cacda0a2c6f3e1bf2b9eac4e414f707d566c840ff36d9f96e31d827d27a"
       }
+    },
+    {
+      "kind": "LABS continuation with triple flips",
+      "command": "--verify-steps",
+      "full_search": "--hunt-steps",
+      "example_shard": "--hunt-steps 75 488",
+      "checker": "--check-steps FILE",
+      "archive": "/bounty/20261214/steps.tar.gz",
+      "archive_sha256": "2e89f115de742f10d0bafe5ee9b817a8d41e1f9faf2641a4fa2bc145f79997e4",
+      "source_revision": "70a39f0ddbf4f9e199e265d6007c58386ca23cbf",
+      "reference_revision": "8ce7fdcc6cc3d95a085897df198dd866256168fb",
+      "source_rows": 488,
+      "independent_sequence_checks": 519,
+      "rounded_table_rows": 651,
+      "candidates": 35964,
+      "admitted": 14805,
+      "strict_improvements": [528, 529, 530, 532, 533, 534, 535, 536, 537, 538, 539, 582, 583, 586],
+      "comparison": "/bounty/20261214/steps-summary.txt",
+      "comparison_sha256": "d08bb040813f6333069a5c1229ee4c35fcad539b2b610bba1477a85b4a9763d7",
+      "witnesses": "/bounty/20261214/steps-gains.txt",
+      "witnesses_sha256": "14a0df839c1d700bbecb5ae77a745a04d90280aaa26f31529e1af782ba1d8dae",
+      "native_root": "767fec584ef32573add7d9a933c51c51fcd69e9b9cd57a29297faa10d8384b9f",
+      "scope": "Strict improvements against six pinned files. The worker recounts each energy. The native proof checks the comparison digits. No claim of external acceptance or optimality."
     }
   ],
   "external_submissions": 0,
