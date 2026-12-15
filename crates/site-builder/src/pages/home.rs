@@ -375,7 +375,7 @@ pub fn render_home_page() -> Markup {
             aside class="omega-bridge" aria-label="How I think" {
                 div class="page-boundary" {
                     p {
-                        span { "I’m an inquisitive thinker first. I see things from a different perspective and think outside the box to solve complex problems." }
+                        span { "I don’t fit in the box, and I’d rather take it apart anyway. Tell me it’s impossible and watch me find the back door." }
                         b aria-hidden="true" { "How I think" }
                     }
                     div {
